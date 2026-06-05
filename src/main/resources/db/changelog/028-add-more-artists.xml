@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="028-add-more-artists" author="artmarket">
+
+        <!-- ===================== CLOSE POPULAR EXISTING ARTISTS (SLOTS FULL) ===================== -->
+        <update tableName="artist_profiles">
+            <column name="is_open_for_commissions" valueBoolean="false"/>
+            <column name="commission_slots_used" valueNumeric="5"/>
+            <where>id IN (101, 105)</where>
+        </update>
+
+        <!-- ===================== NEW USERS ===================== -->
+        <insert tableName="users">
+            <column name="id" valueNumeric="110"/>
+            <column name="email" value="sakura@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="ARTIST"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="users">
+            <column name="id" valueNumeric="111"/>
+            <column name="email" value="willow@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="ARTIST"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="users">
+            <column name="id" valueNumeric="112"/>
+            <column name="email" value="ilyastyle@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="ARTIST"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="users">
+            <column name="id" valueNumeric="113"/>
+            <column name="email" value="novacanvas@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="ARTIST"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="users">
+            <column name="id" valueNumeric="114"/>
+            <column name="email" value="loishart@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="ARTIST"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="users">
+            <column name="id" valueNumeric="115"/>
+            <column name="email" value="dynamike@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="ARTIST"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ===================== NEW ARTIST PROFILES ===================== -->
+
+        <!-- 110 — Sakura Vision (semi-realistic fantasy, inspired by Sakimichan) -->
+        <insert tableName="artist_profiles">
+            <column name="id" valueNumeric="110"/>
+            <column name="user_id" valueNumeric="110"/>
+            <column name="display_name" value="Sakura Vision"/>
+            <column name="bio" value="Semi-realistic fantasy illustrator with a painterly, cinematic style. I specialise in lush character portraits, dramatic lighting, and rich detail — from armoured warriors and mythical creatures to elegant fantasy characters. Each piece is crafted to feel like a scene from a story that hasn't been told yet."/>
+            <column name="avatar_url" value="https://api.dicebear.com/7.x/avataaars/svg?seed=SakuraVision"/>
+            <column name="banner_url" value="https://picsum.photos/seed/sakurabanner/1200/300"/>
+            <column name="instagram_url" value="https://instagram.com/sakura.vision.art"/>
+            <column name="telegram_url" value="https://t.me/sakura_vision"/>
+            <column name="avg_rating" valueNumeric="4.9"/>
+            <column name="total_orders" valueNumeric="67"/>
+            <column name="is_open_for_commissions" valueBoolean="true"/>
+            <column name="commission_slots_total" valueNumeric="5"/>
+            <column name="commission_slots_used" valueNumeric="2"/>
+        </insert>
+
+        <!-- 111 — WillowGlow (ethereal glowing art, inspired by WLOP) -->
+        <insert tableName="artist_profiles">
+            <column name="id" valueNumeric="111"/>
+            <column name="user_id" valueNumeric="111"/>
+            <column name="display_name" value="WillowGlow"/>
+            <column name="bio" value="Digital fantasy artist known for luminous, ethereal compositions with an emphasis on atmospheric depth and storytelling. I paint dreamlike characters where light itself becomes part of the narrative — glowing runes, moonlit forests, and figures on the edge of the magical and the real. Available for personal commissions and book illustration projects."/>
+            <column name="avatar_url" value="https://api.dicebear.com/7.x/avataaars/svg?seed=WillowGlow"/>
+            <column name="banner_url" value="https://picsum.photos/seed/willowbanner/1200/300"/>
+            <column name="instagram_url" value="https://instagram.com/willowglow.art"/>
+            <column name="telegram_url" value="https://t.me/willowglow"/>
+            <column name="avg_rating" valueNumeric="5.0"/>
+            <column name="total_orders" valueNumeric="52"/>
+            <column name="is_open_for_commissions" valueBoolean="true"/>
+            <column name="commission_slots_total" valueNumeric="3"/>
+            <column name="commission_slots_used" valueNumeric="1"/>
+        </insert>
+
+        <!-- 112 — IlyaStyle (stylized semi-realism, inspired by Kuvshinov Ilya) — CLOSED -->
+        <insert tableName="artist_profiles">
+            <column name="id" valueNumeric="112"/>
+            <column name="user_id" valueNumeric="112"/>
+            <column name="display_name" value="IlyaStyle"/>
+            <column name="bio" value="Creating stylised character portraits at the intersection of anime and fine-art realism. Smooth cel-shading, expressive eyes, and sophisticated colour palettes are the pillars of my work. Currently my commission queue is full — follow me to know when slots reopen. Thank you for your continued support!"/>
+            <column name="avatar_url" value="https://api.dicebear.com/7.x/avataaars/svg?seed=IlyaStyle"/>
+            <column name="banner_url" value="https://picsum.photos/seed/ilyabanner/1200/300"/>
+            <column name="instagram_url" value="https://instagram.com/ilyastyle.art"/>
+            <column name="telegram_url" value="https://t.me/ilyastyle"/>
+            <column name="avg_rating" valueNumeric="4.9"/>
+            <column name="total_orders" valueNumeric="114"/>
+            <column name="is_open_for_commissions" valueBoolean="false"/>
+            <column name="commission_slots_total" valueNumeric="5"/>
+            <column name="commission_slots_used" valueNumeric="5"/>
+        </insert>
+
+        <!-- 113 — NovaCanvas (painterly fantasy women, inspired by Charlie Bowater) -->
+        <insert tableName="artist_profiles">
+            <column name="id" valueNumeric="113"/>
+            <column name="user_id" valueNumeric="113"/>
+            <column name="display_name" value="NovaCanvas"/>
+            <column name="bio" value="Fantasy illustrator specialising in painterly, elegant portraits of magical characters. My work draws heavily from Pre-Raphaelite aesthetics combined with modern digital painting techniques — rich textures, dramatic fabrics, and a strong sense of mood. Whether it's a sorceress, a warrior queen, or a melancholic ghost, I bring depth and intention to every face I paint."/>
+            <column name="avatar_url" value="https://api.dicebear.com/7.x/avataaars/svg?seed=NovaCanvas"/>
+            <column name="banner_url" value="https://picsum.photos/seed/novacbanner/1200/300"/>
+            <column name="instagram_url" value="https://instagram.com/novacanvas.art"/>
+            <column name="avg_rating" valueNumeric="4.8"/>
+            <column name="total_orders" valueNumeric="43"/>
+            <column name="is_open_for_commissions" valueBoolean="true"/>
+            <column name="commission_slots_total" valueNumeric="4"/>
+            <column name="commission_slots_used" valueNumeric="0"/>
+        </insert>
+
+        <!-- 114 — LoishArt (soft painterly portraits, inspired by Loish) — CLOSED -->
+        <insert tableName="artist_profiles">
+            <column name="id" valueNumeric="114"/>
+            <column name="user_id" valueNumeric="114"/>
+            <column name="display_name" value="LoishArt"/>
+            <column name="bio" value="Painterly digital artist with a love for soft focus, warm colour palettes, and emotionally resonant character portraits. My influences range from classical oil painting to contemporary concept art, resulting in a style that feels timeless and intimate. My queue is currently closed — I post opening announcements on Instagram first, so keep an eye out!"/>
+            <column name="avatar_url" value="https://api.dicebear.com/7.x/avataaars/svg?seed=LoishArt"/>
+            <column name="banner_url" value="https://picsum.photos/seed/loishart/1200/300"/>
+            <column name="instagram_url" value="https://instagram.com/loish.art"/>
+            <column name="telegram_url" value="https://t.me/loish_art"/>
+            <column name="avg_rating" valueNumeric="4.9"/>
+            <column name="total_orders" valueNumeric="89"/>
+            <column name="is_open_for_commissions" valueBoolean="false"/>
+            <column name="commission_slots_total" valueNumeric="4"/>
+            <column name="commission_slots_used" valueNumeric="4"/>
+        </insert>
+
+        <!-- 115 — DynaMike (dynamic stylized characters, inspired by Ross Tran) -->
+        <insert tableName="artist_profiles">
+            <column name="id" valueNumeric="115"/>
+            <column name="user_id" valueNumeric="115"/>
+            <column name="display_name" value="DynaMike"/>
+            <column name="bio" value="Character artist obsessed with energy, motion, and visual impact. I blend Eastern animation aesthetics with Western comic dynamism to create illustrations that feel like they're about to burst off the screen. Specialising in action scenes, hero character reveals, and anything that needs to feel truly alive. Fast turnaround without sacrificing quality."/>
+            <column name="avatar_url" value="https://api.dicebear.com/7.x/avataaars/svg?seed=DynaMike"/>
+            <column name="banner_url" value="https://picsum.photos/seed/dynamike/1200/300"/>
+            <column name="instagram_url" value="https://instagram.com/dynamike.art"/>
+            <column name="telegram_url" value="https://t.me/dynamike_art"/>
+            <column name="avg_rating" valueNumeric="4.7"/>
+            <column name="total_orders" valueNumeric="38"/>
+            <column name="is_open_for_commissions" valueBoolean="true"/>
+            <column name="commission_slots_total" valueNumeric="6"/>
+            <column name="commission_slots_used" valueNumeric="3"/>
+        </insert>
+
+        <!-- ===================== PORTFOLIO ITEMS ===================== -->
+
+        <!-- Sakura Vision (artist_id=110) -->
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="137"/>
+            <column name="artist_id" valueNumeric="110"/>
+            <column name="title" value="Dragon Empress"/>
+            <column name="description" value="Semi-realistic portrait of an empress commanding a colossal serpent dragon, rendered with layered metallic armour and dramatic rim lighting."/>
+            <column name="image_url" value="https://picsum.photos/seed/sakura1/800/600"/>
+            <column name="category" value="Semi-Realistic Fantasy"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="138"/>
+            <column name="artist_id" valueNumeric="110"/>
+            <column name="title" value="Autumn Shrine Maiden"/>
+            <column name="description" value="Character study of a traditional shrine maiden surrounded by falling crimson leaves and firefly lanterns."/>
+            <column name="image_url" value="https://picsum.photos/seed/sakura2/800/600"/>
+            <column name="category" value="Semi-Realistic Fantasy"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="139"/>
+            <column name="artist_id" valueNumeric="110"/>
+            <column name="title" value="Frost Knight Awakening"/>
+            <column name="description" value="Full-body illustration of a knight emerging from an icy tomb, armour crystallised with frost and a determined gaze."/>
+            <column name="image_url" value="https://picsum.photos/seed/sakura3/800/600"/>
+            <column name="category" value="Semi-Realistic Fantasy"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="140"/>
+            <column name="artist_id" valueNumeric="110"/>
+            <column name="title" value="Sea Witch Ritual"/>
+            <column name="description" value="A sea witch performing a summoning ritual at the ocean floor, surrounded by bioluminescent creatures."/>
+            <column name="image_url" value="https://picsum.photos/seed/sakura4/800/600"/>
+            <column name="category" value="Semi-Realistic Fantasy"/>
+        </insert>
+
+        <!-- WillowGlow (artist_id=111) -->
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="141"/>
+            <column name="artist_id" valueNumeric="111"/>
+            <column name="title" value="Lantern Soul"/>
+            <column name="description" value="A spirit maiden releasing a glowing lantern into a starlit sky, with long flowing robes dissolving into light."/>
+            <column name="image_url" value="https://picsum.photos/seed/willow1/800/600"/>
+            <column name="category" value="Ethereal Fantasy"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="142"/>
+            <column name="artist_id" valueNumeric="111"/>
+            <column name="title" value="Moonbloom"/>
+            <column name="description" value="A character surrounded by giant luminescent flowers blooming under a full moon, with an atmospheric misty background."/>
+            <column name="image_url" value="https://picsum.photos/seed/willow2/800/600"/>
+            <column name="category" value="Ethereal Fantasy"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="143"/>
+            <column name="artist_id" valueNumeric="111"/>
+            <column name="title" value="The Last Ember"/>
+            <column name="description" value="A lone figure at the end of a burning world, holding the last ember of light in their hands."/>
+            <column name="image_url" value="https://picsum.photos/seed/willow3/800/600"/>
+            <column name="category" value="Dark Fantasy"/>
+        </insert>
+
+        <!-- IlyaStyle (artist_id=112) — CLOSED -->
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="144"/>
+            <column name="artist_id" valueNumeric="112"/>
+            <column name="title" value="Neon Rain Portrait"/>
+            <column name="description" value="Stylised bust portrait in a rain-soaked neon-lit city. Smooth cel shading with a moody cinematic palette."/>
+            <column name="image_url" value="https://picsum.photos/seed/ilya1/800/600"/>
+            <column name="category" value="Stylised Portraits"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="145"/>
+            <column name="artist_id" valueNumeric="112"/>
+            <column name="title" value="Autumn Reverie"/>
+            <column name="description" value="Half-body illustration of an original character reading a letter in a golden autumn setting."/>
+            <column name="image_url" value="https://picsum.photos/seed/ilya2/800/600"/>
+            <column name="category" value="Stylised Portraits"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="146"/>
+            <column name="artist_id" valueNumeric="112"/>
+            <column name="title" value="Street-Style Heroine"/>
+            <column name="description" value="Contemporary street-fashion OC with bold pastel highlights and a confident urban energy."/>
+            <column name="image_url" value="https://picsum.photos/seed/ilya3/800/600"/>
+            <column name="category" value="Character Illustration"/>
+        </insert>
+
+        <!-- NovaCanvas (artist_id=113) -->
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="147"/>
+            <column name="artist_id" valueNumeric="113"/>
+            <column name="title" value="Lady of the Crimson Court"/>
+            <column name="description" value="Painterly portrait of a noble woman in a flowing wine-red gown, with intricate gold embroidery and a crown of black roses."/>
+            <column name="image_url" value="https://picsum.photos/seed/novacanvas1/800/600"/>
+            <column name="category" value="Painterly Fantasy"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="148"/>
+            <column name="artist_id" valueNumeric="113"/>
+            <column name="title" value="Bloom Witch"/>
+            <column name="description" value="A young witch surrounded by impossible flowers blooming from her spell — soft lavender and gold tones."/>
+            <column name="image_url" value="https://picsum.photos/seed/novacanvas2/800/600"/>
+            <column name="category" value="Painterly Fantasy"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="149"/>
+            <column name="artist_id" valueNumeric="113"/>
+            <column name="title" value="Knight of Sorrows"/>
+            <column name="description" value="A female knight kneeling in a ruined chapel, armour dented and a single lily in her gauntlet."/>
+            <column name="image_url" value="https://picsum.photos/seed/novacanvas3/800/600"/>
+            <column name="category" value="Painterly Fantasy"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="150"/>
+            <column name="artist_id" valueNumeric="113"/>
+            <column name="title" value="Oracle at the Edge"/>
+            <column name="description" value="A figure standing at the edge of a cliff overlooking a moonlit sea, draped in star-embroidered robes."/>
+            <column name="image_url" value="https://picsum.photos/seed/novacanvas4/800/600"/>
+            <column name="category" value="Painterly Fantasy"/>
+        </insert>
+
+        <!-- LoishArt (artist_id=114) — CLOSED -->
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="151"/>
+            <column name="artist_id" valueNumeric="114"/>
+            <column name="title" value="Dreaming in Blue"/>
+            <column name="description" value="A dreamlike soft-focus portrait of a woman surrounded by blue flowers, with a hazy warm bokeh background."/>
+            <column name="image_url" value="https://picsum.photos/seed/loish1/800/600"/>
+            <column name="category" value="Painterly Portraits"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="152"/>
+            <column name="artist_id" valueNumeric="114"/>
+            <column name="title" value="Coral Horizon"/>
+            <column name="description" value="Sunset portrait with warm coral and gold tones, a character gazing toward the horizon with wind-blown hair."/>
+            <column name="image_url" value="https://picsum.photos/seed/loish2/800/600"/>
+            <column name="category" value="Painterly Portraits"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="153"/>
+            <column name="artist_id" valueNumeric="114"/>
+            <column name="title" value="Violet Memory"/>
+            <column name="description" value="Introspective portrait in deep violet and teal, a character half-turned with a melancholy expression."/>
+            <column name="image_url" value="https://picsum.photos/seed/loish3/800/600"/>
+            <column name="category" value="Painterly Portraits"/>
+        </insert>
+
+        <!-- DynaMike (artist_id=115) -->
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="154"/>
+            <column name="artist_id" valueNumeric="115"/>
+            <column name="title" value="Speed Force Break"/>
+            <column name="description" value="A speedster character breaking the sound barrier, motion-blur trails and shattered asphalt all around."/>
+            <column name="image_url" value="https://picsum.photos/seed/dyna1/800/600"/>
+            <column name="category" value="Dynamic Action"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="155"/>
+            <column name="artist_id" valueNumeric="115"/>
+            <column name="title" value="Dual-Blade Warrior"/>
+            <column name="description" value="A dual-wielding swordsman mid-spin, blades leaving streaks of lightning energy through the air."/>
+            <column name="image_url" value="https://picsum.photos/seed/dyna2/800/600"/>
+            <column name="category" value="Dynamic Action"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="156"/>
+            <column name="artist_id" valueNumeric="115"/>
+            <column name="title" value="Urban Hero Reveal"/>
+            <column name="description" value="Superhero stepping out of shadow into a rain-soaked street, dramatic upward angle with city lights reflected below."/>
+            <column name="image_url" value="https://picsum.photos/seed/dyna3/800/600"/>
+            <column name="category" value="Character Reveal"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="157"/>
+            <column name="artist_id" valueNumeric="115"/>
+            <column name="title" value="Final Clash"/>
+            <column name="description" value="Two rivals clashing mid-air against an explosive sky, impact shockwave sending debris in all directions."/>
+            <column name="image_url" value="https://picsum.photos/seed/dyna4/800/600"/>
+            <column name="category" value="Dynamic Action"/>
+        </insert>
+
+        <!-- ===================== SERVICES ===================== -->
+
+        <!-- Sakura Vision (artist_id=110) -->
+        <insert tableName="services">
+            <column name="id" valueNumeric="123"/>
+            <column name="artist_id" valueNumeric="110"/>
+            <column name="title" value="Semi-Realistic Character Portrait"/>
+            <column name="description" value="Painterly bust or half-body portrait with a richly detailed background, dramatic lighting, and full cel-shading. Perfect for OCs, book covers, and gaming avatars. 2 revision rounds included."/>
+            <column name="price" valueNumeric="1200"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="8"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="124"/>
+            <column name="artist_id" valueNumeric="110"/>
+            <column name="title" value="Fantasy Full-Body Illustration"/>
+            <column name="description" value="Fully rendered full-body illustration with detailed costume, weapon, and environment. Cinematic lighting. Suitable for book covers, game splash art, and personal commissions. Includes 3 revision rounds."/>
+            <column name="price" valueNumeric="2800"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="18"/>
+            <column name="deadline_flexible" valueBoolean="true"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- WillowGlow (artist_id=111) -->
+        <insert tableName="services">
+            <column name="id" valueNumeric="125"/>
+            <column name="artist_id" valueNumeric="111"/>
+            <column name="title" value="Ethereal Character Illustration"/>
+            <column name="description" value="Luminous, atmospheric character portrait with a signature glowing light effect and painterly background. Every piece has a unique mood and storytelling quality. 2 revision rounds."/>
+            <column name="price" valueNumeric="1500"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="10"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="126"/>
+            <column name="artist_id" valueNumeric="111"/>
+            <column name="title" value="Dark Fantasy Scene"/>
+            <column name="description" value="Multi-character dark fantasy scene with full environmental design, atmospheric lighting, and cinematic composition. Ideal for story covers, card art, and tabletop RPG projects. 2 revision rounds."/>
+            <column name="price" valueNumeric="3000"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="21"/>
+            <column name="deadline_flexible" valueBoolean="true"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- IlyaStyle (artist_id=112) — ARTIST CLOSED -->
+        <insert tableName="services">
+            <column name="id" valueNumeric="127"/>
+            <column name="artist_id" valueNumeric="112"/>
+            <column name="title" value="Stylised Character Portrait"/>
+            <column name="description" value="Bust-up stylised portrait with smooth cel-shading and a distinctive semi-realistic anime influence. Clean lineart, expressive face, gradient background. Currently unavailable — queue is full."/>
+            <column name="price" valueNumeric="900"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="6"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="128"/>
+            <column name="artist_id" valueNumeric="112"/>
+            <column name="title" value="Fashion Character Illustration"/>
+            <column name="description" value="Half or full-body contemporary character illustration with an emphasis on clothing detail, hair, and attitude. Street fashion, school uniform, fantasy attire — your choice. Queue currently full."/>
+            <column name="price" valueNumeric="1800"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="10"/>
+            <column name="deadline_flexible" valueBoolean="true"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- NovaCanvas (artist_id=113) -->
+        <insert tableName="services">
+            <column name="id" valueNumeric="129"/>
+            <column name="artist_id" valueNumeric="113"/>
+            <column name="title" value="Painterly Fantasy Portrait"/>
+            <column name="description" value="Bust or half-body portrait in a rich painterly style with an emphasis on fabric texture, jewellery detail, and a moody atmospheric background. Inspired by Pre-Raphaelite painting. 2 revision rounds."/>
+            <column name="price" valueNumeric="1100"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="9"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="130"/>
+            <column name="artist_id" valueNumeric="113"/>
+            <column name="title" value="Full Fantasy Illustration"/>
+            <column name="description" value="Full-body fantasy illustration with elaborate costume design, a painted environment, and storytelling composition. Ideal for book covers, character reveals, and collector prints. Includes 3 revision rounds."/>
+            <column name="price" valueNumeric="2200"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="16"/>
+            <column name="deadline_flexible" valueBoolean="true"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- LoishArt (artist_id=114) — ARTIST CLOSED -->
+        <insert tableName="services">
+            <column name="id" valueNumeric="131"/>
+            <column name="artist_id" valueNumeric="114"/>
+            <column name="title" value="Soft Painterly Portrait"/>
+            <column name="description" value="Intimate, emotionally warm character portrait with a soft painterly finish and harmonious colour palette. Whether serene, wistful, or joyful — I capture the feeling you want. Currently unavailable."/>
+            <column name="price" valueNumeric="1000"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="7"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="132"/>
+            <column name="artist_id" valueNumeric="114"/>
+            <column name="title" value="Expressive Character Study"/>
+            <column name="description" value="Detailed character study with attention to lighting, skin texture, and emotional expression. Inspired by classical oil painting techniques. Queue currently closed."/>
+            <column name="price" valueNumeric="1700"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="12"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- DynaMike (artist_id=115) -->
+        <insert tableName="services">
+            <column name="id" valueNumeric="133"/>
+            <column name="artist_id" valueNumeric="115"/>
+            <column name="title" value="Dynamic Character Illustration"/>
+            <column name="description" value="High-energy, action-packed character illustration with a dynamic pose, bold colours, and motion-blur effects. Perfect for hero reveals, game card art, and personal projects. 2 revision rounds."/>
+            <column name="price" valueNumeric="1300"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="7"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="134"/>
+            <column name="artist_id" valueNumeric="115"/>
+            <column name="title" value="Action Scene Composition"/>
+            <column name="description" value="Multi-character action scene with a cinematic angle, explosive effects, and environmental storytelling. Two characters included in base price. Great for fighting game splash art, comic panels, and animated series pitches."/>
+            <column name="price" valueNumeric="2600"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="14"/>
+            <column name="deadline_flexible" valueBoolean="true"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ===================== RESET SEQUENCES ===================== -->
+        <sql>SELECT setval('users_id_seq', (SELECT MAX(id) FROM users));</sql>
+        <sql>SELECT setval('artist_profiles_id_seq', (SELECT MAX(id) FROM artist_profiles));</sql>
+        <sql>SELECT setval('portfolio_items_id_seq', (SELECT MAX(id) FROM portfolio_items));</sql>
+        <sql>SELECT setval('services_id_seq', (SELECT MAX(id) FROM services));</sql>
+
+    </changeSet>
+
+</databaseChangeLog>

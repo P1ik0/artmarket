@@ -1,0 +1,742 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="030-add-more-artists-2" author="artmarket">
+
+        <!-- ===================== NEW USERS (116–121) ===================== -->
+
+        <insert tableName="users">
+            <column name="id" valueNumeric="116"/>
+            <column name="email" value="yuumei@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="ARTIST"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="users">
+            <column name="id" valueNumeric="117"/>
+            <column name="email" value="artgemstyle@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="ARTIST"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="users">
+            <column name="id" valueNumeric="118"/>
+            <column name="email" value="cosmicbrush@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="ARTIST"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="users">
+            <column name="id" valueNumeric="119"/>
+            <column name="email" value="moonpetal@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="ARTIST"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="users">
+            <column name="id" valueNumeric="120"/>
+            <column name="email" value="conceptkai@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="ARTIST"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="users">
+            <column name="id" valueNumeric="121"/>
+            <column name="email" value="inkshadow@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="ARTIST"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ===================== NEW ARTIST PROFILES ===================== -->
+
+        <!-- 116 — YuumeiArt (emotional environmental storytelling, inspired by Wenqing Yan) -->
+        <insert tableName="artist_profiles">
+            <column name="id" valueNumeric="116"/>
+            <column name="user_id" valueNumeric="116"/>
+            <column name="display_name" value="YuumeiArt"/>
+            <column name="bio" value="Digital artist and storyteller specialising in emotionally charged environmental illustrations. My work blends watercolour textures with digital depth — quiet forests, rainy cityscapes, and solitary figures that carry entire worlds inside them. I believe every image should make you feel something you didn't expect. Open for personal commissions, book covers, and editorial projects."/>
+            <column name="avatar_url" value="https://api.dicebear.com/7.x/avataaars/svg?seed=YuumeiArt"/>
+            <column name="banner_url" value="https://picsum.photos/seed/yuumeibanner/1200/300"/>
+            <column name="instagram_url" value="https://instagram.com/yuumei.art"/>
+            <column name="telegram_url" value="https://t.me/yuumei_art"/>
+            <column name="avg_rating" valueNumeric="4.7"/>
+            <column name="total_orders" valueNumeric="38"/>
+            <column name="is_open_for_commissions" valueBoolean="true"/>
+            <column name="commission_slots_total" valueNumeric="4"/>
+            <column name="commission_slots_used" valueNumeric="1"/>
+        </insert>
+
+        <!-- 117 — ArtgemStyle (crisp vibrant character illustration, inspired by Artgerm/Stanley Lau) -->
+        <insert tableName="artist_profiles">
+            <column name="id" valueNumeric="117"/>
+            <column name="user_id" valueNumeric="117"/>
+            <column name="display_name" value="ArtgemStyle"/>
+            <column name="bio" value="Character illustrator with a clean, high-contrast aesthetic and a love for dynamic poses and bold colour. My style is defined by crisp linework, flawless skin rendering, and cinematic framing. I draw from comic book tradition and fashion photography — creating illustrations that feel polished, contemporary, and immediately striking. Ideal for OC portraits, comic covers, and brand character design."/>
+            <column name="avatar_url" value="https://api.dicebear.com/7.x/avataaars/svg?seed=ArtgemStyle"/>
+            <column name="banner_url" value="https://picsum.photos/seed/artgembanner/1200/300"/>
+            <column name="instagram_url" value="https://instagram.com/artgemstyle"/>
+            <column name="telegram_url" value="https://t.me/artgemstyle"/>
+            <column name="avg_rating" valueNumeric="4.9"/>
+            <column name="total_orders" valueNumeric="127"/>
+            <column name="is_open_for_commissions" valueBoolean="true"/>
+            <column name="commission_slots_total" valueNumeric="5"/>
+            <column name="commission_slots_used" valueNumeric="2"/>
+        </insert>
+
+        <!-- 118 — CosmicBrush (epic painterly fantasy, inspired by Greg Rutkowski) — CLOSED -->
+        <insert tableName="artist_profiles">
+            <column name="id" valueNumeric="118"/>
+            <column name="user_id" valueNumeric="118"/>
+            <column name="display_name" value="CosmicBrush"/>
+            <column name="bio" value="Painterly fantasy artist specialising in epic landscapes, battle scenes, and mythical characters rendered in a loose, oil-like digital technique. Golden light, dramatic storm skies, ancient ruins — I paint the worlds you read about in novels. My queue is currently full and closed. Follow me on Instagram or Telegram for updates when new slots open. Thank you for the overwhelming support!"/>
+            <column name="avatar_url" value="https://api.dicebear.com/7.x/avataaars/svg?seed=CosmicBrush"/>
+            <column name="banner_url" value="https://picsum.photos/seed/cosmicbanner/1200/300"/>
+            <column name="instagram_url" value="https://instagram.com/cosmicbrush.art"/>
+            <column name="telegram_url" value="https://t.me/cosmicbrush"/>
+            <column name="avg_rating" valueNumeric="5.0"/>
+            <column name="total_orders" valueNumeric="203"/>
+            <column name="is_open_for_commissions" valueBoolean="false"/>
+            <column name="commission_slots_total" valueNumeric="6"/>
+            <column name="commission_slots_used" valueNumeric="6"/>
+        </insert>
+
+        <!-- 119 — MoonPetal (soft pastel magical girl, inspired by modern cute anime artists) -->
+        <insert tableName="artist_profiles">
+            <column name="id" valueNumeric="119"/>
+            <column name="user_id" valueNumeric="119"/>
+            <column name="display_name" value="MoonPetal"/>
+            <column name="bio" value="Soft pastel illustrator with a love for magical girl aesthetics, cute characters, and dreamy colour palettes. I specialise in cosy character portraits, kawaii chibi sets, and romantic seasonal illustrations — think cherry blossoms, starry skies, and glowing wands. Perfect for avatars, Vtuber assets, Webtoon characters, and heartfelt personal commissions."/>
+            <column name="avatar_url" value="https://api.dicebear.com/7.x/avataaars/svg?seed=MoonPetal"/>
+            <column name="banner_url" value="https://picsum.photos/seed/moonpetalbanner/1200/300"/>
+            <column name="instagram_url" value="https://instagram.com/moonpetal.draw"/>
+            <column name="avg_rating" valueNumeric="4.5"/>
+            <column name="total_orders" valueNumeric="21"/>
+            <column name="is_open_for_commissions" valueBoolean="true"/>
+            <column name="commission_slots_total" valueNumeric="3"/>
+            <column name="commission_slots_used" valueNumeric="0"/>
+        </insert>
+
+        <!-- 120 — ConceptKai (game character concept art, inspired by Hyung-tae Kim) -->
+        <insert tableName="artist_profiles">
+            <column name="id" valueNumeric="120"/>
+            <column name="user_id" valueNumeric="120"/>
+            <column name="display_name" value="ConceptKai"/>
+            <column name="bio" value="Game concept artist and character designer with a passion for intricate armour, elaborate costumes, and expressive silhouettes. I approach every design as a visual worldbuilding exercise — the shapes, materials, and colour palette should tell a story about who this character is before they say a word. Experienced in RPG, MOBA, and card game visual styles. Available for character sheets, turnarounds, and splash art."/>
+            <column name="avatar_url" value="https://api.dicebear.com/7.x/avataaars/svg?seed=ConceptKai"/>
+            <column name="banner_url" value="https://picsum.photos/seed/kaiconceptbanner/1200/300"/>
+            <column name="instagram_url" value="https://instagram.com/conceptkai.art"/>
+            <column name="telegram_url" value="https://t.me/conceptkai"/>
+            <column name="avg_rating" valueNumeric="4.8"/>
+            <column name="total_orders" valueNumeric="76"/>
+            <column name="is_open_for_commissions" valueBoolean="true"/>
+            <column name="commission_slots_total" valueNumeric="4"/>
+            <column name="commission_slots_used" valueNumeric="2"/>
+        </insert>
+
+        <!-- 121 — InkShadow (gothic dark fantasy ink, inspired by Daniela Uhlig) — CLOSED -->
+        <insert tableName="artist_profiles">
+            <column name="id" valueNumeric="121"/>
+            <column name="user_id" valueNumeric="121"/>
+            <column name="display_name" value="InkShadow"/>
+            <column name="bio" value="Gothic illustrator working in a signature high-contrast ink style with touches of digital watercolour. I draw the darker corners of fantasy — black-winged creatures, shadowy sorcerers, thorned roses, and moonlit graveyards. My work takes influence from Victorian illustration, Art Nouveau, and heavy-metal album art. Queue is currently closed. DM me on Telegram for waitlist spots."/>
+            <column name="avatar_url" value="https://api.dicebear.com/7.x/avataaars/svg?seed=InkShadow"/>
+            <column name="banner_url" value="https://picsum.photos/seed/inkshadowbanner/1200/300"/>
+            <column name="instagram_url" value="https://instagram.com/inkshadow.studio"/>
+            <column name="telegram_url" value="https://t.me/inkshadow"/>
+            <column name="avg_rating" valueNumeric="4.6"/>
+            <column name="total_orders" valueNumeric="58"/>
+            <column name="is_open_for_commissions" valueBoolean="false"/>
+            <column name="commission_slots_total" valueNumeric="3"/>
+            <column name="commission_slots_used" valueNumeric="3"/>
+        </insert>
+
+        <!-- ===================== PORTFOLIO ITEMS ===================== -->
+
+        <!-- YuumeiArt (116) -->
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="158"/>
+            <column name="artist_id" valueNumeric="116"/>
+            <column name="title" value="Rain Between Us"/>
+            <column name="description" value="Two figures standing on opposite sides of a rain-soaked street, connected only by their shared gaze through sheets of falling rain. Muted blue palette with warm lamp glow."/>
+            <column name="image_url" value="https://picsum.photos/seed/yuumei1/800/600"/>
+            <column name="category" value="Environmental Storytelling"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="159"/>
+            <column name="artist_id" valueNumeric="116"/>
+            <column name="title" value="The Forest Remembers"/>
+            <column name="description" value="A lone wanderer resting at the foot of an ancient tree, its roots glowing faintly with embedded memories. Watercolour-inspired textures over a misty woodland backdrop."/>
+            <column name="image_url" value="https://picsum.photos/seed/yuumei2/800/600"/>
+            <column name="category" value="Nature Fantasy"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="160"/>
+            <column name="artist_id" valueNumeric="116"/>
+            <column name="title" value="Last Letter"/>
+            <column name="description" value="A girl sitting by a frost-covered window at dusk, reading a letter that makes her smile despite the tears. Intimate, emotionally raw storytelling illustration."/>
+            <column name="image_url" value="https://picsum.photos/seed/yuumei3/800/600"/>
+            <column name="category" value="Emotional Portrait"/>
+        </insert>
+
+        <!-- ArtgemStyle (117) -->
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="161"/>
+            <column name="artist_id" valueNumeric="117"/>
+            <column name="title" value="Steel &amp; Silk"/>
+            <column name="description" value="A futuristic female warrior in form-fitted chrome armour, holding a single red rose. Crisp linework, high-saturation lighting, and a bold graphic background."/>
+            <column name="image_url" value="https://picsum.photos/seed/artgem1/800/600"/>
+            <column name="category" value="Character Illustration"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="162"/>
+            <column name="artist_id" valueNumeric="117"/>
+            <column name="title" value="Starfall Sorceress"/>
+            <column name="description" value="A sorceress summoning a cascade of falling stars, her robes caught mid-swirl in a dramatic upward gust. Vibrant purples and golds on a deep cosmic background."/>
+            <column name="image_url" value="https://picsum.photos/seed/artgem2/800/600"/>
+            <column name="category" value="Fantasy Character"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="163"/>
+            <column name="artist_id" valueNumeric="117"/>
+            <column name="title" value="Crimson Overdrive"/>
+            <column name="description" value="High-energy action pin-up of a racer character stepping out of a crashed vehicle, expression equal parts fury and confidence. Comic-book influence with a cinematic finish."/>
+            <column name="image_url" value="https://picsum.photos/seed/artgem3/800/600"/>
+            <column name="category" value="Action Character"/>
+        </insert>
+
+        <!-- CosmicBrush (118) — CLOSED -->
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="164"/>
+            <column name="artist_id" valueNumeric="118"/>
+            <column name="title" value="Dragon's Reach"/>
+            <column name="description" value="A colossal stone dragon awakening from a mountainside, with a tiny knight silhouetted against the golden sunrise below. Epic scale, loose painterly brushwork."/>
+            <column name="image_url" value="https://picsum.photos/seed/cosmic1/800/600"/>
+            <column name="category" value="Epic Fantasy"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="165"/>
+            <column name="artist_id" valueNumeric="118"/>
+            <column name="title" value="The Siege at Dawnwall"/>
+            <column name="description" value="A thousand-strong army breaching a fortress gate in the first light of morning — fire, smoke, and glinting armour filling the frame. Inspired by historical oil painting compositions."/>
+            <column name="image_url" value="https://picsum.photos/seed/cosmic2/800/600"/>
+            <column name="category" value="Battle Scene"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="166"/>
+            <column name="artist_id" valueNumeric="118"/>
+            <column name="title" value="Throne of Storms"/>
+            <column name="description" value="A god-king sitting on a throne of crackling lightning, crown of dark clouds, and a kingdom stretching endlessly below. Atmospheric depth with a violet and gold palette."/>
+            <column name="image_url" value="https://picsum.photos/seed/cosmic3/800/600"/>
+            <column name="category" value="Epic Fantasy"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="167"/>
+            <column name="artist_id" valueNumeric="118"/>
+            <column name="title" value="Ruins of the First Age"/>
+            <column name="description" value="Overgrown ancient ruins at golden hour, with a lone cloaked scholar taking notes at the base of a fallen statue. Rich environmental storytelling with a documentary painting feel."/>
+            <column name="image_url" value="https://picsum.photos/seed/cosmic4/800/600"/>
+            <column name="category" value="Fantasy Landscape"/>
+        </insert>
+
+        <!-- MoonPetal (119) -->
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="168"/>
+            <column name="artist_id" valueNumeric="119"/>
+            <column name="title" value="Starlight Guardian"/>
+            <column name="description" value="A magical girl in a flowing white-and-pink dress, holding a crescent wand aloft with star confetti raining around her. Soft pastel palette, dreamy backlighting."/>
+            <column name="image_url" value="https://picsum.photos/seed/moonpetal1/800/600"/>
+            <column name="category" value="Magical Girl"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="169"/>
+            <column name="artist_id" valueNumeric="119"/>
+            <column name="title" value="Sakura Season Chibis"/>
+            <column name="description" value="A set of four chibi characters enjoying cherry blossom season — picnicking, chasing petals, and napping under the trees. Perfect for sticker sets or seasonal cards."/>
+            <column name="image_url" value="https://picsum.photos/seed/moonpetal2/800/600"/>
+            <column name="category" value="Chibi Set"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="170"/>
+            <column name="artist_id" valueNumeric="119"/>
+            <column name="title" value="Cotton Candy Dreams"/>
+            <column name="description" value="An original pastel fantasy character floating in a sky made of soft clouds and oversized candy. Sweet and cosy vibes with a warm lavender-pink colour story."/>
+            <column name="image_url" value="https://picsum.photos/seed/moonpetal3/800/600"/>
+            <column name="category" value="Cute Fantasy"/>
+        </insert>
+
+        <!-- ConceptKai (120) -->
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="171"/>
+            <column name="artist_id" valueNumeric="120"/>
+            <column name="title" value="Iron Veil — Paladin Concept"/>
+            <column name="description" value="A full character concept sheet for a holy paladin — front, side, and back silhouettes, close-up of helm and pauldrons, material callouts. Clean and professional game-ready presentation."/>
+            <column name="image_url" value="https://picsum.photos/seed/kai1/800/600"/>
+            <column name="category" value="Game Concept Art"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="172"/>
+            <column name="artist_id" valueNumeric="120"/>
+            <column name="title" value="Voidwalker Splash Art"/>
+            <column name="description" value="Full splash art for a dark mage character stepping through a dimensional rift. Neon purple and black, with intricate rune-covered robes and a dramatic pose. Suitable for card art or MOBA champion art."/>
+            <column name="image_url" value="https://picsum.photos/seed/kai2/800/600"/>
+            <column name="category" value="Splash Art"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="173"/>
+            <column name="artist_id" valueNumeric="120"/>
+            <column name="title" value="Desert Scout Costume Design"/>
+            <column name="description" value="Original costume design for a desert scout mercenary — layered linen, hidden blades, sand goggles, and survival gear annotated with material notes. Three colour variants included."/>
+            <column name="image_url" value="https://picsum.photos/seed/kai3/800/600"/>
+            <column name="category" value="Costume Design"/>
+        </insert>
+
+        <!-- InkShadow (121) — CLOSED -->
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="174"/>
+            <column name="artist_id" valueNumeric="121"/>
+            <column name="title" value="The Thorn Queen"/>
+            <column name="description" value="A Victorian-era queen enthroned on a throne of twisted black roses and barbed wire, her expression cold and regal. High-contrast ink with selective watercolour staining."/>
+            <column name="image_url" value="https://picsum.photos/seed/ink1/800/600"/>
+            <column name="category" value="Gothic Portrait"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="175"/>
+            <column name="artist_id" valueNumeric="121"/>
+            <column name="title" value="Bone Cathedral"/>
+            <column name="description" value="An ink illustration of a cathedral constructed entirely from skeletal remains, with a lone priest raising a lantern at the altar. Dense cross-hatching and deep shadows."/>
+            <column name="image_url" value="https://picsum.photos/seed/ink2/800/600"/>
+            <column name="category" value="Dark Fantasy"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="176"/>
+            <column name="artist_id" valueNumeric="121"/>
+            <column name="title" value="Moth &amp; Moon"/>
+            <column name="description" value="Art Nouveau-influenced illustration of a woman transforming into a giant moth under a full moon, her hair spreading into wings. Delicate ink linework with a midnight-blue wash."/>
+            <column name="image_url" value="https://picsum.photos/seed/ink3/800/600"/>
+            <column name="category" value="Art Nouveau Gothic"/>
+        </insert>
+
+        <!-- ===================== SERVICES (135–146) ===================== -->
+
+        <!-- YuumeiArt (116) -->
+        <insert tableName="services">
+            <column name="id" valueNumeric="135"/>
+            <column name="artist_id" valueNumeric="116"/>
+            <column name="title" value="Emotional Story Illustration"/>
+            <column name="description" value="A full narrative illustration capturing a specific moment, mood, or memory. Watercolour-influenced textures, rich environmental detail, and a colour story matched to the emotional tone you describe. Perfect for personal gifts, book chapters, and printed keepsakes. 2 revision rounds included."/>
+            <column name="price" valueNumeric="1400"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="10"/>
+            <column name="deadline_flexible" valueBoolean="true"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="136"/>
+            <column name="artist_id" valueNumeric="116"/>
+            <column name="title" value="Atmospheric Environment Painting"/>
+            <column name="description" value="A standalone environmental piece — a landscape, a room, a cityscape — painted with emotional intent. No character required. Ideal for book covers, album art, or simply a beautiful world you want to exist. Includes 2 revision rounds."/>
+            <column name="price" valueNumeric="1800"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="12"/>
+            <column name="deadline_flexible" valueBoolean="true"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ArtgemStyle (117) -->
+        <insert tableName="services">
+            <column name="id" valueNumeric="137"/>
+            <column name="artist_id" valueNumeric="117"/>
+            <column name="title" value="Pin-Up Character Portrait"/>
+            <column name="description" value="Crisp, high-gloss character illustration in a bold pin-up style. Bust or half-body with a clean background or simple gradient. Expressive face, polished skin rendering, dynamic hair. Great for OC portraits, social media profile art, and personal badges. 2 revision rounds included."/>
+            <column name="price" valueNumeric="950"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="6"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="138"/>
+            <column name="artist_id" valueNumeric="117"/>
+            <column name="title" value="Comic Book Cover Illustration"/>
+            <column name="description" value="A full-page comic cover illustration with a character or group in a dynamic pose, a detailed background, and graphic title-space framing. Output at print resolution (300 DPI, A4). Suitable for self-published comics, zines, and fanzines. 3 revision rounds included."/>
+            <column name="price" valueNumeric="2400"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="14"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- CosmicBrush (118) — CLOSED -->
+        <insert tableName="services">
+            <column name="id" valueNumeric="139"/>
+            <column name="artist_id" valueNumeric="118"/>
+            <column name="title" value="Epic Fantasy Landscape"/>
+            <column name="description" value="Sweeping painterly fantasy landscape — mountains, ruins, magical storms, ancient forests. Loose oil-like brushwork with rich atmospheric depth and dramatic sky. Ideal for book covers, map illustrations, and game world art. Currently unavailable — queue is full."/>
+            <column name="price" valueNumeric="2000"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="14"/>
+            <column name="deadline_flexible" valueBoolean="true"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="140"/>
+            <column name="artist_id" valueNumeric="118"/>
+            <column name="title" value="Epic Battle Scene"/>
+            <column name="description" value="Multi-figure battle scene rendered in a historically influenced painterly style. Two main heroes and a crowd suggestion in base price. Smoke, fire, and atmospheric haze included. Queue currently closed — follow for reopen announcement."/>
+            <column name="price" valueNumeric="3500"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="22"/>
+            <column name="deadline_flexible" valueBoolean="true"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- MoonPetal (119) -->
+        <insert tableName="services">
+            <column name="id" valueNumeric="141"/>
+            <column name="artist_id" valueNumeric="119"/>
+            <column name="title" value="Magical Girl Character Design"/>
+            <column name="description" value="A full-body magical girl or fantasy character illustration in a soft pastel style. Flowing costume, signature wand or weapon, and a sparkly background. Perfect for Vtuber personas, OC reveals, and personal art. 2 revision rounds included."/>
+            <column name="price" valueNumeric="800"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="7"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="142"/>
+            <column name="artist_id" valueNumeric="119"/>
+            <column name="title" value="Chibi Character Set"/>
+            <column name="description" value="Set of 3 chibi (SD) versions of your character in different poses or expressions. Transparent PNG output, suitable for sticker packs, emotes, or printed merchandise. 1 revision round per chibi included."/>
+            <column name="price" valueNumeric="1100"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="9"/>
+            <column name="deadline_flexible" valueBoolean="true"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ConceptKai (120) -->
+        <insert tableName="services">
+            <column name="id" valueNumeric="143"/>
+            <column name="artist_id" valueNumeric="120"/>
+            <column name="title" value="Game Character Concept Sheet"/>
+            <column name="description" value="Professional concept sheet for a game-ready character — front, side, and back silhouette views with close-up details of key design elements. Material and colour annotations included. Suitable for game dev, tabletop RPG, and personal worldbuilding projects. 2 revision rounds included."/>
+            <column name="price" valueNumeric="1600"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="10"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="144"/>
+            <column name="artist_id" valueNumeric="120"/>
+            <column name="title" value="Splash Art / Game Card Illustration"/>
+            <column name="description" value="Cinematic single-character or two-character splash art in a game-polished style — dramatic pose, detailed costume, particle effects, and a complementary background. Ideal for card games, MOBA ability art, and gacha game characters. Includes 3 revision rounds."/>
+            <column name="price" valueNumeric="2800"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="16"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- InkShadow (121) — CLOSED -->
+        <insert tableName="services">
+            <column name="id" valueNumeric="145"/>
+            <column name="artist_id" valueNumeric="121"/>
+            <column name="title" value="Gothic Ink Portrait"/>
+            <column name="description" value="Bust or half-body portrait in a signature high-contrast ink style with selective digital watercolour staining. Gothic, dark fantasy, and Victorian aesthetics welcome. Black-and-white or limited colour palette. Currently unavailable — queue full."/>
+            <column name="price" valueNumeric="1100"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="8"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="146"/>
+            <column name="artist_id" valueNumeric="121"/>
+            <column name="title" value="Dark Fantasy Scene Illustration"/>
+            <column name="description" value="A full environmental dark fantasy scene — graveyard rituals, cursed forests, haunted architecture — rendered in ink with atmospheric depth. Cross-hatching, deep shadows, and selective colour highlights. Queue closed; DM for waitlist."/>
+            <column name="price" valueNumeric="2100"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="14"/>
+            <column name="deadline_flexible" valueBoolean="true"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ===================== SERVICE EXTRAS (for services 135–146) ===================== -->
+
+        <!-- YuumeiArt — Emotional Story Illustration (135) -->
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="135"/>
+            <column name="title" value="Second Character"/>
+            <column name="description" value="Add a second character to the scene, fully rendered and integrated into the narrative composition."/>
+            <column name="price" valueNumeric="550"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="135"/>
+            <column name="title" value="Printed Postcard Version"/>
+            <column name="description" value="Export optimised for print at 300 DPI with 3mm bleed — ready to send to a print house."/>
+            <column name="price" valueNumeric="150"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="135"/>
+            <column name="title" value="Extended Emotional Consultation"/>
+            <column name="description" value="60-minute voice/video consultation to deeply explore the mood, memory, or story behind your commission before I start sketching."/>
+            <column name="price" valueNumeric="200"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- YuumeiArt — Atmospheric Environment Painting (136) -->
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="136"/>
+            <column name="title" value="Add a Figure"/>
+            <column name="description" value="Add one human or creature silhouette to the environment to provide scale and narrative focus."/>
+            <column name="price" valueNumeric="400"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="136"/>
+            <column name="title" value="Panoramic Format (2:1)"/>
+            <column name="description" value="Expand the canvas to a wide panoramic format — ideal for desktop wallpapers, book endpapers, and banner art."/>
+            <column name="price" valueNumeric="300"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="136"/>
+            <column name="title" value="Season Variant"/>
+            <column name="description" value="A second version of the same scene in a different season (e.g. summer → winter) with adjusted lighting and colour."/>
+            <column name="price" valueNumeric="700"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ArtgemStyle — Pin-Up Character Portrait (137) -->
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="137"/>
+            <column name="title" value="Detailed Background"/>
+            <column name="description" value="Replace the simple gradient with a fully rendered thematic background (cityscape, studio, fantasy setting)."/>
+            <column name="price" valueNumeric="400"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="137"/>
+            <column name="title" value="Alternate Outfit Version"/>
+            <column name="description" value="A second version of the same portrait with a different costume or outfit design."/>
+            <column name="price" valueNumeric="500"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="137"/>
+            <column name="title" value="Commercial License"/>
+            <column name="description" value="Full commercial usage rights — print merchandise, sell prints, use in branding. Non-exclusive."/>
+            <column name="price" valueNumeric="700"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ArtgemStyle — Comic Book Cover Illustration (138) -->
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="138"/>
+            <column name="title" value="Second Character"/>
+            <column name="description" value="Add a second fully rendered character to the cover composition."/>
+            <column name="price" valueNumeric="600"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="138"/>
+            <column name="title" value="Logo / Title Lettering Design"/>
+            <column name="description" value="Custom hand-styled lettering for the comic series name or issue title, integrated into the cover layout."/>
+            <column name="price" valueNumeric="350"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="138"/>
+            <column name="title" value="Variant Cover (Alternate Palette)"/>
+            <column name="description" value="A second version of the finished cover with an alternate colour palette — classic for collector editions."/>
+            <column name="price" valueNumeric="800"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- CosmicBrush — Epic Fantasy Landscape (139) -->
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="139"/>
+            <column name="title" value="Hero Figure in Foreground"/>
+            <column name="description" value="Add one fully rendered protagonist figure in the foreground to anchor the scene and provide narrative focus."/>
+            <column name="price" valueNumeric="600"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="139"/>
+            <column name="title" value="Time-of-Day Variant"/>
+            <column name="description" value="A second lighting pass on the same scene — dawn, midday, or night — for a completely different atmosphere."/>
+            <column name="price" valueNumeric="650"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="139"/>
+            <column name="title" value="Ultra HD Export (8K)"/>
+            <column name="description" value="Final file exported at 8K resolution for large-format prints, banners, and ultra-wide wallpapers."/>
+            <column name="price" valueNumeric="250"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- CosmicBrush — Epic Battle Scene (140) -->
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="140"/>
+            <column name="title" value="Third Named Hero"/>
+            <column name="description" value="Add a third distinct, fully rendered hero character to the battle composition."/>
+            <column name="price" valueNumeric="800"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="140"/>
+            <column name="title" value="Defeated Enemy in Scene"/>
+            <column name="description" value="Include a notable fallen enemy or monster in the foreground to complete the narrative arc of the battle."/>
+            <column name="price" valueNumeric="450"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- MoonPetal — Magical Girl Character Design (141) -->
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="141"/>
+            <column name="title" value="Transformation Sequence Panel"/>
+            <column name="description" value="A 3-panel transformation sequence in chibi style showing the character powering up into their magical form."/>
+            <column name="price" valueNumeric="450"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="141"/>
+            <column name="title" value="Animated Sparkle Loop"/>
+            <column name="description" value="A short looping GIF animation (3–5 seconds) of sparkles and glowing effects layered over the finished illustration."/>
+            <column name="price" valueNumeric="350"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="141"/>
+            <column name="title" value="Vtuber-Ready PNG Cutout"/>
+            <column name="description" value="Cleaned transparent PNG with separate layer exports for hair, body, and accessories — Vtuber-rig-ready format."/>
+            <column name="price" valueNumeric="300"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- MoonPetal — Chibi Character Set (142) -->
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="142"/>
+            <column name="title" value="Extra Chibi (+1)"/>
+            <column name="description" value="Add a 4th chibi to the set with its own unique pose or expression."/>
+            <column name="price" valueNumeric="320"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="142"/>
+            <column name="title" value="Seasonal Outfit Variant"/>
+            <column name="description" value="Re-dress one or all chibis in a seasonal or holiday outfit (summer, winter, Halloween, etc.)."/>
+            <column name="price" valueNumeric="250"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="142"/>
+            <column name="title" value="Sticker Sheet Layout"/>
+            <column name="description" value="Arrange all chibis on a formatted A5 sticker sheet with a decorative border — print-ready PDF included."/>
+            <column name="price" valueNumeric="180"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ConceptKai — Game Character Concept Sheet (143) -->
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="143"/>
+            <column name="title" value="Facial Expression Sheet"/>
+            <column name="description" value="A supplementary sheet of 5 key facial expressions (neutral, happy, angry, sad, battle-focus) in bust format."/>
+            <column name="price" valueNumeric="500"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="143"/>
+            <column name="title" value="Weapon / Item Design"/>
+            <column name="description" value="Design of a signature weapon, tool, or item belonging to the character — with material annotation and a hero render."/>
+            <column name="price" valueNumeric="450"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="143"/>
+            <column name="title" value="Alternate Skin Colour Variant"/>
+            <column name="description" value="A second colour scheme for the same character design — different armour paint, fabric tones, and hair colour to fit a second faction or variant skin."/>
+            <column name="price" valueNumeric="350"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ConceptKai — Splash Art / Game Card Illustration (144) -->
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="144"/>
+            <column name="title" value="Third Character"/>
+            <column name="description" value="Add a third character to the splash composition — fully rendered and integrated into the action."/>
+            <column name="price" valueNumeric="750"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="144"/>
+            <column name="title" value="Loading Screen Format"/>
+            <column name="description" value="Additional export cropped and formatted for a 16:9 game loading screen, with UI-safe margins marked."/>
+            <column name="price" valueNumeric="200"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="144"/>
+            <column name="title" value="Foil / Holographic Effect Export"/>
+            <column name="description" value="A separate layered PSD with a foil-effect overlay designed for holographic card printing."/>
+            <column name="price" valueNumeric="400"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- InkShadow — Gothic Ink Portrait (145) -->
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="145"/>
+            <column name="title" value="Selective Colour Highlight"/>
+            <column name="description" value="One strategic element of the portrait rendered in full colour against the ink background — eyes, flowers, a single glowing rune."/>
+            <column name="price" valueNumeric="280"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="145"/>
+            <column name="title" value="Art Nouveau Frame"/>
+            <column name="description" value="A custom hand-drawn Art Nouveau decorative border tailored to the portrait's theme — vines, moths, geometric stained glass."/>
+            <column name="price" valueNumeric="350"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="145"/>
+            <column name="title" value="Print-Ready High Resolution"/>
+            <column name="description" value="Final export at 600 DPI suitable for A3 print — perfect for framed art prints and zine covers."/>
+            <column name="price" valueNumeric="150"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- InkShadow — Dark Fantasy Scene Illustration (146) -->
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="146"/>
+            <column name="title" value="Second Dark Figure"/>
+            <column name="description" value="Add a second distinct dark character to the scene — ally, villain, or spectral presence."/>
+            <column name="price" valueNumeric="600"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="service_id" valueNumeric="146"/>
+            <column name="title" value="Bloodmoon Colour Version"/>
+            <column name="description" value="A full-colour version of the scene using a restricted blood-red and deep violet palette — dramatic alternate edition."/>
+            <column name="price" valueNumeric="550"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ===================== RESET SEQUENCES ===================== -->
+        <sql>SELECT setval('users_id_seq', (SELECT MAX(id) FROM users));</sql>
+        <sql>SELECT setval('artist_profiles_id_seq', (SELECT MAX(id) FROM artist_profiles));</sql>
+        <sql>SELECT setval('portfolio_items_id_seq', (SELECT MAX(id) FROM portfolio_items));</sql>
+        <sql>SELECT setval('services_id_seq', (SELECT MAX(id) FROM services));</sql>
+        <sql>SELECT setval('service_extras_id_seq', (SELECT MAX(id) FROM service_extras));</sql>
+
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="013" author="artmarket">
+        <!-- Illustration -->
+        <insert tableName="service_templates">
+            <column name="category" value="Illustration"/>
+            <column name="title" value="Full Character Illustration"/>
+            <column name="description" value="Detailed character with background and full color rendering. Includes 2 revision rounds."/>
+            <column name="suggested_price_min" valueNumeric="800"/>
+            <column name="suggested_price_max" valueNumeric="2000"/>
+            <column name="suggested_days" valueNumeric="10"/>
+            <column name="tags" value="character,illustration,color,background"/>
+        </insert>
+        <insert tableName="service_templates">
+            <column name="category" value="Illustration"/>
+            <column name="title" value="Character Sketch"/>
+            <column name="description" value="Black-and-white character sketch. Clean lineart, no color."/>
+            <column name="suggested_price_min" valueNumeric="200"/>
+            <column name="suggested_price_max" valueNumeric="500"/>
+            <column name="suggested_days" valueNumeric="3"/>
+            <column name="tags" value="sketch,lineart,monochrome"/>
+        </insert>
+        <insert tableName="service_templates">
+            <column name="category" value="Illustration"/>
+            <column name="title" value="Scene Illustration"/>
+            <column name="description" value="Illustration of a scene with multiple characters and full environment."/>
+            <column name="suggested_price_min" valueNumeric="1500"/>
+            <column name="suggested_price_max" valueNumeric="4000"/>
+            <column name="suggested_days" valueNumeric="18"/>
+            <column name="tags" value="scene,multiple-characters,environment"/>
+        </insert>
+
+        <!-- Portrait -->
+        <insert tableName="service_templates">
+            <column name="category" value="Portrait"/>
+            <column name="title" value="Digital Portrait"/>
+            <column name="description" value="Realistic digital portrait based on your photo reference."/>
+            <column name="suggested_price_min" valueNumeric="400"/>
+            <column name="suggested_price_max" valueNumeric="1000"/>
+            <column name="suggested_days" valueNumeric="5"/>
+            <column name="tags" value="portrait,realistic,digital"/>
+        </insert>
+        <insert tableName="service_templates">
+            <column name="category" value="Portrait"/>
+            <column name="title" value="Stylized Portrait"/>
+            <column name="description" value="Portrait in the artist's own distinctive style."/>
+            <column name="suggested_price_min" valueNumeric="300"/>
+            <column name="suggested_price_max" valueNumeric="800"/>
+            <column name="suggested_days" valueNumeric="4"/>
+            <column name="tags" value="portrait,stylized,artistic"/>
+        </insert>
+        <insert tableName="service_templates">
+            <column name="category" value="Portrait"/>
+            <column name="title" value="Couple / Family Portrait"/>
+            <column name="description" value="Group portrait of 2-4 people. Each additional person +20%."/>
+            <column name="suggested_price_min" valueNumeric="700"/>
+            <column name="suggested_price_max" valueNumeric="1800"/>
+            <column name="suggested_days" valueNumeric="7"/>
+            <column name="tags" value="portrait,group,family,couple"/>
+        </insert>
+
+        <!-- Character Design -->
+        <insert tableName="service_templates">
+            <column name="category" value="Character Design"/>
+            <column name="title" value="OC Character Design"/>
+            <column name="description" value="Full original character design with front/back/side views and color palette."/>
+            <column name="suggested_price_min" valueNumeric="1000"/>
+            <column name="suggested_price_max" valueNumeric="3000"/>
+            <column name="suggested_days" valueNumeric="14"/>
+            <column name="tags" value="OC,character-design,turnaround,original"/>
+        </insert>
+        <insert tableName="service_templates">
+            <column name="category" value="Character Design"/>
+            <column name="title" value="Character Sheet"/>
+            <column name="description" value="Full character sheet with expressions and multiple action poses."/>
+            <column name="suggested_price_min" valueNumeric="1500"/>
+            <column name="suggested_price_max" valueNumeric="4000"/>
+            <column name="suggested_days" valueNumeric="18"/>
+            <column name="tags" value="character-sheet,expressions,poses"/>
+        </insert>
+        <insert tableName="service_templates">
+            <column name="category" value="Character Design"/>
+            <column name="title" value="Chibi Character"/>
+            <column name="description" value="Cute chibi/SD version of your character with simple shading."/>
+            <column name="suggested_price_min" valueNumeric="200"/>
+            <column name="suggested_price_max" valueNumeric="600"/>
+            <column name="suggested_days" valueNumeric="3"/>
+            <column name="tags" value="chibi,cute,SD,simple"/>
+        </insert>
+
+        <!-- Logo & Branding -->
+        <insert tableName="service_templates">
+            <column name="category" value="Logo &amp; Branding"/>
+            <column name="title" value="Logo Design"/>
+            <column name="description" value="Unique vector logo with 3 initial concepts and 2 revision rounds."/>
+            <column name="suggested_price_min" valueNumeric="500"/>
+            <column name="suggested_price_max" valueNumeric="2000"/>
+            <column name="suggested_days" valueNumeric="5"/>
+            <column name="tags" value="logo,vector,branding"/>
+        </insert>
+        <insert tableName="service_templates">
+            <column name="category" value="Logo &amp; Branding"/>
+            <column name="title" value="Brand Identity Pack"/>
+            <column name="description" value="Full brand identity: logo, color palette, typography, and pattern."/>
+            <column name="suggested_price_min" valueNumeric="2000"/>
+            <column name="suggested_price_max" valueNumeric="6000"/>
+            <column name="suggested_days" valueNumeric="18"/>
+            <column name="tags" value="branding,identity,logo,typography"/>
+        </insert>
+
+        <!-- Fan Art -->
+        <insert tableName="service_templates">
+            <column name="category" value="Fan Art"/>
+            <column name="title" value="Fan Art Illustration"/>
+            <column name="description" value="Illustration of your favourite fandom character or scene."/>
+            <column name="suggested_price_min" valueNumeric="300"/>
+            <column name="suggested_price_max" valueNumeric="1000"/>
+            <column name="suggested_days" valueNumeric="5"/>
+            <column name="tags" value="fan-art,fandom,illustration"/>
+        </insert>
+
+        <!-- Concept Art -->
+        <insert tableName="service_templates">
+            <column name="category" value="Concept Art"/>
+            <column name="title" value="Environment Concept"/>
+            <column name="description" value="Concept design of a location or environment with mood lighting."/>
+            <column name="suggested_price_min" valueNumeric="1000"/>
+            <column name="suggested_price_max" valueNumeric="3000"/>
+            <column name="suggested_days" valueNumeric="10"/>
+            <column name="tags" value="concept-art,environment,location"/>
+        </insert>
+        <insert tableName="service_templates">
+            <column name="category" value="Concept Art"/>
+            <column name="title" value="Character Concept"/>
+            <column name="description" value="Concept design for a character with exploration sketches and final render."/>
+            <column name="suggested_price_min" valueNumeric="800"/>
+            <column name="suggested_price_max" valueNumeric="2500"/>
+            <column name="suggested_days" valueNumeric="10"/>
+            <column name="tags" value="concept-art,character,design"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

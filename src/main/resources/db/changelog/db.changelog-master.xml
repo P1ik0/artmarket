@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <include file="db/changelog/001-create-users.xml"/>
+    <include file="db/changelog/002-create-artist-profiles.xml"/>
+    <include file="db/changelog/003-create-portfolio-items.xml"/>
+    <include file="db/changelog/004-create-services.xml"/>
+    <include file="db/changelog/005-create-orders.xml"/>
+    <include file="db/changelog/006-create-chat-messages.xml"/>
+    <include file="db/changelog/007-create-reviews.xml"/>
+    <include file="db/changelog/008-add-open-commissions.xml"/>
+    <include file="db/changelog/009-add-deadline-flexible.xml"/>
+    <include file="db/changelog/010-create-notifications.xml"/>
+    <include file="db/changelog/011-create-favorites.xml"/>
+    <include file="db/changelog/012-create-service-templates.xml"/>
+    <include file="db/changelog/013-insert-service-templates.xml"/>
+    <include file="db/changelog/014-insert-sample-artists.xml"/>
+    <include file="db/changelog/015-create-quick-order-requests.xml"/>
+    <include file="db/changelog/016-add-banner-url.xml"/>
+    <include file="db/changelog/017-create-artist-payment-methods.xml"/>
+    <include file="db/changelog/018-chat-image-url.xml"/>
+    <include file="db/changelog/019-artist-profile-tos-slots.xml"/>
+    <include file="db/changelog/020-create-service-extras.xml"/>
+    <include file="db/changelog/021-order-extras-and-total-price.xml"/>
+    <include file="db/changelog/022-create-order-wip-stages.xml"/>
+    <include file="db/changelog/023-create-artist-wishlist.xml"/>
+    <include file="db/changelog/024-update-sample-artists-slots.xml"/>
+    <include file="db/changelog/025-add-service-extra-is-active.xml"/>
+    <include file="db/changelog/026-redesign-order-extras.xml"/>
+    <include file="db/changelog/027-add-wip-stage-updated-at.xml"/>
+    <include file="db/changelog/028-add-more-artists.xml"/>
+    <include file="db/changelog/029-insert-service-extras.xml"/>
+    <include file="db/changelog/030-add-more-artists-2.xml"/>
+    <include file="db/changelog/031-insert-demo-client.xml"/>
+
+</databaseChangeLog>

@@ -1,0 +1,798 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="014-insert-sample-artists" author="artmarket">
+
+        <!-- ================== USERS ================== -->
+        <insert tableName="users">
+            <column name="id" valueNumeric="100"/>
+            <column name="email" value="luna@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="ARTIST"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="users">
+            <column name="id" valueNumeric="101"/>
+            <column name="email" value="viktor@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="ARTIST"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="users">
+            <column name="id" valueNumeric="102"/>
+            <column name="email" value="mira@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="ARTIST"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="users">
+            <column name="id" valueNumeric="103"/>
+            <column name="email" value="aqua@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="ARTIST"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="users">
+            <column name="id" valueNumeric="104"/>
+            <column name="email" value="ani@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="ARTIST"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="users">
+            <column name="id" valueNumeric="105"/>
+            <column name="email" value="logolab@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="ARTIST"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="users">
+            <column name="id" valueNumeric="106"/>
+            <column name="email" value="nova@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="ARTIST"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="users">
+            <column name="id" valueNumeric="107"/>
+            <column name="email" value="chibi@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="ARTIST"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="users">
+            <column name="id" valueNumeric="108"/>
+            <column name="email" value="animeprof@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="ARTIST"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="users">
+            <column name="id" valueNumeric="109"/>
+            <column name="email" value="water@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="ARTIST"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ================== ARTIST PROFILES ================== -->
+        <insert tableName="artist_profiles">
+            <column name="id" valueNumeric="100"/>
+            <column name="user_id" valueNumeric="100"/>
+            <column name="display_name" value="Luna Artworks"/>
+            <column name="bio" value="Fantasy and sci-fi illustration specialist. I create rich, detailed characters and scenes for books, games, and personal commissions. Each piece is crafted with love and attention to narrative detail."/>
+            <column name="avatar_url" value="https://api.dicebear.com/7.x/avataaars/svg?seed=Luna"/>
+            <column name="instagram_url" value="https://instagram.com/luna.artworks"/>
+            <column name="telegram_url" value="https://t.me/luna_artworks"/>
+            <column name="avg_rating" valueNumeric="4.7"/>
+            <column name="total_orders" valueNumeric="45"/>
+            <column name="is_open_for_commissions" valueBoolean="true"/>
+        </insert>
+        <insert tableName="artist_profiles">
+            <column name="id" valueNumeric="101"/>
+            <column name="user_id" valueNumeric="101"/>
+            <column name="display_name" value="Viktor Design"/>
+            <column name="bio" value="Professional character designer with 5+ years of experience in game and animation industries. Full character sheets, concept turnarounds, and expression sheets that bring your OCs to life."/>
+            <column name="avatar_url" value="https://api.dicebear.com/7.x/avataaars/svg?seed=Viktor"/>
+            <column name="instagram_url" value="https://instagram.com/viktor.design"/>
+            <column name="avg_rating" valueNumeric="4.9"/>
+            <column name="total_orders" valueNumeric="78"/>
+            <column name="is_open_for_commissions" valueBoolean="true"/>
+        </insert>
+        <insert tableName="artist_profiles">
+            <column name="id" valueNumeric="102"/>
+            <column name="user_id" valueNumeric="102"/>
+            <column name="display_name" value="PixelMira"/>
+            <column name="bio" value="Pixel art artist specializing in retro game aesthetics. I create sprites, tilesets, icons, and full game asset packs that bring the nostalgic charm of classic games to your projects."/>
+            <column name="avatar_url" value="https://api.dicebear.com/7.x/avataaars/svg?seed=Mira"/>
+            <column name="instagram_url" value="https://instagram.com/pixelmira"/>
+            <column name="telegram_url" value="https://t.me/pixel_mira"/>
+            <column name="avg_rating" valueNumeric="4.6"/>
+            <column name="total_orders" valueNumeric="31"/>
+            <column name="is_open_for_commissions" valueBoolean="true"/>
+        </insert>
+        <insert tableName="artist_profiles">
+            <column name="id" valueNumeric="103"/>
+            <column name="user_id" valueNumeric="103"/>
+            <column name="display_name" value="Aqua Portraits"/>
+            <column name="bio" value="Specializing in digital portraits with a soft watercolor aesthetic. Whether you need a portrait of yourself, your pet, or a beloved character — I bring it to life with delicate brushwork and vibrant colors."/>
+            <column name="avatar_url" value="https://api.dicebear.com/7.x/avataaars/svg?seed=Aqua"/>
+            <column name="instagram_url" value="https://instagram.com/aqua.portraits"/>
+            <column name="avg_rating" valueNumeric="4.8"/>
+            <column name="total_orders" valueNumeric="62"/>
+            <column name="is_open_for_commissions" valueBoolean="true"/>
+        </insert>
+        <insert tableName="artist_profiles">
+            <column name="id" valueNumeric="104"/>
+            <column name="user_id" valueNumeric="104"/>
+            <column name="display_name" value="AniStudio"/>
+            <column name="bio" value="Passionate anime and fan art illustrator. I draw your favorite characters, OCs, and ships in a clean anime style. Fast turnaround and open communication throughout the creative process!"/>
+            <column name="avatar_url" value="https://api.dicebear.com/7.x/avataaars/svg?seed=AniStudio"/>
+            <column name="telegram_url" value="https://t.me/ani_studio"/>
+            <column name="avg_rating" valueNumeric="4.4"/>
+            <column name="total_orders" valueNumeric="28"/>
+            <column name="is_open_for_commissions" valueBoolean="true"/>
+        </insert>
+        <insert tableName="artist_profiles">
+            <column name="id" valueNumeric="105"/>
+            <column name="user_id" valueNumeric="105"/>
+            <column name="display_name" value="LogoLab Studio"/>
+            <column name="bio" value="Brand identity and logo design expert. I create modern, memorable logos and complete brand packages that help businesses stand out. Minimalist, mascot, lettermark — delivered with full source files."/>
+            <column name="avatar_url" value="https://api.dicebear.com/7.x/avataaars/svg?seed=LogoLab"/>
+            <column name="instagram_url" value="https://instagram.com/logolab.studio"/>
+            <column name="telegram_url" value="https://t.me/logolab"/>
+            <column name="avg_rating" valueNumeric="4.9"/>
+            <column name="total_orders" valueNumeric="93"/>
+            <column name="is_open_for_commissions" valueBoolean="true"/>
+        </insert>
+        <insert tableName="artist_profiles">
+            <column name="id" valueNumeric="106"/>
+            <column name="user_id" valueNumeric="106"/>
+            <column name="display_name" value="ConceptNova"/>
+            <column name="bio" value="Concept artist for games and film. Specializing in environment design, creature concepts, and world-building visual development. Available for indie games, tabletop RPGs, and personal commissions."/>
+            <column name="avatar_url" value="https://api.dicebear.com/7.x/avataaars/svg?seed=ConceptNova"/>
+            <column name="instagram_url" value="https://instagram.com/conceptnova"/>
+            <column name="avg_rating" valueNumeric="4.7"/>
+            <column name="total_orders" valueNumeric="34"/>
+            <column name="is_open_for_commissions" valueBoolean="true"/>
+        </insert>
+        <insert tableName="artist_profiles">
+            <column name="id" valueNumeric="107"/>
+            <column name="user_id" valueNumeric="107"/>
+            <column name="display_name" value="ChibiFactory"/>
+            <column name="bio" value="Your go-to chibi artist! I create adorable chibi versions of your characters, OCs, or even real people. Super cute style, quick turnaround, and perfect for profile pictures, stickers, and gifts."/>
+            <column name="avatar_url" value="https://api.dicebear.com/7.x/avataaars/svg?seed=ChibiFactory"/>
+            <column name="instagram_url" value="https://instagram.com/chibi.factory"/>
+            <column name="telegram_url" value="https://t.me/chibifactory"/>
+            <column name="avg_rating" valueNumeric="4.5"/>
+            <column name="total_orders" valueNumeric="55"/>
+            <column name="is_open_for_commissions" valueBoolean="true"/>
+        </insert>
+        <insert tableName="artist_profiles">
+            <column name="id" valueNumeric="108"/>
+            <column name="user_id" valueNumeric="108"/>
+            <column name="display_name" value="AnimeProf"/>
+            <column name="bio" value="Professional anime illustrator with a clean, vibrant style inspired by modern shonen and seinen manga. OC designs, character portraits, and dynamic action scenes — let me bring your characters to life!"/>
+            <column name="avatar_url" value="https://api.dicebear.com/7.x/avataaars/svg?seed=AnimeProf"/>
+            <column name="instagram_url" value="https://instagram.com/anime.prof"/>
+            <column name="avg_rating" valueNumeric="4.6"/>
+            <column name="total_orders" valueNumeric="41"/>
+            <column name="is_open_for_commissions" valueBoolean="true"/>
+        </insert>
+        <insert tableName="artist_profiles">
+            <column name="id" valueNumeric="109"/>
+            <column name="user_id" valueNumeric="109"/>
+            <column name="display_name" value="WaterDreams"/>
+            <column name="bio" value="Watercolor digital artist capturing the soft, ethereal beauty of traditional watercolor in a digital medium. Specializing in landscapes, animals, botanical art, and dreamy portraits with a painterly touch."/>
+            <column name="avatar_url" value="https://api.dicebear.com/7.x/avataaars/svg?seed=WaterDreams"/>
+            <column name="instagram_url" value="https://instagram.com/water.dreams"/>
+            <column name="telegram_url" value="https://t.me/water_dreams"/>
+            <column name="avg_rating" valueNumeric="4.8"/>
+            <column name="total_orders" valueNumeric="38"/>
+            <column name="is_open_for_commissions" valueBoolean="true"/>
+        </insert>
+
+        <!-- ================== PORTFOLIO ITEMS ================== -->
+        <!-- Luna Artworks (artist_id=100) -->
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="100"/>
+            <column name="artist_id" valueNumeric="100"/>
+            <column name="title" value="Fantasy Warrior Character"/>
+            <column name="description" value="A fully rendered fantasy warrior with glowing armor and magical sword."/>
+            <column name="image_url" value="https://picsum.photos/seed/luna1/800/600"/>
+            <column name="category" value="Illustration"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="101"/>
+            <column name="artist_id" valueNumeric="100"/>
+            <column name="title" value="Sci-Fi City Landscape"/>
+            <column name="description" value="Neon-lit futuristic cityscape with flying vehicles and towering skyscrapers."/>
+            <column name="image_url" value="https://picsum.photos/seed/luna2/800/600"/>
+            <column name="category" value="Illustration"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="102"/>
+            <column name="artist_id" valueNumeric="100"/>
+            <column name="title" value="Dragon Book Cover"/>
+            <column name="description" value="Epic book cover featuring a red dragon emerging from storm clouds."/>
+            <column name="image_url" value="https://picsum.photos/seed/luna3/800/600"/>
+            <column name="category" value="Illustration"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="103"/>
+            <column name="artist_id" valueNumeric="100"/>
+            <column name="title" value="Magical Forest Scene"/>
+            <column name="description" value="Enchanted forest with glowing mushrooms, fairies, and a moonlit clearing."/>
+            <column name="image_url" value="https://picsum.photos/seed/luna4/800/600"/>
+            <column name="category" value="Illustration"/>
+        </insert>
+
+        <!-- Viktor Design (artist_id=101) -->
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="104"/>
+            <column name="artist_id" valueNumeric="101"/>
+            <column name="title" value="RPG Hero Character Sheet"/>
+            <column name="description" value="Full character sheet with front/back/side views, expressions, and color palette."/>
+            <column name="image_url" value="https://picsum.photos/seed/viktor1/800/600"/>
+            <column name="category" value="Character Design"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="105"/>
+            <column name="artist_id" valueNumeric="101"/>
+            <column name="title" value="Villain Concept Art"/>
+            <column name="description" value="Dark villain with multiple outfit variations and weapon concepts."/>
+            <column name="image_url" value="https://picsum.photos/seed/viktor2/800/600"/>
+            <column name="category" value="Character Design"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="106"/>
+            <column name="artist_id" valueNumeric="101"/>
+            <column name="title" value="Hero Turnaround Sheet"/>
+            <column name="description" value="360-degree turnaround of a superhero character for animation."/>
+            <column name="image_url" value="https://picsum.photos/seed/viktor3/800/600"/>
+            <column name="category" value="Character Design"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="107"/>
+            <column name="artist_id" valueNumeric="101"/>
+            <column name="title" value="NPC Pack - Townspeople"/>
+            <column name="description" value="Pack of 6 NPC designs for a fantasy town setting."/>
+            <column name="image_url" value="https://picsum.photos/seed/viktor4/800/600"/>
+            <column name="category" value="Character Design"/>
+        </insert>
+
+        <!-- PixelMira (artist_id=102) -->
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="108"/>
+            <column name="artist_id" valueNumeric="102"/>
+            <column name="title" value="RPG Sprite Sheet"/>
+            <column name="description" value="32x32 pixel character sprite with full walk/run/attack animation frames."/>
+            <column name="image_url" value="https://picsum.photos/seed/mira1/800/600"/>
+            <column name="category" value="Pixel Art"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="109"/>
+            <column name="artist_id" valueNumeric="102"/>
+            <column name="title" value="Forest Tileset"/>
+            <column name="description" value="Modular forest tileset with trees, paths, grass, and water tiles."/>
+            <column name="image_url" value="https://picsum.photos/seed/mira2/800/600"/>
+            <column name="category" value="Pixel Art"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="110"/>
+            <column name="artist_id" valueNumeric="102"/>
+            <column name="title" value="Pixel Portrait Collection"/>
+            <column name="description" value="Set of 16x16 avatar portraits for an RPG character selection screen."/>
+            <column name="image_url" value="https://picsum.photos/seed/mira3/800/600"/>
+            <column name="category" value="Pixel Art"/>
+        </insert>
+
+        <!-- Aqua Portraits (artist_id=103) -->
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="111"/>
+            <column name="artist_id" valueNumeric="103"/>
+            <column name="title" value="Soft Watercolor Portrait"/>
+            <column name="description" value="Dreamlike watercolor-style digital portrait of a young woman."/>
+            <column name="image_url" value="https://picsum.photos/seed/aqua1/800/600"/>
+            <column name="category" value="Digital Portraits"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="112"/>
+            <column name="artist_id" valueNumeric="103"/>
+            <column name="title" value="Pet Portrait — Golden Retriever"/>
+            <column name="description" value="Custom digital pet portrait in a loose watercolor style."/>
+            <column name="image_url" value="https://picsum.photos/seed/aqua2/800/600"/>
+            <column name="category" value="Digital Portraits"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="113"/>
+            <column name="artist_id" valueNumeric="103"/>
+            <column name="title" value="Couple Portrait"/>
+            <column name="description" value="Romantic couple portrait with soft pastel watercolor background."/>
+            <column name="image_url" value="https://picsum.photos/seed/aqua3/800/600"/>
+            <column name="category" value="Digital Portraits"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="114"/>
+            <column name="artist_id" valueNumeric="103"/>
+            <column name="title" value="Fantasy Character Portrait"/>
+            <column name="description" value="Detailed portrait of an elven character with flowing watercolor background."/>
+            <column name="image_url" value="https://picsum.photos/seed/aqua4/800/600"/>
+            <column name="category" value="Watercolor Style"/>
+        </insert>
+
+        <!-- AniStudio (artist_id=104) -->
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="115"/>
+            <column name="artist_id" valueNumeric="104"/>
+            <column name="title" value="Attack on Titan Fan Art"/>
+            <column name="description" value="Epic fan art scene featuring the Survey Corps in battle formation."/>
+            <column name="image_url" value="https://picsum.photos/seed/ani1/800/600"/>
+            <column name="category" value="Fan Art"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="116"/>
+            <column name="artist_id" valueNumeric="104"/>
+            <column name="title" value="Original Anime Character"/>
+            <column name="description" value="Custom OC design — a pink-haired magical girl with detailed costume."/>
+            <column name="image_url" value="https://picsum.photos/seed/ani2/800/600"/>
+            <column name="category" value="Anime Style"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="117"/>
+            <column name="artist_id" valueNumeric="104"/>
+            <column name="title" value="Chibi Naruto Cast"/>
+            <column name="description" value="Cute chibi rendition of the main Naruto cast in a group illustration."/>
+            <column name="image_url" value="https://picsum.photos/seed/ani3/800/600"/>
+            <column name="category" value="Fan Art"/>
+        </insert>
+
+        <!-- LogoLab Studio (artist_id=105) -->
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="118"/>
+            <column name="artist_id" valueNumeric="105"/>
+            <column name="title" value="Minimalist Coffee Brand"/>
+            <column name="description" value="Clean minimalist logo and brand identity for a specialty coffee shop."/>
+            <column name="image_url" value="https://picsum.photos/seed/logo1/800/600"/>
+            <column name="category" value="Logo &amp; Branding"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="119"/>
+            <column name="artist_id" valueNumeric="105"/>
+            <column name="title" value="Tech Startup Logo"/>
+            <column name="description" value="Modern geometric logo for a fintech startup with full brand guidelines."/>
+            <column name="image_url" value="https://picsum.photos/seed/logo2/800/600"/>
+            <column name="category" value="Logo &amp; Branding"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="120"/>
+            <column name="artist_id" valueNumeric="105"/>
+            <column name="title" value="Pet Shop Brand Identity"/>
+            <column name="description" value="Playful brand identity with mascot logo for an independent pet store."/>
+            <column name="image_url" value="https://picsum.photos/seed/logo3/800/600"/>
+            <column name="category" value="Logo &amp; Branding"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="121"/>
+            <column name="artist_id" valueNumeric="105"/>
+            <column name="title" value="Gaming Studio Logo"/>
+            <column name="description" value="Bold esports-style logo with glitch effects for an indie game studio."/>
+            <column name="image_url" value="https://picsum.photos/seed/logo4/800/600"/>
+            <column name="category" value="Logo &amp; Branding"/>
+        </insert>
+
+        <!-- ConceptNova (artist_id=106) -->
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="122"/>
+            <column name="artist_id" valueNumeric="106"/>
+            <column name="title" value="Post-Apocalyptic City"/>
+            <column name="description" value="Overgrown ruins of a modern city 100 years after a global catastrophe."/>
+            <column name="image_url" value="https://picsum.photos/seed/nova1/800/600"/>
+            <column name="category" value="Concept Art"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="123"/>
+            <column name="artist_id" valueNumeric="106"/>
+            <column name="title" value="Alien Creature Design"/>
+            <column name="description" value="Bioluminescent deep-sea inspired alien creature with multiple design variations."/>
+            <column name="image_url" value="https://picsum.photos/seed/nova2/800/600"/>
+            <column name="category" value="Concept Art"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="124"/>
+            <column name="artist_id" valueNumeric="106"/>
+            <column name="title" value="Underground Temple"/>
+            <column name="description" value="Ancient underground temple environment with glowing runes and stone architecture."/>
+            <column name="image_url" value="https://picsum.photos/seed/nova3/800/600"/>
+            <column name="category" value="Concept Art"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="125"/>
+            <column name="artist_id" valueNumeric="106"/>
+            <column name="title" value="Steampunk Airship"/>
+            <column name="description" value="Detailed side-view blueprint and painted concept of a Victorian steampunk airship."/>
+            <column name="image_url" value="https://picsum.photos/seed/nova4/800/600"/>
+            <column name="category" value="Concept Art"/>
+        </insert>
+
+        <!-- ChibiFactory (artist_id=107) -->
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="126"/>
+            <column name="artist_id" valueNumeric="107"/>
+            <column name="title" value="Chibi Adventure Party"/>
+            <column name="description" value="A group illustration of 4 chibi characters in a fantasy adventure setting."/>
+            <column name="image_url" value="https://picsum.photos/seed/chibi1/800/600"/>
+            <column name="category" value="Chibi Art"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="127"/>
+            <column name="artist_id" valueNumeric="107"/>
+            <column name="title" value="Custom Chibi Sticker Pack"/>
+            <column name="description" value="Set of 5 transparent-background chibi stickers for Telegram/Discord."/>
+            <column name="image_url" value="https://picsum.photos/seed/chibi2/800/600"/>
+            <column name="category" value="Chibi Art"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="128"/>
+            <column name="artist_id" valueNumeric="107"/>
+            <column name="title" value="Couple Chibi Portrait"/>
+            <column name="description" value="Adorable chibi portrait of a couple, great for anniversary gifts."/>
+            <column name="image_url" value="https://picsum.photos/seed/chibi3/800/600"/>
+            <column name="category" value="Chibi Art"/>
+        </insert>
+
+        <!-- AnimeProf (artist_id=108) -->
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="129"/>
+            <column name="artist_id" valueNumeric="108"/>
+            <column name="title" value="Dynamic Action Pose"/>
+            <column name="description" value="High-energy action illustration of an original swordsman character."/>
+            <column name="image_url" value="https://picsum.photos/seed/animeprof1/800/600"/>
+            <column name="category" value="Anime Style"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="130"/>
+            <column name="artist_id" valueNumeric="108"/>
+            <column name="title" value="Anime Girl Portrait"/>
+            <column name="description" value="Clean bust-up portrait with detailed shading and background elements."/>
+            <column name="image_url" value="https://picsum.photos/seed/animeprof2/800/600"/>
+            <column name="category" value="Anime Style"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="131"/>
+            <column name="artist_id" valueNumeric="108"/>
+            <column name="title" value="Two-Character Scene"/>
+            <column name="description" value="Emotional scene between two characters with a cinematic composition."/>
+            <column name="image_url" value="https://picsum.photos/seed/animeprof3/800/600"/>
+            <column name="category" value="Anime Style"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="132"/>
+            <column name="artist_id" valueNumeric="108"/>
+            <column name="title" value="Manga Page Sample"/>
+            <column name="description" value="Single manga page with paneling, inking, and screentone effects."/>
+            <column name="image_url" value="https://picsum.photos/seed/animeprof4/800/600"/>
+            <column name="category" value="Anime Style"/>
+        </insert>
+
+        <!-- WaterDreams (artist_id=109) -->
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="133"/>
+            <column name="artist_id" valueNumeric="109"/>
+            <column name="title" value="Botanical Illustration Set"/>
+            <column name="description" value="Detailed botanical watercolor illustrations of wildflowers and herbs."/>
+            <column name="image_url" value="https://picsum.photos/seed/water1/800/600"/>
+            <column name="category" value="Watercolor Style"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="134"/>
+            <column name="artist_id" valueNumeric="109"/>
+            <column name="title" value="Mountain Landscape"/>
+            <column name="description" value="Misty mountain landscape with soft watercolor washes and atmosphere."/>
+            <column name="image_url" value="https://picsum.photos/seed/water2/800/600"/>
+            <column name="category" value="Watercolor Style"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="135"/>
+            <column name="artist_id" valueNumeric="109"/>
+            <column name="title" value="Cat Portrait — Watercolor"/>
+            <column name="description" value="Impressionistic watercolor portrait of a tabby cat."/>
+            <column name="image_url" value="https://picsum.photos/seed/water3/800/600"/>
+            <column name="category" value="Watercolor Style"/>
+        </insert>
+        <insert tableName="portfolio_items">
+            <column name="id" valueNumeric="136"/>
+            <column name="artist_id" valueNumeric="109"/>
+            <column name="title" value="Cherry Blossom Scene"/>
+            <column name="description" value="Romantic scene under cherry blossoms with soft pink and white tones."/>
+            <column name="image_url" value="https://picsum.photos/seed/water4/800/600"/>
+            <column name="category" value="Watercolor Style"/>
+        </insert>
+
+        <!-- ================== SERVICES ================== -->
+        <!-- Luna Artworks (artist_id=100) -->
+        <insert tableName="services">
+            <column name="id" valueNumeric="100"/>
+            <column name="artist_id" valueNumeric="100"/>
+            <column name="title" value="Custom Character Illustration"/>
+            <column name="description" value="A fully rendered character illustration with your choice of background. Includes 2 revision rounds. Delivered as high-resolution PNG."/>
+            <column name="price" valueNumeric="800"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="7"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="101"/>
+            <column name="artist_id" valueNumeric="100"/>
+            <column name="title" value="Book Cover Art"/>
+            <column name="description" value="Professional book cover illustration suitable for self-publishing. Includes title typography placement guidance and 3 revision rounds."/>
+            <column name="price" valueNumeric="1500"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="14"/>
+            <column name="deadline_flexible" valueBoolean="true"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- Viktor Design (artist_id=101) -->
+        <insert tableName="services">
+            <column name="id" valueNumeric="102"/>
+            <column name="artist_id" valueNumeric="101"/>
+            <column name="title" value="Character Design Sheet"/>
+            <column name="description" value="Complete character design sheet with front/back views, expression sheet, and color palette guide. Perfect for game or animation projects."/>
+            <column name="price" valueNumeric="1200"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="10"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="103"/>
+            <column name="artist_id" valueNumeric="101"/>
+            <column name="title" value="Chibi Character"/>
+            <column name="description" value="Cute chibi version of your original character or OC. Simple background included. Fast delivery!"/>
+            <column name="price" valueNumeric="400"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="4"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="104"/>
+            <column name="artist_id" valueNumeric="101"/>
+            <column name="title" value="Full Character Concept"/>
+            <column name="description" value="Comprehensive character concept package: design sheet, color variations, outfit concepts, and weapon/prop designs. Ideal for game studios."/>
+            <column name="price" valueNumeric="2500"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="21"/>
+            <column name="deadline_flexible" valueBoolean="true"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- PixelMira (artist_id=102) -->
+        <insert tableName="services">
+            <column name="id" valueNumeric="105"/>
+            <column name="artist_id" valueNumeric="102"/>
+            <column name="title" value="Custom Pixel Sprite"/>
+            <column name="description" value="Animated or static pixel art sprite for your game. Any size from 16x16 to 128x128. Includes basic idle animation if needed."/>
+            <column name="price" valueNumeric="350"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="3"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="106"/>
+            <column name="artist_id" valueNumeric="102"/>
+            <column name="title" value="Game Tileset Design"/>
+            <column name="description" value="Modular game tileset for top-down or platformer games. Includes terrain, props, and decorative elements. Delivered in PNG spritesheet format."/>
+            <column name="price" valueNumeric="1800"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="14"/>
+            <column name="deadline_flexible" valueBoolean="true"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- Aqua Portraits (artist_id=103) -->
+        <insert tableName="services">
+            <column name="id" valueNumeric="107"/>
+            <column name="artist_id" valueNumeric="103"/>
+            <column name="title" value="Digital Portrait"/>
+            <column name="description" value="Fully rendered digital portrait — bust or half-body. Soft lighting, detailed shading, painted background. Perfect as a profile picture or gift."/>
+            <column name="price" valueNumeric="600"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="5"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="108"/>
+            <column name="artist_id" valueNumeric="103"/>
+            <column name="title" value="Watercolor Style Illustration"/>
+            <column name="description" value="Digital illustration in a loose, expressive watercolor style. Great for characters, pets, or landscapes. 2 revision rounds included."/>
+            <column name="price" valueNumeric="900"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="7"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- AniStudio (artist_id=104) -->
+        <insert tableName="services">
+            <column name="id" valueNumeric="109"/>
+            <column name="artist_id" valueNumeric="104"/>
+            <column name="title" value="Anime Style Character"/>
+            <column name="description" value="Your OC or character drawn in clean anime style. Bust-up with simple background. Lineart + flat colors + basic shading."/>
+            <column name="price" valueNumeric="500"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="5"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="110"/>
+            <column name="artist_id" valueNumeric="104"/>
+            <column name="title" value="Fan Art Illustration"/>
+            <column name="description" value="High-quality fan art of your favorite character or ship from any anime/manga/game. Will not draw NSFW content."/>
+            <column name="price" valueNumeric="450"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="4"/>
+            <column name="deadline_flexible" valueBoolean="true"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- LogoLab Studio (artist_id=105) -->
+        <insert tableName="services">
+            <column name="id" valueNumeric="111"/>
+            <column name="artist_id" valueNumeric="105"/>
+            <column name="title" value="Logo Design"/>
+            <column name="description" value="Custom logo design with 3 initial concepts to choose from. Delivered in SVG, PNG, and PDF formats. Unlimited revisions within the agreed scope."/>
+            <column name="price" valueNumeric="1500"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="7"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="112"/>
+            <column name="artist_id" valueNumeric="105"/>
+            <column name="title" value="Brand Identity Package"/>
+            <column name="description" value="Complete brand identity: logo, color palette, typography system, business card, and brand guideline document. For startups and established businesses."/>
+            <column name="price" valueNumeric="4500"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="21"/>
+            <column name="deadline_flexible" valueBoolean="true"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="113"/>
+            <column name="artist_id" valueNumeric="105"/>
+            <column name="title" value="Logo + Social Media Kit"/>
+            <column name="description" value="Logo design plus 10 social media templates (Instagram posts, stories, banner) in Canva or Figma format."/>
+            <column name="price" valueNumeric="2500"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="14"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ConceptNova (artist_id=106) -->
+        <insert tableName="services">
+            <column name="id" valueNumeric="114"/>
+            <column name="artist_id" valueNumeric="106"/>
+            <column name="title" value="Environment Concept Art"/>
+            <column name="description" value="Detailed environment concept illustration for games, films, or world-building projects. Includes perspective sketch + final painted version."/>
+            <column name="price" valueNumeric="2000"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="10"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="115"/>
+            <column name="artist_id" valueNumeric="106"/>
+            <column name="title" value="Creature Design"/>
+            <column name="description" value="Original creature or monster design with multiple views, color variations, and size reference. Delivered with design notes."/>
+            <column name="price" valueNumeric="1800"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="10"/>
+            <column name="deadline_flexible" valueBoolean="true"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ChibiFactory (artist_id=107) -->
+        <insert tableName="services">
+            <column name="id" valueNumeric="116"/>
+            <column name="artist_id" valueNumeric="107"/>
+            <column name="title" value="Chibi Character"/>
+            <column name="description" value="Adorable chibi portrait of your OC, sona, or any character. Transparent background. Perfect for profile pictures and Discord servers!"/>
+            <column name="price" valueNumeric="350"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="3"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="117"/>
+            <column name="artist_id" valueNumeric="107"/>
+            <column name="title" value="Chibi Sticker Pack (5 stickers)"/>
+            <column name="description" value="Pack of 5 custom chibi stickers with transparent backgrounds. Great for Telegram, WhatsApp, or printing as physical stickers."/>
+            <column name="price" valueNumeric="1200"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="7"/>
+            <column name="deadline_flexible" valueBoolean="true"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- AnimeProf (artist_id=108) -->
+        <insert tableName="services">
+            <column name="id" valueNumeric="118"/>
+            <column name="artist_id" valueNumeric="108"/>
+            <column name="title" value="Anime Character Portrait"/>
+            <column name="description" value="Clean anime-style bust or waist-up portrait with detailed shading and a background of your choice. 2 revision rounds."/>
+            <column name="price" valueNumeric="700"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="6"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="119"/>
+            <column name="artist_id" valueNumeric="108"/>
+            <column name="title" value="Two-Character Illustration"/>
+            <column name="description" value="Full illustration featuring two characters interacting. Detailed background, full shading. Great for OC ships or friendship art."/>
+            <column name="price" valueNumeric="1300"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="10"/>
+            <column name="deadline_flexible" valueBoolean="true"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="120"/>
+            <column name="artist_id" valueNumeric="108"/>
+            <column name="title" value="Dynamic Action Illustration"/>
+            <column name="description" value="High-energy action pose illustration with dramatic lighting and effects. Ideal for characters with powers or weapons."/>
+            <column name="price" valueNumeric="1100"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="8"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- WaterDreams (artist_id=109) -->
+        <insert tableName="services">
+            <column name="id" valueNumeric="121"/>
+            <column name="artist_id" valueNumeric="109"/>
+            <column name="title" value="Watercolor Pet Portrait"/>
+            <column name="description" value="Dreamy watercolor-style digital portrait of your pet. Just send a reference photo! Ideal as a gift or home print. Transparent or painted background."/>
+            <column name="price" valueNumeric="750"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="7"/>
+            <column name="deadline_flexible" valueBoolean="false"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="services">
+            <column name="id" valueNumeric="122"/>
+            <column name="artist_id" valueNumeric="109"/>
+            <column name="title" value="Watercolor Landscape"/>
+            <column name="description" value="Original or reference-based watercolor landscape illustration. Perfect for interior prints, book illustrations, or personal keepsakes."/>
+            <column name="price" valueNumeric="1200"/>
+            <column name="currency" value="UAH"/>
+            <column name="delivery_days" valueNumeric="10"/>
+            <column name="deadline_flexible" valueBoolean="true"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <!-- Reset sequences to avoid PK conflicts with future inserts -->
+        <sql>SELECT setval('users_id_seq', (SELECT MAX(id) FROM users));</sql>
+        <sql>SELECT setval('artist_profiles_id_seq', (SELECT MAX(id) FROM artist_profiles));</sql>
+        <sql>SELECT setval('portfolio_items_id_seq', (SELECT MAX(id) FROM portfolio_items));</sql>
+        <sql>SELECT setval('services_id_seq', (SELECT MAX(id) FROM services));</sql>
+
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="031-insert-demo-client" author="artmarket">
+        <!-- Demo CLIENT user: demo.client@artmarket.test / password123 -->
+        <insert tableName="users">
+            <column name="id" valueNumeric="200"/>
+            <column name="email" value="demo.client@artmarket.test"/>
+            <column name="password_hash" value="$2a$10$ocU0C1swj0380ufostNV3.RkQKjePTm0NwxxjgTfxkQMs2pjuR/R2"/>
+            <column name="role" value="CLIENT"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <sql>SELECT setval('users_id_seq', (SELECT MAX(id) FROM users));</sql>
+    </changeSet>
+
+</databaseChangeLog>

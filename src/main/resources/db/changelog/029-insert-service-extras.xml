@@ -1,0 +1,813 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="029-insert-service-extras" author="artmarket">
+
+        <!-- ==================== LUNA ARTWORKS ==================== -->
+
+        <!-- Service 100: Custom Character Illustration (800 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="100"/>
+            <column name="service_id" valueNumeric="100"/>
+            <column name="title" value="Detailed Background"/>
+            <column name="description" value="A fully painted environment behind the character — landscape, interior, or abstract — with matching lighting and atmosphere."/>
+            <column name="price" valueNumeric="350"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="101"/>
+            <column name="service_id" valueNumeric="100"/>
+            <column name="title" value="Additional Character"/>
+            <column name="description" value="Add a second fully rendered character to the same illustration."/>
+            <column name="price" valueNumeric="500"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="102"/>
+            <column name="service_id" valueNumeric="100"/>
+            <column name="title" value="Commercial License"/>
+            <column name="description" value="Full commercial usage rights — print merchandise, book publishing, promotional materials. Includes signed license document."/>
+            <column name="price" valueNumeric="700"/>
+            <column name="sort_order" valueNumeric="3"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="103"/>
+            <column name="service_id" valueNumeric="100"/>
+            <column name="title" value="Layered PSD Source File"/>
+            <column name="description" value="Receive the full layered Photoshop file with character, shading, lineart, and background on separate layers."/>
+            <column name="price" valueNumeric="200"/>
+            <column name="sort_order" valueNumeric="4"/>
+        </insert>
+
+        <!-- Service 101: Book Cover Art (1500 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="104"/>
+            <column name="service_id" valueNumeric="101"/>
+            <column name="title" value="Rush Delivery (–3 days)"/>
+            <column name="description" value="Priority queue placement — your order is delivered 3 days ahead of the standard schedule."/>
+            <column name="price" valueNumeric="450"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="105"/>
+            <column name="service_id" valueNumeric="101"/>
+            <column name="title" value="Print-Ready PDF (CMYK, 300 DPI)"/>
+            <column name="description" value="An additional CMYK version at 300 DPI prepared for professional printing — includes bleed and crop marks."/>
+            <column name="price" valueNumeric="150"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="106"/>
+            <column name="service_id" valueNumeric="101"/>
+            <column name="title" value="Extra Revision Round"/>
+            <column name="description" value="One additional full revision pass on top of the included 3 — useful for complex briefs or co-authored projects."/>
+            <column name="price" valueNumeric="200"/>
+            <column name="sort_order" valueNumeric="3"/>
+        </insert>
+
+        <!-- ==================== VIKTOR DESIGN ==================== -->
+
+        <!-- Service 102: Character Design Sheet (1200 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="107"/>
+            <column name="service_id" valueNumeric="102"/>
+            <column name="title" value="Extra Outfit Variation"/>
+            <column name="description" value="Two additional outfit designs for the same character — casual, formal, battle, seasonal, etc."/>
+            <column name="price" valueNumeric="450"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="108"/>
+            <column name="service_id" valueNumeric="102"/>
+            <column name="title" value="Weapon &amp; Prop Set"/>
+            <column name="description" value="Up to 3 custom weapon or prop designs presented alongside the character sheet."/>
+            <column name="price" valueNumeric="350"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="109"/>
+            <column name="service_id" valueNumeric="102"/>
+            <column name="title" value="Expression Sheet (6 faces)"/>
+            <column name="description" value="Six distinct facial expression studies — happy, angry, sad, surprised, smug, determined — in the same style as the character sheet."/>
+            <column name="price" valueNumeric="400"/>
+            <column name="sort_order" valueNumeric="3"/>
+        </insert>
+
+        <!-- Service 103: Chibi Character (400 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="110"/>
+            <column name="service_id" valueNumeric="103"/>
+            <column name="title" value="Animated GIF (Blink / Wave)"/>
+            <column name="description" value="A simple 3–4 frame looping animation of your chibi blinking, waving, or bouncing — ideal for Discord and Telegram stickers."/>
+            <column name="price" valueNumeric="300"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="111"/>
+            <column name="service_id" valueNumeric="103"/>
+            <column name="title" value="Two Outfit Variations"/>
+            <column name="description" value="The same chibi character drawn in two different outfits — great for seasonal or alternative looks."/>
+            <column name="price" valueNumeric="200"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+
+        <!-- Service 104: Full Character Concept (2500 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="112"/>
+            <column name="service_id" valueNumeric="104"/>
+            <column name="title" value="Vehicle or Mount Design"/>
+            <column name="description" value="A custom creature mount, vehicle, or mechanical companion designed to fit the character's world and aesthetic."/>
+            <column name="price" valueNumeric="700"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="113"/>
+            <column name="service_id" valueNumeric="104"/>
+            <column name="title" value="Environment Thumbnail Sketches"/>
+            <column name="description" value="Two thumbnail sketches of environments that fit the character — ruins, throne room, battlefield, etc."/>
+            <column name="price" valueNumeric="500"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+
+        <!-- ==================== PIXELMIRA ==================== -->
+
+        <!-- Service 105: Custom Pixel Sprite (350 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="114"/>
+            <column name="service_id" valueNumeric="105"/>
+            <column name="title" value="Full Walk Cycle (4 directions)"/>
+            <column name="description" value="Complete 8-frame walking animation in all 4 cardinal directions — ideal for top-down RPGs."/>
+            <column name="price" valueNumeric="450"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="115"/>
+            <column name="service_id" valueNumeric="105"/>
+            <column name="title" value="Attack Animation"/>
+            <column name="description" value="Custom 4-frame attack or action animation to complement the idle sprite."/>
+            <column name="price" valueNumeric="300"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="116"/>
+            <column name="service_id" valueNumeric="105"/>
+            <column name="title" value="3 Colour Palette Variations"/>
+            <column name="description" value="The same sprite recoloured in 3 alternative palettes — useful for team colours or enemy variants."/>
+            <column name="price" valueNumeric="100"/>
+            <column name="sort_order" valueNumeric="3"/>
+        </insert>
+
+        <!-- Service 106: Game Tileset Design (1800 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="117"/>
+            <column name="service_id" valueNumeric="106"/>
+            <column name="title" value="Animated Water / Lava Tiles"/>
+            <column name="description" value="4-frame looping animation for fluid tiles (water, lava, or toxic sludge) matching the tileset style."/>
+            <column name="price" valueNumeric="500"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="118"/>
+            <column name="service_id" valueNumeric="106"/>
+            <column name="title" value="Matching Interior Tileset"/>
+            <column name="description" value="A complementary interior set (walls, floors, furniture) designed to match the delivered exterior tileset."/>
+            <column name="price" valueNumeric="800"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="119"/>
+            <column name="service_id" valueNumeric="106"/>
+            <column name="title" value="Engine Integration Guide"/>
+            <column name="description" value="Step-by-step guide for setting up the spritesheet in Unity, Godot, or RPG Maker."/>
+            <column name="price" valueNumeric="200"/>
+            <column name="sort_order" valueNumeric="3"/>
+        </insert>
+
+        <!-- ==================== AQUA PORTRAITS ==================== -->
+
+        <!-- Service 107: Digital Portrait (600 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="120"/>
+            <column name="service_id" valueNumeric="107"/>
+            <column name="title" value="Upgrade to Full Body"/>
+            <column name="description" value="Extend the portrait from waist-up to a complete full-body composition."/>
+            <column name="price" valueNumeric="350"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="121"/>
+            <column name="service_id" valueNumeric="107"/>
+            <column name="title" value="Detailed Painted Background"/>
+            <column name="description" value="A custom painted background scene — garden, cityscape, magical forest — tailored to the character's mood."/>
+            <column name="price" valueNumeric="300"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="122"/>
+            <column name="service_id" valueNumeric="107"/>
+            <column name="title" value="Rush Delivery (2 days)"/>
+            <column name="description" value="Guaranteed delivery within 2 business days instead of the standard 5."/>
+            <column name="price" valueNumeric="250"/>
+            <column name="sort_order" valueNumeric="3"/>
+        </insert>
+
+        <!-- Service 108: Watercolor Style Illustration (900 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="123"/>
+            <column name="service_id" valueNumeric="108"/>
+            <column name="title" value="Second Character"/>
+            <column name="description" value="Add a second fully rendered character to the watercolor illustration."/>
+            <column name="price" valueNumeric="600"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="124"/>
+            <column name="service_id" valueNumeric="108"/>
+            <column name="title" value="Print-Ready A4 (300 DPI)"/>
+            <column name="description" value="High-resolution 300 DPI version formatted and colour-corrected for home or professional A4 printing."/>
+            <column name="price" valueNumeric="150"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+
+        <!-- ==================== ANISTUDIO ==================== -->
+
+        <!-- Service 109: Anime Style Character (500 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="125"/>
+            <column name="service_id" valueNumeric="109"/>
+            <column name="title" value="Upgrade to Full Body"/>
+            <column name="description" value="Extend from bust-up to a complete full-body pose with a matching background."/>
+            <column name="price" valueNumeric="300"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="126"/>
+            <column name="service_id" valueNumeric="109"/>
+            <column name="title" value="Advanced Shading &amp; Rim Light"/>
+            <column name="description" value="Upgrade from flat/basic shading to a full multi-layer shading pass with rim lighting and highlights."/>
+            <column name="price" valueNumeric="200"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="127"/>
+            <column name="service_id" valueNumeric="109"/>
+            <column name="title" value="Anime Background Scene"/>
+            <column name="description" value="A hand-painted anime-style background — classroom, rooftop, cherry blossom park, café, etc."/>
+            <column name="price" valueNumeric="200"/>
+            <column name="sort_order" valueNumeric="3"/>
+        </insert>
+
+        <!-- Service 110: Fan Art Illustration (450 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="128"/>
+            <column name="service_id" valueNumeric="110"/>
+            <column name="title" value="Upgrade to Full Body"/>
+            <column name="description" value="Full-body pose instead of bust-up — ideal for dynamic action or fashion fan art."/>
+            <column name="price" valueNumeric="250"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="129"/>
+            <column name="service_id" valueNumeric="110"/>
+            <column name="title" value="Two Characters"/>
+            <column name="description" value="Draw two characters together in one composition — perfect for ship art or duo illustrations."/>
+            <column name="price" valueNumeric="350"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+
+        <!-- ==================== LOGOLAB STUDIO ==================== -->
+
+        <!-- Service 111: Logo Design (1500 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="130"/>
+            <column name="service_id" valueNumeric="111"/>
+            <column name="title" value="Animated Version (GIF / Lottie)"/>
+            <column name="description" value="A subtle motion version of your logo — a reveal animation, pulse, or rotation loop. Delivered as GIF and Lottie JSON."/>
+            <column name="price" valueNumeric="700"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="131"/>
+            <column name="service_id" valueNumeric="111"/>
+            <column name="title" value="Dark &amp; Light Variants"/>
+            <column name="description" value="Two additional colour-scheme variants of the logo — one optimised for dark backgrounds, one for light."/>
+            <column name="price" valueNumeric="200"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="132"/>
+            <column name="service_id" valueNumeric="111"/>
+            <column name="title" value="Social Media Avatar Pack"/>
+            <column name="description" value="Profile picture crops of the logo sized for Instagram, Twitter/X, Discord, LinkedIn, and YouTube."/>
+            <column name="price" valueNumeric="300"/>
+            <column name="sort_order" valueNumeric="3"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="133"/>
+            <column name="service_id" valueNumeric="111"/>
+            <column name="title" value="Favicon Set"/>
+            <column name="description" value="Browser favicon versions at 16×16, 32×32, and 180×180 px — .ico and .png formats included."/>
+            <column name="price" valueNumeric="150"/>
+            <column name="sort_order" valueNumeric="4"/>
+        </insert>
+
+        <!-- Service 112: Brand Identity Package (4500 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="134"/>
+            <column name="service_id" valueNumeric="112"/>
+            <column name="title" value="Animated Brand Intro (5 sec)"/>
+            <column name="description" value="Short animated brand introduction suitable for YouTube intros, presentation openings, or social reels."/>
+            <column name="price" valueNumeric="1200"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="135"/>
+            <column name="service_id" valueNumeric="112"/>
+            <column name="title" value="HTML Email Signature"/>
+            <column name="description" value="Professional HTML email signature with logo, contact info, and social links — compatible with Gmail, Outlook, and Apple Mail."/>
+            <column name="price" valueNumeric="300"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="136"/>
+            <column name="service_id" valueNumeric="112"/>
+            <column name="title" value="Stationery Set (Letterhead + Envelope)"/>
+            <column name="description" value="Branded letterhead and envelope design — delivered as print-ready PDF and editable DOCX."/>
+            <column name="price" valueNumeric="500"/>
+            <column name="sort_order" valueNumeric="3"/>
+        </insert>
+
+        <!-- Service 113: Logo + Social Media Kit (2500 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="137"/>
+            <column name="service_id" valueNumeric="113"/>
+            <column name="title" value="15 Extra Templates"/>
+            <column name="description" value="Extend the package with 15 additional social media template designs — posts, carousels, or reels covers."/>
+            <column name="price" valueNumeric="600"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="138"/>
+            <column name="service_id" valueNumeric="113"/>
+            <column name="title" value="Stories Pack (10 templates)"/>
+            <column name="description" value="10 branded Instagram/Facebook stories templates in the same style as the post templates."/>
+            <column name="price" valueNumeric="400"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+
+        <!-- ==================== CONCEPTNOVA ==================== -->
+
+        <!-- Service 114: Environment Concept Art (2000 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="139"/>
+            <column name="service_id" valueNumeric="114"/>
+            <column name="title" value="Alternate Lighting Pass (Night / Day)"/>
+            <column name="description" value="A second version of the same environment with different time-of-day or weather lighting — great for game day/night cycles."/>
+            <column name="price" valueNumeric="600"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="140"/>
+            <column name="service_id" valueNumeric="114"/>
+            <column name="title" value="Top-Down Game Map Version"/>
+            <column name="description" value="An overhead map-style version of the same environment — suitable for tabletop RPG or strategy game use."/>
+            <column name="price" valueNumeric="700"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+
+        <!-- Service 115: Creature Design (1800 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="141"/>
+            <column name="service_id" valueNumeric="115"/>
+            <column name="title" value="Scale Reference Chart"/>
+            <column name="description" value="A size comparison chart showing the creature next to a human silhouette and optionally another creature."/>
+            <column name="price" valueNumeric="200"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="142"/>
+            <column name="service_id" valueNumeric="115"/>
+            <column name="title" value="Behaviour / Attack Pose Sheet"/>
+            <column name="description" value="Three action poses showing how the creature moves, attacks, and rests — invaluable for game animation reference."/>
+            <column name="price" valueNumeric="500"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="143"/>
+            <column name="service_id" valueNumeric="115"/>
+            <column name="title" value="Juvenile &amp; Elder Variants"/>
+            <column name="description" value="Younger and aged versions of the same creature — ideal for RPG encounter variety or evolutionary lore."/>
+            <column name="price" valueNumeric="600"/>
+            <column name="sort_order" valueNumeric="3"/>
+        </insert>
+
+        <!-- ==================== CHIBIFACTORY ==================== -->
+
+        <!-- Service 116: Chibi Character (350 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="144"/>
+            <column name="service_id" valueNumeric="116"/>
+            <column name="title" value="Extra Emotion Variant"/>
+            <column name="description" value="One additional chibi drawing of the same character in a different emotion — rage, love, surprise, sleepy, etc."/>
+            <column name="price" valueNumeric="150"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="145"/>
+            <column name="service_id" valueNumeric="116"/>
+            <column name="title" value="Animated Sticker (GIF / APNG)"/>
+            <column name="description" value="A 3-frame looping animation of the chibi — bouncing, blinking, or waving. Compatible with Telegram and Discord."/>
+            <column name="price" valueNumeric="300"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+
+        <!-- Service 117: Chibi Sticker Pack 5 (1200 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="146"/>
+            <column name="service_id" valueNumeric="117"/>
+            <column name="title" value="3 Extra Stickers (total 8)"/>
+            <column name="description" value="Extend your sticker pack with 3 additional designs — more emotions, seasonal variants, or extra characters."/>
+            <column name="price" valueNumeric="400"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="147"/>
+            <column name="service_id" valueNumeric="117"/>
+            <column name="title" value="1 Animated Sticker (GIF / APNG)"/>
+            <column name="description" value="One sticker from the pack upgraded to a looping animation — perfect as the pack's signature sticker."/>
+            <column name="price" valueNumeric="350"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+
+        <!-- ==================== ANIMEPROF ==================== -->
+
+        <!-- Service 118: Anime Character Portrait (700 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="148"/>
+            <column name="service_id" valueNumeric="118"/>
+            <column name="title" value="Upgrade to Full Body"/>
+            <column name="description" value="Extend the portrait to a complete full-body illustration with a matching pose and background."/>
+            <column name="price" valueNumeric="400"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="149"/>
+            <column name="service_id" valueNumeric="118"/>
+            <column name="title" value="Complex Scene Background"/>
+            <column name="description" value="A detailed hand-painted background specific to your character — city skyline, magical academy, forest shrine, etc."/>
+            <column name="price" valueNumeric="350"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="150"/>
+            <column name="service_id" valueNumeric="118"/>
+            <column name="title" value="Alternate Outfit Version"/>
+            <column name="description" value="A second version of the same portrait with a different outfit — school uniform, casual wear, swimwear, formal, etc."/>
+            <column name="price" valueNumeric="300"/>
+            <column name="sort_order" valueNumeric="3"/>
+        </insert>
+
+        <!-- Service 119: Two-Character Illustration (1300 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="151"/>
+            <column name="service_id" valueNumeric="119"/>
+            <column name="title" value="Full Scene Background"/>
+            <column name="description" value="A fully painted environment background to contextualise the two characters — rooftop at sunset, battle field, cozy café, etc."/>
+            <column name="price" valueNumeric="400"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="152"/>
+            <column name="service_id" valueNumeric="119"/>
+            <column name="title" value="Close-Up Emotion Inset"/>
+            <column name="description" value="A circular or framed close-up inset of one character's face — great for emotional impact in a combined composition."/>
+            <column name="price" valueNumeric="200"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+
+        <!-- Service 120: Dynamic Action Illustration (1100 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="153"/>
+            <column name="service_id" valueNumeric="120"/>
+            <column name="title" value="Particle &amp; Energy Effects Layer"/>
+            <column name="description" value="Enhanced energy effects, sparks, aura, or elemental particles — brings the action to the next level."/>
+            <column name="price" valueNumeric="250"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="154"/>
+            <column name="service_id" valueNumeric="120"/>
+            <column name="title" value="Opponent / Second Character"/>
+            <column name="description" value="Add a second opposing character to turn the illustration into a full confrontation or battle scene."/>
+            <column name="price" valueNumeric="450"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+
+        <!-- ==================== WATERDREAMS ==================== -->
+
+        <!-- Service 121: Watercolor Pet Portrait (750 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="155"/>
+            <column name="service_id" valueNumeric="121"/>
+            <column name="title" value="Second Pet"/>
+            <column name="description" value="Add a second pet to the portrait — perfect for multi-pet households or memorial pieces."/>
+            <column name="price" valueNumeric="400"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="156"/>
+            <column name="service_id" valueNumeric="121"/>
+            <column name="title" value="Floral / Botanical Background"/>
+            <column name="description" value="A soft watercolour garden, field of flowers, or botanical frame around your pet portrait."/>
+            <column name="price" valueNumeric="250"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="157"/>
+            <column name="service_id" valueNumeric="121"/>
+            <column name="title" value="Print-Ready A4 (300 DPI)"/>
+            <column name="description" value="High-resolution version at 300 DPI formatted for home or professional A4 printing."/>
+            <column name="price" valueNumeric="100"/>
+            <column name="sort_order" valueNumeric="3"/>
+        </insert>
+
+        <!-- Service 122: Watercolor Landscape (1200 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="158"/>
+            <column name="service_id" valueNumeric="122"/>
+            <column name="title" value="Small Figure in Landscape"/>
+            <column name="description" value="Add a human or fantasy figure to the landscape for scale and narrative depth."/>
+            <column name="price" valueNumeric="350"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="159"/>
+            <column name="service_id" valueNumeric="122"/>
+            <column name="title" value="Animated Cinemagraph"/>
+            <column name="description" value="A subtle looping animation — rippling water, falling petals, or drifting clouds — bringing the landscape to life."/>
+            <column name="price" valueNumeric="700"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="160"/>
+            <column name="service_id" valueNumeric="122"/>
+            <column name="title" value="Print-Ready A3 (300 DPI)"/>
+            <column name="description" value="Large-format A3 print-ready version at 300 DPI — perfect for framing."/>
+            <column name="price" valueNumeric="200"/>
+            <column name="sort_order" valueNumeric="3"/>
+        </insert>
+
+        <!-- ==================== SAKURA VISION ==================== -->
+
+        <!-- Service 123: Semi-Realistic Character Portrait (1200 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="161"/>
+            <column name="service_id" valueNumeric="123"/>
+            <column name="title" value="Upgrade to Full Body"/>
+            <column name="description" value="Extend from bust/half-body to a complete full-body illustration with environment and dramatic framing."/>
+            <column name="price" valueNumeric="600"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="162"/>
+            <column name="service_id" valueNumeric="123"/>
+            <column name="title" value="Alternate Mood / Lighting Version"/>
+            <column name="description" value="A second version of the portrait with different colour grading — warm/cool, day/night, ethereal/dramatic."/>
+            <column name="price" valueNumeric="400"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="163"/>
+            <column name="service_id" valueNumeric="123"/>
+            <column name="title" value="Commercial License"/>
+            <column name="description" value="Full commercial rights for merchandise production, book publishing, or promotional use. Signed license included."/>
+            <column name="price" valueNumeric="800"/>
+            <column name="sort_order" valueNumeric="3"/>
+        </insert>
+
+        <!-- Service 124: Fantasy Full-Body Illustration (2800 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="164"/>
+            <column name="service_id" valueNumeric="124"/>
+            <column name="title" value="Second Character"/>
+            <column name="description" value="Add a fully rendered second character to the illustration — ally, rival, or companion."/>
+            <column name="price" valueNumeric="900"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="165"/>
+            <column name="service_id" valueNumeric="124"/>
+            <column name="title" value="Layered PSD Source File"/>
+            <column name="description" value="Full layered Photoshop file — character, shading layers, background, and effects all separated."/>
+            <column name="price" valueNumeric="400"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+
+        <!-- ==================== WILLOWGLOW ==================== -->
+
+        <!-- Service 125: Ethereal Character Illustration (1500 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="166"/>
+            <column name="service_id" valueNumeric="125"/>
+            <column name="title" value="Full Environmental Background"/>
+            <column name="description" value="A detailed painted environment — moonlit forest, cosmic void, ancient ruins, etc. — wrapped around the character."/>
+            <column name="price" valueNumeric="500"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="167"/>
+            <column name="service_id" valueNumeric="125"/>
+            <column name="title" value="Alternate Colour Theme"/>
+            <column name="description" value="A second version of the illustration in a contrasting ethereal palette — e.g. warm gold versus cool blue."/>
+            <column name="price" valueNumeric="350"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+
+        <!-- Service 126: Dark Fantasy Scene (3000 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="168"/>
+            <column name="service_id" valueNumeric="126"/>
+            <column name="title" value="Third Character"/>
+            <column name="description" value="Add a third character to the dark fantasy scene — expand your world-building or tell a richer story."/>
+            <column name="price" valueNumeric="900"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="169"/>
+            <column name="service_id" valueNumeric="126"/>
+            <column name="title" value="Subtle Ambient Animation (MP4 Loop)"/>
+            <column name="description" value="A 4-second seamlessly looping MP4 with ambient movement — candle flicker, mist, floating embers."/>
+            <column name="price" valueNumeric="1200"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+
+        <!-- ==================== ILYASTYLE (CLOSED) ==================== -->
+
+        <!-- Service 127: Stylised Character Portrait (900 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="170"/>
+            <column name="service_id" valueNumeric="127"/>
+            <column name="title" value="Upgrade to Full Body"/>
+            <column name="description" value="Full-body illustration with a matching pose and background."/>
+            <column name="price" valueNumeric="450"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="171"/>
+            <column name="service_id" valueNumeric="127"/>
+            <column name="title" value="Alternate Outfit Version"/>
+            <column name="description" value="A second version of the portrait with a different outfit of your choice."/>
+            <column name="price" valueNumeric="300"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+
+        <!-- Service 128: Fashion Character Illustration (1800 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="172"/>
+            <column name="service_id" valueNumeric="128"/>
+            <column name="title" value="Companion or Pet"/>
+            <column name="description" value="Add a small animal companion, familiar, or creature to the character's side."/>
+            <column name="price" valueNumeric="350"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="173"/>
+            <column name="service_id" valueNumeric="128"/>
+            <column name="title" value="Commercial License"/>
+            <column name="description" value="Full commercial usage rights for merchandise, publications, and promotions."/>
+            <column name="price" valueNumeric="700"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+
+        <!-- ==================== NOVACANVAS ==================== -->
+
+        <!-- Service 129: Painterly Fantasy Portrait (1100 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="174"/>
+            <column name="service_id" valueNumeric="129"/>
+            <column name="title" value="Upgrade to Full Body"/>
+            <column name="description" value="Full-body painterly illustration — flowing robes, armour, or an elaborate costume shown in full."/>
+            <column name="price" valueNumeric="550"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="175"/>
+            <column name="service_id" valueNumeric="129"/>
+            <column name="title" value="Intricate Fantasy Background"/>
+            <column name="description" value="A detailed painted backdrop — gothic cathedral, enchanted garden, moonlit ruins — enhancing the portrait's mood."/>
+            <column name="price" valueNumeric="400"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+
+        <!-- Service 130: Full Fantasy Illustration (2200 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="176"/>
+            <column name="service_id" valueNumeric="130"/>
+            <column name="title" value="Companion Character"/>
+            <column name="description" value="Add a second character — a companion, guardian creature, or love interest — to the full illustration."/>
+            <column name="price" valueNumeric="800"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="177"/>
+            <column name="service_id" valueNumeric="130"/>
+            <column name="title" value="Fine Art Poster Format (A3, 300 DPI)"/>
+            <column name="description" value="Print-ready A3 version with a decorative border/frame — designed to look beautiful on a wall."/>
+            <column name="price" valueNumeric="200"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+
+        <!-- ==================== LOISHART (CLOSED) ==================== -->
+
+        <!-- Service 131: Soft Painterly Portrait (1000 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="178"/>
+            <column name="service_id" valueNumeric="131"/>
+            <column name="title" value="Upgrade to Full Body"/>
+            <column name="description" value="Full-body soft-focus illustration — ideal for profile banners and printed gifts."/>
+            <column name="price" valueNumeric="500"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="179"/>
+            <column name="service_id" valueNumeric="131"/>
+            <column name="title" value="Dreamy Painted Background"/>
+            <column name="description" value="A soft-focus painted background with bokeh florals, gradients, or a misty landscape."/>
+            <column name="price" valueNumeric="300"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+
+        <!-- Service 132: Expressive Character Study (1700 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="180"/>
+            <column name="service_id" valueNumeric="132"/>
+            <column name="title" value="Contrasting Colour Mood Version"/>
+            <column name="description" value="A second version of the illustration with a dramatically different colour palette — warm vs. cold, vibrant vs. muted."/>
+            <column name="price" valueNumeric="400"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="181"/>
+            <column name="service_id" valueNumeric="132"/>
+            <column name="title" value="Personal Print License (50 prints)"/>
+            <column name="description" value="License to print and sell up to 50 physical copies of the artwork at conventions or in your personal shop."/>
+            <column name="price" valueNumeric="500"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+
+        <!-- ==================== DYNAMIKE ==================== -->
+
+        <!-- Service 133: Dynamic Character Illustration (1300 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="182"/>
+            <column name="service_id" valueNumeric="133"/>
+            <column name="title" value="Dynamic Background Environment"/>
+            <column name="description" value="An action-appropriate environment — crumbling arena, neon city at night, stormy battlefield — that amplifies the energy."/>
+            <column name="price" valueNumeric="400"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="183"/>
+            <column name="service_id" valueNumeric="133"/>
+            <column name="title" value="Motion Blur FX Overlay"/>
+            <column name="description" value="Speed lines, motion blur streaks, or kinetic blur effect added to emphasise speed and power."/>
+            <column name="price" valueNumeric="200"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="184"/>
+            <column name="service_id" valueNumeric="133"/>
+            <column name="title" value="Alternate Action Pose Version"/>
+            <column name="description" value="A second version of the illustration with a different dynamic pose — same character, different angle or moment."/>
+            <column name="price" valueNumeric="350"/>
+            <column name="sort_order" valueNumeric="3"/>
+        </insert>
+
+        <!-- Service 134: Action Scene Composition (2600 UAH) -->
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="185"/>
+            <column name="service_id" valueNumeric="134"/>
+            <column name="title" value="Third Character"/>
+            <column name="description" value="Add a third character to the action scene — expand the fight, add a spectator, or create a three-way standoff."/>
+            <column name="price" valueNumeric="700"/>
+            <column name="sort_order" valueNumeric="1"/>
+        </insert>
+        <insert tableName="service_extras">
+            <column name="id" valueNumeric="186"/>
+            <column name="service_id" valueNumeric="134"/>
+            <column name="title" value="Cinematic Effects Pack"/>
+            <column name="description" value="Enhanced environment destruction, energy blasts, shockwaves, and explosion effects layered on top of the scene."/>
+            <column name="price" valueNumeric="500"/>
+            <column name="sort_order" valueNumeric="2"/>
+        </insert>
+
+        <!-- ===================== RESET SEQUENCE ===================== -->
+        <sql>SELECT setval('service_extras_id_seq', (SELECT MAX(id) FROM service_extras));</sql>
+
+    </changeSet>
+
+</databaseChangeLog>
