@@ -50,7 +50,6 @@ startup.err.log
 
 # Environment / secrets
 .env
-application-prod.yaml
 application-local.yaml
 
 # Uploads — keep folder, ignore contents
