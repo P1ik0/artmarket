@@ -10,12 +10,6 @@
 
 ---
 
-## 📸 Screenshots
-
-> Screenshots coming soon. Run the app locally to see the UI — see [How to Run](#-how-to-run) below.
-
----
-
 ## ✨ Features
 
 - 🔐 **JWT Authentication** — stateless register/login with role-based access (CLIENT / ARTIST)
