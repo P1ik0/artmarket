@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ArtMarket — Find Your Perfect Artist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+<div id="navbar-root"></div>
+
+<!-- Hero -->
+<section class="hero">
+  <h1 class="hero-title">Find Your <span class="gradient-text">Perfect Artist</span></h1>
+  <p class="hero-subtitle">Commission unique artwork from talented freelance artists</p>
+  <div class="hero-search">
+    <input type="text" id="search-input" placeholder="Search artists by name or style…"/>
+    <button id="search-btn">Search</button>
+  </div>
+  <div class="category-chips" id="category-chips">
+    <span class="chip" data-cat="">All</span>
+    <span class="chip" data-cat="Illustration">Illustration</span>
+    <span class="chip" data-cat="Character Design">Character Design</span>
+    <span class="chip" data-cat="Portrait">Portrait</span>
+    <span class="chip" data-cat="Concept Art">Concept Art</span>
+    <span class="chip" data-cat="Logo &amp; Branding">Logo &amp; Branding</span>
+    <span class="chip" data-cat="Fan Art">Fan Art</span>
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">1,200+</div><div class="stat-label">Artists</div></div>
+  <div class="stat-item"><div class="stat-num">8,500+</div><div class="stat-label">Completed Orders</div></div>
+  <div class="stat-item"><div class="stat-num">⭐ 4.9</div><div class="stat-label">Average Rating</div></div>
+</div>
+
+<!-- Catalog -->
+<div class="catalog-layout">
+  <aside class="filter-panel card">
+    <h3>Filters</h3>
+    <div class="filter-group">
+      <label>Min Rating</label>
+      <select class="form-control" id="filter-rating">
+        <option value="">Any</option>
+        <option value="4">4+</option>
+        <option value="4.5">4.5+</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Max Price</label>
+      <input type="number" id="filter-max-price" class="form-control" placeholder="e.g. 1000"/>
+    </div>
+    <div class="filter-group">
+      <label>Min Price</label>
+      <input type="number" id="filter-min-price" class="form-control" placeholder="e.g. 100"/>
+    </div>
+    <div class="filter-group">
+      <label class="check-label">
+        <input type="checkbox" id="filter-open-only"/>
+        Open for commissions only
+      </label>
+    </div>
+    <button class="btn btn-secondary btn-block" id="reset-filters-btn">Reset filters</button>
+  </aside>
+
+  <div>
+    <div class="sort-bar">
+      <label for="sort-select">Sort by:</label>
+      <select class="form-control" id="sort-select" style="width:160px">
+        <option value="rating">Rating</option>
+        <option value="price">Price</option>
+        <option value="orders">Orders</option>
+      </select>
+      <span id="result-count" style="margin-left:auto;color:var(--muted);font-size:.875rem"></span>
+    </div>
+    <div class="artist-grid" id="artist-grid"></div>
+    <div class="pagination-bar" id="pagination-bar"></div>
+  </div>
+</div>
+
+<!-- How It Works -->
+<section class="how-it-works" id="how-it-works">
+  <h2>How <span class="gradient-text">It Works</span></h2>
+  <div class="steps-grid">
+    <div class="step-item card">
+      <span class="step-icon">🔍</span>
+      <div class="step-title">Browse Artists</div>
+      <div class="step-desc">Explore portfolios and price lists from talented artists worldwide.</div>
+    </div>
+    <div class="step-item card">
+      <span class="step-icon">📝</span>
+      <div class="step-title">Place Order</div>
+      <div class="step-desc">Describe your brief, choose a service, and place your commission.</div>
+    </div>
+    <div class="step-item card">
+      <span class="step-icon">💬</span>
+      <div class="step-title">Discuss Details</div>
+      <div class="step-desc">Chat directly with your artist to refine the vision.</div>
+    </div>
+    <div class="step-item card">
+      <span class="step-icon">✅</span>
+      <div class="step-title">Get Your Art</div>
+      <div class="step-desc">Download the finished artwork and leave a review.</div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo gradient-text">🎨 ArtMarket</div>
+      <p style="color:var(--muted);font-size:.875rem;margin-top:8px">The marketplace for freelance artists</p>
+    </div>
+    <div class="footer-links">
+      <a href="/index.html">Browse</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="/register.html">For Artists</a>
+      <a href="/register.html">For Clients</a>
+    </div>
+  </div>
+  <p class="footer-copy">© 2025 ArtMarket. All rights reserved.</p>
+</footer>
+
+<script type="module">
+import { renderNavbar, renderArtistCard, showSkeleton, showToast } from '/js/components.js';
+import API from '/js/api.js';
+
+renderNavbar(document.getElementById('navbar-root'));
+
+let activeCategory = '';
+let debounceTimer;
+let currentPage = 0;
+const PAGE_SIZE = 12;
+
+async function loadArtists() {
+  const grid = document.getElementById('artist-grid');
+  showSkeleton(grid, 6);
+  const params = new URLSearchParams();
+  const search = document.getElementById('search-input').value.trim();
+  const minRating = document.getElementById('filter-rating').value;
+  const maxPrice = document.getElementById('filter-max-price').value;
+  const minPrice = document.getElementById('filter-min-price').value;
+  const openOnly = document.getElementById('filter-open-only').checked;
+  const sortBy = document.getElementById('sort-select').value;
+  if (search) params.set('search', search);
+  if (activeCategory) params.set('category', activeCategory);
+  if (minRating) params.set('minRating', minRating);
+  if (maxPrice) params.set('maxPrice', maxPrice);
+  if (minPrice) params.set('minPrice', minPrice);
+  if (openOnly) params.set('openOnly', 'true');
+  params.set('sortBy', sortBy);
+  params.set('page', currentPage);
+  params.set('size', PAGE_SIZE);
+  try {
+    const data = await API.get('/artists?' + params);
+    const artists = data.content || data;
+    const totalElements = data.totalElements ?? artists.length;
+    const totalPages = data.totalPages ?? 1;
+    document.getElementById('result-count').textContent = totalElements + ' artists';
+    if (!artists.length) {
+      grid.innerHTML = '<p style="color:var(--muted);grid-column:1/-1">No artists found.</p>';
+      renderPagination(0, 0);
+      return;
+    }
+    grid.innerHTML = artists.map(renderArtistCard).join('');
+    grid.querySelectorAll('.fav-btn').forEach(btn => {
+      btn.addEventListener('click', async e => {
+        e.stopPropagation();
+        e.preventDefault();
+        const artistId = btn.dataset.artistId;
+        try {
+          if (btn.classList.contains('active')) {
+            await API.delete('/favorites/' + artistId);
+            btn.classList.remove('active');
+            btn.textContent = '♡';
+          } else {
+            await API.post('/favorites/' + artistId);
+            btn.classList.add('active');
+            btn.textContent = '♥';
+          }
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      });
+    });
+    renderPagination(currentPage, totalPages);
+  } catch (e) {
+    grid.innerHTML = '<p style="color:var(--muted);grid-column:1/-1">' + e.message + '</p>';
+    renderPagination(0, 0);
+  }
+}
+
+function renderPagination(page, totalPages) {
+  const el = document.getElementById('pagination-bar');
+  if (totalPages <= 1) { el.innerHTML = ''; return; }
+  el.innerHTML = `
+    <button class="btn btn-secondary btn-sm" id="prev-page-btn" ${page === 0 ? 'disabled' : ''}>← Prev</button>
+    <span style="color:var(--muted);font-size:.875rem">Page ${page + 1} of ${totalPages}</span>
+    <button class="btn btn-secondary btn-sm" id="next-page-btn" ${page >= totalPages - 1 ? 'disabled' : ''}>Next →</button>`;
+  document.getElementById('prev-page-btn')?.addEventListener('click', () => { currentPage--; loadArtists(); });
+  document.getElementById('next-page-btn')?.addEventListener('click', () => { currentPage++; loadArtists(); });
+}
+
+function resetPage() { currentPage = 0; }
+
+document.getElementById('category-chips').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+  activeCategory = chip.dataset.cat;
+  resetPage(); loadArtists();
+});
+
+document.getElementById('search-input').addEventListener('input', () => {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(() => { resetPage(); loadArtists(); }, 300);
+});
+document.getElementById('search-btn').addEventListener('click', () => { resetPage(); loadArtists(); });
+
+['filter-rating','filter-max-price','filter-min-price','filter-open-only','sort-select'].forEach(id => {
+  document.getElementById(id)?.addEventListener('change', () => { resetPage(); loadArtists(); });
+});
+
+document.getElementById('reset-filters-btn').addEventListener('click', () => {
+  document.getElementById('filter-rating').value = '';
+  document.getElementById('filter-max-price').value = '';
+  document.getElementById('filter-min-price').value = '';
+  document.getElementById('filter-open-only').checked = false;
+  document.getElementById('search-input').value = '';
+  activeCategory = '';
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  document.querySelector('.chip[data-cat=""]').classList.add('active');
+  resetPage(); loadArtists();
+});
+
+document.querySelector('.chip[data-cat=""]').classList.add('active');
+loadArtists();
+</script>
+</body>
+</html>

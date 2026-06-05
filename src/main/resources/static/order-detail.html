@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Details — ArtMarket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+<div id="navbar-root"></div>
+
+<div style="max-width:1100px;margin:0 auto;padding:32px 24px;display:grid;grid-template-columns:1fr 340px;gap:32px" id="detail-layout">
+  <!-- Chat -->
+  <div>
+    <h2 style="margin-bottom:20px">Order <span class="gradient-text" id="order-title">#…</span></h2>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="chat-container">
+        <div class="chat-messages" id="chat-messages">
+          <p style="color:var(--muted);text-align:center;padding:20px">Loading messages…</p>
+        </div>
+        <div class="chat-input-row" style="padding:8px 16px;gap:6px;flex-wrap:wrap">
+          <input type="text" class="form-control" id="chat-input" placeholder="Type a message…" style="flex:1;min-width:0"/>
+          <button class="btn btn-secondary btn-sm" id="chat-img-btn" title="Attach image">📎</button>
+          <button class="btn btn-primary btn-sm" id="send-btn">Send</button>
+          <input type="file" id="chat-img-input" accept="image/*" style="display:none"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- WIP Stages -->
+    <div class="card" id="wip-card" style="margin-top:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <h3>WIP Stages</h3>
+        <button class="btn btn-secondary btn-sm" id="add-wip-btn" style="display:none">+ Upload WIP</button>
+      </div>
+      <div class="wip-stages" id="wip-list">
+        <p style="color:var(--muted);font-size:.875rem">No WIP stages yet.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div>
+    <div class="card" style="margin-bottom:16px">
+      <h3 style="margin-bottom:12px">Status</h3>
+      <div id="status-badge"></div>
+      <div class="progress-steps" id="status-steps" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <h3 style="margin-bottom:12px">Order Details</h3>
+      <div id="order-details"></div>
+    </div>
+
+    <div class="card" id="payment-card" style="display:none;margin-bottom:16px">
+      <h3 style="margin-bottom:12px">💳 Payment Methods</h3>
+      <p style="color:var(--muted);font-size:.8rem;margin-bottom:10px">Send payment to one of the artist's methods:</p>
+      <div class="payment-methods-list" id="payment-methods-list"></div>
+    </div>
+
+    <div class="card" id="actions-card">
+      <h3 style="margin-bottom:12px">Actions</h3>
+      <div id="order-actions"></div>
+    </div>
+
+    <div class="card" id="result-card" style="display:none;margin-top:16px">
+      <h3 style="margin-bottom:12px">Result File</h3>
+      <div id="result-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- WIP Upload Modal -->
+<div id="wip-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9000;align-items:center;justify-content:center;padding:24px">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Upload WIP Stage</h3>
+      <button class="modal-close" id="wip-modal-close">✕</button>
+    </div>
+    <div class="form-group" style="margin-top:8px">
+      <label class="form-label">Stage Name</label>
+      <select class="form-control" id="wip-stage-name">
+        <option>Sketch</option>
+        <option>Lineart</option>
+        <option>Colors</option>
+        <option>Final</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Upload File</label>
+      <div class="file-drop" id="wip-drop">
+        <span class="file-drop-icon">🎨</span>
+        <div class="file-drop-text">Click or drag WIP image here</div>
+        <input type="file" id="wip-file-input" accept="image/*" style="display:none"/>
+      </div>
+      <div id="wip-file-preview"></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Note (optional)</label>
+      <textarea class="form-control" id="wip-note" rows="3" placeholder="Describe what's done, what needs feedback…"></textarea>
+    </div>
+    <p id="wip-error" style="color:var(--red);font-size:.875rem;display:none"></p>
+    <div class="modal-footer">
+      <button class="btn btn-primary" id="wip-submit-btn">Upload WIP</button>
+      <button class="btn btn-secondary" id="wip-modal-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Review Modal -->
+<div id="review-modal" style="position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9000;display:none;align-items:center;justify-content:center;padding:24px">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Leave a Review</h3>
+      <button class="modal-close" id="review-modal-close">✕</button>
+    </div>
+    <div class="form-group" style="margin-top:8px">
+      <label class="form-label">Rating (1–5)</label>
+      <select class="form-control" id="review-rating">
+        <option value="5">5 ★★★★★</option>
+        <option value="4">4 ★★★★</option>
+        <option value="3">3 ★★★</option>
+        <option value="2">2 ★★</option>
+        <option value="1">1 ★</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Comment</label>
+      <textarea class="form-control" id="review-comment" rows="3" placeholder="Share your experience…"></textarea>
+    </div>
+    <p id="review-error" style="color:var(--red);font-size:.875rem;display:none"></p>
+    <div class="modal-footer">
+      <button class="btn btn-primary" id="review-submit-btn">Submit Review</button>
+      <button class="btn btn-secondary" id="review-modal-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo gradient-text">🎨 ArtMarket</div>
+    <div class="footer-links"><a href="/index.html">Browse</a><a href="/orders.html">My Orders</a></div>
+  </div>
+  <p class="footer-copy">© 2025 ArtMarket. All rights reserved.</p>
+</footer>
+
+<script type="module">
+import { renderNavbar, renderStatusBadge, showToast } from '/js/components.js';
+import Auth from '/js/auth.js';
+import API from '/js/api.js';
+
+Auth.redirectIfNotLoggedIn();
+renderNavbar(document.getElementById('navbar-root'));
+
+const orderId = new URLSearchParams(location.search).get('id');
+if (!orderId) location.href = '/orders.html';
+
+const isArtist = Auth.isArtist();
+let order = null;
+let pollInterval;
+
+const STATUS_STEPS = ['PENDING','ACCEPTED','IN_PROGRESS','WAITING_REVIEW','COMPLETED'];
+
+async function loadOrder() {
+  try {
+    order = await API.get('/orders/' + orderId);
+    renderOrder(order);
+    loadMessages();
+    loadWip();
+    startPolling();
+  } catch(e) { showToast(e.message, 'error'); }
+}
+
+function renderOrder(o) {
+  document.getElementById('order-title').textContent = '#' + o.id;
+  document.getElementById('status-badge').innerHTML = renderStatusBadge(o.status);
+  const idx = STATUS_STEPS.indexOf(o.status);
+  document.getElementById('status-steps').innerHTML = STATUS_STEPS.map((s,i) =>
+    `<div class="step ${i < idx ? 'done' : i === idx ? 'active' : ''}"></div>`).join('');
+
+  const extrasHtml = o.selectedExtras?.length
+    ? `<div style="margin-top:6px"><span style="color:var(--muted)">Extras:</span> ${o.selectedExtras.map(e => `${e.title} (+${e.price})`).join(', ')}</div>`
+    : '';
+
+  document.getElementById('order-details').innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:.9rem">
+      <div><span style="color:var(--muted)">Service:</span> ${o.serviceName||'#'+o.id}</div>
+      <div><span style="color:var(--muted)">Base price:</span> ${o.price} ${o.currency||''}</div>
+      ${o.totalPrice && o.totalPrice !== o.price ? `<div><span style="color:var(--muted)">Total:</span> <strong>${o.totalPrice} ${o.currency||''}</strong></div>` : ''}
+      ${extrasHtml}
+      <div style="margin-top:8px;color:var(--muted)">${o.description||''}</div>
+    </div>`;
+
+  // Payment methods: only show after ACCEPTED
+  const showPayment = ['ACCEPTED','IN_PROGRESS','WAITING_REVIEW','COMPLETED'].includes(o.status);
+  if (showPayment) loadPaymentMethods(o.artistProfileId);
+  else document.getElementById('payment-card').style.display = 'none';
+
+  renderActions(o);
+
+  if (o.resultFileUrl) {
+    document.getElementById('result-card').style.display = 'block';
+    document.getElementById('result-content').innerHTML =
+      `<a href="${o.resultFileUrl}" target="_blank" class="btn btn-primary btn-sm">⬇ Download Result</a>`;
+  }
+}
+
+async function loadPaymentMethods(artistProfileId) {
+  try {
+    const methods = await API.get('/artists/' + artistProfileId + '/payment-methods');
+    const card = document.getElementById('payment-card');
+    const list = document.getElementById('payment-methods-list');
+    if (!methods.length) { card.style.display = 'none'; return; }
+    card.style.display = 'block';
+    list.innerHTML = methods.map(m => `
+      <div class="payment-method-item">
+        <div>
+          <div class="payment-method-label">${m.label}</div>
+          <div class="payment-method-details">${m.details}</div>
+        </div>
+      </div>`).join('');
+  } catch {}
+}
+
+function renderActions(o) {
+  const el = document.getElementById('order-actions');
+  let html = '';
+  if (isArtist) {
+    if (o.status === 'PENDING') {
+      html += `<button class="btn btn-primary btn-block" style="margin-bottom:6px" data-action="accept">Accept Order</button>`;
+      html += `<button class="btn btn-danger btn-block" data-action="decline">Decline Order</button>`;
+    }
+    if (o.status === 'ACCEPTED') html += `<button class="btn btn-primary btn-block" data-action="IN_PROGRESS">Start Work</button>`;
+    if (o.status === 'IN_PROGRESS') {
+      html += `<button class="btn btn-primary btn-block" data-action="WAITING_REVIEW" style="margin-bottom:8px">Submit for Review</button>`;
+      html += `<div style="margin-top:8px">
+        <label class="form-label">Upload Result File</label>
+        <div class="file-drop" id="result-drop">
+          <span class="file-drop-icon">📎</span>
+          <div class="file-drop-text">Click or drag to upload result file</div>
+          <input type="file" id="result-file-input" style="display:none"/>
+        </div>
+        <div id="result-file-preview" style="display:none;margin-top:8px"></div>
+      </div>`;
+    }
+    if (o.status === 'WAITING_REVIEW') {
+      html += `<div style="background:var(--input-bg);border:1px solid var(--divider);border-radius:8px;padding:12px;margin-bottom:10px;font-size:.85rem;color:var(--muted)">
+        Waiting for client to review and approve the final delivery.
+      </div>`;
+    }
+  } else {
+    if (o.status === 'PENDING') html += `<button class="btn btn-danger btn-block cancel-btn">Cancel Order</button>`;
+    if (o.status === 'WAITING_REVIEW') {
+      html += `<div style="background:var(--input-bg);border:1px solid var(--purple);border-radius:8px;padding:12px;margin-bottom:12px;font-size:.875rem">
+        <strong>Final delivery is ready for your review!</strong><br/>
+        <span style="color:var(--muted)">Check the result file and WIP stages, then approve or request changes.</span>
+      </div>`;
+      html += `<button class="btn btn-primary btn-block" style="margin-bottom:6px" data-action="COMPLETED">✓ Approve & Complete</button>`;
+      html += `<button class="btn btn-secondary btn-block" data-action="IN_PROGRESS">↩ Request Revision</button>`;
+    }
+    if (o.status === 'COMPLETED') html += `<button class="btn btn-primary btn-block review-btn">Leave Review ★</button>`;
+  }
+  el.innerHTML = html || '<p style="color:var(--muted);font-size:.875rem">No actions available.</p>';
+
+  // Artist action buttons
+  el.querySelectorAll('[data-action="accept"]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      try {
+        const updated = await API.put('/artist/orders/' + orderId + '/accept');
+        order = updated; renderOrder(updated); showToast('Order accepted!', 'success');
+      } catch(e) { showToast(e.message, 'error'); }
+    });
+  });
+  el.querySelectorAll('[data-action="decline"]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      try {
+        const updated = await API.put('/artist/orders/' + orderId + '/decline');
+        order = updated; renderOrder(updated); showToast('Order declined.', 'info');
+      } catch(e) { showToast(e.message, 'error'); }
+    });
+  });
+  el.querySelectorAll('[data-action="IN_PROGRESS"],[data-action="WAITING_REVIEW"],[data-action="COMPLETED"]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      try {
+        let updated;
+        if (isArtist) {
+          updated = await API.put('/artist/orders/' + orderId + '/status', { status: btn.dataset.action });
+        } else if (btn.dataset.action === 'COMPLETED') {
+          updated = await API.put('/orders/' + orderId + '/approve');
+        } else if (btn.dataset.action === 'IN_PROGRESS') {
+          updated = await API.put('/orders/' + orderId + '/revision');
+        }
+        if (updated) { order = updated; renderOrder(updated); showToast('Status updated!', 'success'); }
+      } catch(e) { showToast(e.message, 'error'); }
+    });
+  });
+
+  el.querySelector('.cancel-btn')?.addEventListener('click', async () => {
+    try {
+      const updated = await API.put('/orders/' + orderId + '/cancel');
+      order = updated; renderOrder(updated); showToast('Order cancelled.', 'info');
+    } catch(e) { showToast(e.message, 'error'); }
+  });
+  el.querySelector('.review-btn')?.addEventListener('click', () => {
+    document.getElementById('review-modal').style.display = 'flex';
+  });
+
+  const drop = document.getElementById('result-drop');
+  const input = document.getElementById('result-file-input');
+  if (drop && input) {
+    drop.addEventListener('click', () => input.click());
+    drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('dragover'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('dragover'));
+    drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('dragover'); handleResultFile(e.dataTransfer.files[0]); });
+    input.addEventListener('change', () => { if (input.files[0]) handleResultFile(input.files[0]); });
+  }
+}
+
+async function handleResultFile(file) {
+  const preview = document.getElementById('result-file-preview');
+  preview.style.display = 'block';
+  preview.innerHTML = '<p style="color:var(--muted);font-size:.875rem">Uploading…</p>';
+  try {
+    const fd = new FormData(); fd.append('file', file);
+    const data = await API.upload('/upload/result', fd);
+    await API.put('/artist/orders/' + orderId + '/result', { resultFileUrl: data.url });
+    preview.innerHTML = `<p style="color:var(--green);font-size:.875rem">✓ Uploaded: <a href="${data.url}" target="_blank">${file.name}</a></p>`;
+    showToast('Result uploaded!', 'success');
+  } catch(e) {
+    preview.innerHTML = `<p style="color:var(--red);font-size:.875rem">${e.message}</p>`;
+  }
+}
+
+// ===== Chat =====
+async function loadMessages() {
+  try {
+    const msgs = await API.get('/orders/' + orderId + '/messages');
+    renderMessages(msgs);
+  } catch(e) {}
+}
+
+function renderMessages(msgs) {
+  const container = document.getElementById('chat-messages');
+  const myEmail = Auth.getUser()?.email;
+  if (!msgs?.length) { container.innerHTML = '<p style="color:var(--muted);text-align:center;padding:20px">No messages yet.</p>'; return; }
+  container.innerHTML = msgs.map(m => {
+    const mine = m.senderEmail === myEmail;
+    const imgHtml = m.imageUrl
+      ? `<img src="${m.imageUrl}" class="chat-image" onclick="window.open(this.src,'_blank')" alt="image"/>`
+      : '';
+    const textHtml = m.content ? `<div>${m.content}</div>` : '';
+    return `<div class="chat-bubble ${mine ? 'mine' : 'theirs'}">
+      ${textHtml}${imgHtml}
+      <div class="bubble-time">${new Date(m.sentAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</div>
+    </div>`;
+  }).join('');
+  container.scrollTop = container.scrollHeight;
+}
+
+async function sendMessage(content, imageUrl) {
+  if (!content && !imageUrl) return;
+  try {
+    await API.post('/orders/' + orderId + '/messages', { content: content || null, imageUrl: imageUrl || null });
+    loadMessages();
+  } catch(e) { showToast(e.message, 'error'); }
+}
+
+document.getElementById('send-btn').addEventListener('click', () => {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  sendMessage(text, null);
+});
+document.getElementById('chat-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const text = e.target.value.trim();
+    if (!text) return;
+    e.target.value = '';
+    sendMessage(text, null);
+  }
+});
+
+// Chat image attach
+document.getElementById('chat-img-btn').addEventListener('click', () => {
+  document.getElementById('chat-img-input').click();
+});
+document.getElementById('chat-img-input').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  e.target.value = '';
+  showToast('Uploading image…', 'info');
+  try {
+    const fd = new FormData(); fd.append('file', file);
+    const data = await API.upload('/upload/chat', fd);
+    await sendMessage(null, data.url);
+    showToast('Image sent!', 'success');
+  } catch(err) { showToast(err.message, 'error'); }
+});
+
+// ===== WIP Stages =====
+async function loadWip() {
+  try {
+    const stages = await API.get('/orders/' + orderId + '/wip');
+    renderWip(stages);
+    if (isArtist && order && ['ACCEPTED','IN_PROGRESS','WAITING_REVIEW'].includes(order.status)) {
+      document.getElementById('add-wip-btn').style.display = 'inline-flex';
+    }
+  } catch {}
+}
+
+function renderWip(stages) {
+  const list = document.getElementById('wip-list');
+  if (!stages.length) { list.innerHTML = '<p style="color:var(--muted);font-size:.875rem">No WIP stages yet.</p>'; return; }
+  list.innerHTML = stages.map(s => {
+    const statusClass = s.status === 'APPROVED' ? 'approved' : s.status === 'CHANGES_REQUESTED' ? 'changes' : '';
+    const statusBadge = s.status === 'APPROVED'
+      ? '<span class="open-badge">✓ Approved</span>'
+      : s.status === 'CHANGES_REQUESTED'
+      ? '<span class="closed-badge">↩ Changes Requested</span>'
+      : '<span class="badge badge-PENDING">Pending Review</span>';
+    const clientActions = (Auth.getUser()?.userId == order?.clientId) && s.status === 'PENDING' ? `
+      <div class="wip-stage-actions">
+        <button class="btn btn-primary btn-sm wip-approve-btn" data-id="${s.id}">✓ Approve</button>
+        <button class="btn btn-secondary btn-sm wip-changes-btn" data-id="${s.id}">↩ Request Changes</button>
+      </div>` : '';
+    return `<div class="wip-stage-card ${statusClass}">
+      <div class="wip-stage-header">
+        <span class="wip-stage-name">${s.stageName}</span>
+        ${statusBadge}
+      </div>
+      ${s.fileUrl ? `<img src="${s.fileUrl}" class="wip-stage-img" onclick="window.open(this.src,'_blank')" alt="wip"/>` : ''}
+      ${s.note ? `<p class="wip-stage-note">${s.note}</p>` : ''}
+      <div style="font-size:.7rem;color:var(--muted);margin-top:4px">${new Date(s.createdAt).toLocaleString()}</div>
+      ${clientActions}
+    </div>`;
+  }).join('');
+
+  list.querySelectorAll('.wip-approve-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      try {
+        await API.put('/orders/' + orderId + '/wip/' + btn.dataset.id + '/approve');
+        showToast('Stage approved!', 'success');
+        loadWip();
+      } catch(e) { showToast(e.message, 'error'); }
+    });
+  });
+  list.querySelectorAll('.wip-changes-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const note = prompt('Describe the changes needed (optional):') || '';
+      try {
+        await API.put('/orders/' + orderId + '/wip/' + btn.dataset.id + '/request-changes', { note });
+        showToast('Changes requested.', 'info');
+        loadWip();
+      } catch(e) { showToast(e.message, 'error'); }
+    });
+  });
+}
+
+// WIP Modal
+let wipFileUrl = null;
+document.getElementById('add-wip-btn').addEventListener('click', () => {
+  wipFileUrl = null;
+  document.getElementById('wip-file-preview').innerHTML = '';
+  document.getElementById('wip-note').value = '';
+  document.getElementById('wip-error').style.display = 'none';
+  document.getElementById('wip-modal').style.display = 'flex';
+});
+document.getElementById('wip-modal-close').addEventListener('click', () => document.getElementById('wip-modal').style.display = 'none');
+document.getElementById('wip-modal-cancel').addEventListener('click', () => document.getElementById('wip-modal').style.display = 'none');
+
+const wipDrop = document.getElementById('wip-drop');
+const wipInput = document.getElementById('wip-file-input');
+wipDrop.addEventListener('click', () => wipInput.click());
+wipDrop.addEventListener('dragover', e => { e.preventDefault(); wipDrop.classList.add('dragover'); });
+wipDrop.addEventListener('dragleave', () => wipDrop.classList.remove('dragover'));
+wipDrop.addEventListener('drop', e => { e.preventDefault(); wipDrop.classList.remove('dragover'); handleWipFile(e.dataTransfer.files[0]); });
+wipInput.addEventListener('change', () => { if (wipInput.files[0]) handleWipFile(wipInput.files[0]); });
+
+async function handleWipFile(file) {
+  const preview = document.getElementById('wip-file-preview');
+  preview.innerHTML = '<p style="color:var(--muted);font-size:.875rem">Uploading…</p>';
+  try {
+    const fd = new FormData(); fd.append('file', file);
+    const data = await API.upload('/upload/portfolio', fd);
+    wipFileUrl = data.url;
+    preview.innerHTML = `<img src="${data.url}" style="max-width:100%;border-radius:8px;margin-top:8px"/>`;
+  } catch(e) { preview.innerHTML = `<p style="color:var(--red);font-size:.875rem">${e.message}</p>`; }
+}
+
+document.getElementById('wip-submit-btn').addEventListener('click', async () => {
+  const stageName = document.getElementById('wip-stage-name').value;
+  const note = document.getElementById('wip-note').value.trim();
+  const errEl = document.getElementById('wip-error');
+  if (!wipFileUrl) { errEl.textContent = 'Please upload a file first.'; errEl.style.display = 'block'; return; }
+  errEl.style.display = 'none';
+  try {
+    await API.post('/artist/orders/' + orderId + '/wip', { stageName, fileUrl: wipFileUrl, note: note || null });
+    showToast('WIP uploaded!', 'success');
+    document.getElementById('wip-modal').style.display = 'none';
+    loadWip();
+  } catch(e) { errEl.textContent = e.message; errEl.style.display = 'block'; }
+});
+
+function startPolling() {
+  clearInterval(pollInterval);
+  pollInterval = setInterval(loadMessages, 15000);
+}
+
+// Review modal
+document.getElementById('review-modal-close').addEventListener('click', () => document.getElementById('review-modal').style.display = 'none');
+document.getElementById('review-modal-cancel').addEventListener('click', () => document.getElementById('review-modal').style.display = 'none');
+document.getElementById('review-submit-btn').addEventListener('click', async () => {
+  const errEl = document.getElementById('review-error');
+  errEl.style.display = 'none';
+  try {
+    await API.post('/orders/' + orderId + '/review', {
+      rating: parseInt(document.getElementById('review-rating').value),
+      comment: document.getElementById('review-comment').value.trim()
+    });
+    showToast('Review submitted!', 'success');
+    document.getElementById('review-modal').style.display = 'none';
+  } catch(e) { errEl.textContent = e.message; errEl.style.display = 'block'; }
+});
+
+loadOrder();
+</script>
+<style>
+@media (max-width: 768px) {
+  #detail-layout { grid-template-columns: 1fr !important; }
+}
+</style>
+</body>
+</html>

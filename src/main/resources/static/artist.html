@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Artist Profile — ArtMarket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+<div id="navbar-root"></div>
+
+<div class="profile-banner" id="profile-banner">
+  <img id="profile-banner-img" style="display:none" alt="Banner"/>
+  <div class="profile-avatar-wrap">
+    <div id="profile-avatar-placeholder" style="width:100px;height:100px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:700;color:#fff;border:3px solid var(--purple)"></div>
+    <img id="profile-avatar-img" class="profile-avatar" style="display:none" alt="Avatar"/>
+  </div>
+</div>
+
+<div class="profile-container">
+  <div class="profile-header">
+    <div style="margin-left:120px" id="profile-info">
+      <h1 id="artist-name">Loading…</h1>
+      <div id="artist-rating" style="display:flex;align-items:center;gap:8px;margin:6px 0"></div>
+      <div id="artist-stats" style="color:var(--muted);font-size:.875rem"></div>
+      <div id="artist-commission-badge" style="margin-top:8px"></div>
+    </div>
+    <div class="profile-actions">
+      <button class="btn btn-secondary" id="fav-btn">♡ Favourite</button>
+      <button class="btn btn-secondary" id="quick-order-btn">✉ Quick Order</button>
+      <button class="btn btn-primary" id="commission-btn">Commission Now</button>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="portfolio">Portfolio</button>
+    <button class="tab-btn" data-tab="services">Services</button>
+    <button class="tab-btn" data-tab="wishlist">Wishlist</button>
+    <button class="tab-btn" data-tab="reviews">Reviews</button>
+    <button class="tab-btn" data-tab="about">About</button>
+  </div>
+
+  <div id="tab-portfolio" class="tab-pane active">
+    <div class="portfolio-grid" id="portfolio-grid"><p style="color:var(--muted)">No portfolio items yet.</p></div>
+  </div>
+
+  <div id="tab-services" class="tab-pane">
+    <div id="services-list"></div>
+  </div>
+
+  <div id="tab-wishlist" class="tab-pane">
+    <div class="wishlist-grid" id="wishlist-grid"></div>
+  </div>
+
+  <div id="tab-reviews" class="tab-pane">
+    <div id="reviews-list"></div>
+  </div>
+
+  <div id="tab-about" class="tab-pane">
+    <div class="card">
+      <h3 style="margin-bottom:12px">About</h3>
+      <p id="about-bio" style="color:var(--muted)"></p>
+      <div id="about-socials" style="margin-top:16px;display:flex;gap:12px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Order Modal -->
+<div id="quick-order-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1000;align-items:center;justify-content:center">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Quick Order via Email</h3>
+      <button class="modal-close" id="qo-close-btn">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--muted);font-size:.875rem;margin-bottom:16px">No account needed — just leave your details and the artist will reach out via email.</p>
+      <div class="form-group">
+        <label class="form-label">Your Name <span style="color:var(--pink)">*</span></label>
+        <input class="form-control" id="qo-name" type="text" placeholder="Your name"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Your Email <span style="color:var(--pink)">*</span></label>
+        <input class="form-control" id="qo-email" type="email" placeholder="your@email.com"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Service (optional)</label>
+        <select class="form-control" id="qo-service">
+          <option value="">Not sure yet</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description <span style="color:var(--pink)">*</span></label>
+        <textarea class="form-control" id="qo-description" placeholder="Tell the artist what you need…" rows="4"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Budget (UAH, optional)</label>
+        <input class="form-control" id="qo-budget" type="number" placeholder="e.g. 500" min="0"/>
+      </div>
+      <p id="qo-error" style="color:var(--red);font-size:.875rem;display:none"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" id="qo-submit-btn">Send Request</button>
+      <button class="btn btn-secondary" id="qo-cancel-btn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Order Modal -->
+<div id="modal-overlay">
+  <div class="modal-box" style="max-width:560px;max-height:90vh;overflow-y:auto">
+    <div class="modal-header">
+      <h3 id="modal-title">Place Order</h3>
+      <button class="modal-close" id="modal-close-btn">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body">
+      <div class="form-group">
+        <label class="form-label">Select Service</label>
+        <select class="form-control" id="order-service-select"></select>
+      </div>
+
+      <!-- Extras -->
+      <div id="order-extras-section" style="display:none;margin-bottom:16px">
+        <label class="form-label">Extras (optional add-ons)</label>
+        <div id="order-extras-list" style="border:1px solid var(--divider);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px"></div>
+      </div>
+
+      <!-- Price summary -->
+      <div id="order-price-box" style="background:var(--card-bg);border:1px solid var(--divider);border-radius:8px;padding:12px;margin-bottom:16px;display:none">
+        <div style="display:flex;justify-content:space-between;font-size:.875rem;color:var(--muted)">
+          <span>Base price:</span><span id="order-base-price">—</span>
+        </div>
+        <div id="order-extras-price-row" style="display:none;justify-content:space-between;font-size:.875rem;color:var(--muted)">
+          <span>Extras:</span><span id="order-extras-price">+0</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-weight:700;margin-top:8px;padding-top:8px;border-top:1px solid var(--divider)">
+          <span>Total:</span><span id="order-total-price" class="gradient-text">—</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Brief / Description</label>
+        <textarea class="form-control" id="order-description" placeholder="Describe what you need…" rows="4"></textarea>
+      </div>
+
+      <!-- TOS -->
+      <div id="order-tos-section" style="display:none;margin-bottom:16px">
+        <label class="form-label">Artist's Terms of Service</label>
+        <div class="tos-box" id="order-tos-text"></div>
+        <label class="check-label" style="margin-top:10px">
+          <input type="checkbox" id="order-tos-agree"/>
+          I have read and agree to the artist's terms of service
+        </label>
+      </div>
+
+      <p id="order-error" style="color:var(--red);font-size:.875rem;display:none"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" id="order-submit-btn">Place Order</button>
+      <button class="btn btn-secondary" id="modal-close-btn2">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo gradient-text">🎨 ArtMarket</div>
+    <div class="footer-links">
+      <a href="/index.html">Browse</a>
+      <a href="/index.html#how-it-works">How It Works</a>
+    </div>
+  </div>
+  <p class="footer-copy">© 2025 ArtMarket. All rights reserved.</p>
+</footer>
+
+<script type="module">
+import { renderNavbar, renderStars, showToast } from '/js/components.js';
+import Auth from '/js/auth.js';
+import API from '/js/api.js';
+
+renderNavbar(document.getElementById('navbar-root'));
+
+const artistId = new URLSearchParams(location.search).get('id');
+if (!artistId) { location.href = '/index.html'; }
+
+let artistData = null;
+let allServices = [];
+
+function escHtml(str) {
+  return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+async function loadArtist() {
+  try {
+    artistData = await API.get('/artists/' + artistId);
+    renderProfile(artistData);
+    loadPortfolio();
+    loadServices();
+    loadReviews();
+  } catch (e) {
+    showToast(e.message, 'error');
+  }
+}
+
+function renderProfile(a) {
+  document.title = a.displayName + ' — ArtMarket';
+  document.getElementById('artist-name').textContent = a.displayName;
+  document.getElementById('artist-rating').innerHTML = renderStars(a.avgRating) +
+    `<span style="font-weight:700">${(a.avgRating||0).toFixed(1)}</span>`;
+  document.getElementById('artist-stats').textContent = a.totalOrders + ' orders completed';
+  document.getElementById('about-bio').textContent = a.bio || 'No bio yet.';
+
+  const badge = document.getElementById('artist-commission-badge');
+  if (a.openForCommissions) {
+    badge.innerHTML = '<span class="open-badge" style="padding:4px 12px;font-size:.8rem">✓ Open for Commissions</span>';
+    document.getElementById('commission-btn').disabled = false;
+  } else {
+    badge.innerHTML = '<span class="closed-badge" style="padding:4px 12px;font-size:.8rem">✗ Currently Closed</span>';
+    document.getElementById('commission-btn').disabled = true;
+    document.getElementById('commission-btn').title = 'Artist is not accepting new orders';
+  }
+
+  if (a.bannerUrl) {
+    const bannerImg = document.getElementById('profile-banner-img');
+    bannerImg.src = a.bannerUrl;
+    bannerImg.style.display = 'block';
+  }
+
+  if (a.avatarUrl) {
+    document.getElementById('profile-avatar-img').src = a.avatarUrl;
+    document.getElementById('profile-avatar-img').style.display = 'block';
+    document.getElementById('profile-avatar-placeholder').style.display = 'none';
+  } else {
+    document.getElementById('profile-avatar-placeholder').textContent = (a.displayName||'?')[0].toUpperCase();
+  }
+
+  const socials = document.getElementById('about-socials');
+  if (a.instagramUrl) socials.innerHTML += `<a href="${a.instagramUrl}" target="_blank" class="btn btn-secondary btn-sm">Instagram</a>`;
+  if (a.telegramUrl) socials.innerHTML += `<a href="${a.telegramUrl}" target="_blank" class="btn btn-secondary btn-sm">Telegram</a>`;
+}
+
+async function loadPortfolio() {
+  try {
+    const items = await API.get('/artists/' + artistId + '/portfolio');
+    const grid = document.getElementById('portfolio-grid');
+    if (!items.length) { grid.innerHTML = '<p style="color:var(--muted)">No portfolio items yet.</p>'; return; }
+    grid.innerHTML = items.map(item => `
+      <div class="portfolio-item">
+        ${item.imageUrl ? `<img src="${item.imageUrl}" alt="${escHtml(item.title||'')}"/>` : `<div style="height:120px;background:var(--card-border);display:flex;align-items:center;justify-content:center;color:var(--muted)">${escHtml(item.title||'Item')}</div>`}
+      </div>`).join('');
+  } catch(e) {}
+}
+
+async function loadServices() {
+  try {
+    allServices = await API.get('/artists/' + artistId + '/services');
+    const list = document.getElementById('services-list');
+    const sel = document.getElementById('order-service-select');
+    if (!allServices.length) { list.innerHTML = '<p style="color:var(--muted)">No services yet.</p>'; return; }
+
+    list.innerHTML = allServices.map(s => `
+      <div class="card" style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+          <div style="flex:1">
+            <h3 style="margin-bottom:6px">${escHtml(s.title)}</h3>
+            <p style="color:var(--muted);margin:0 0 10px;font-size:.9rem">${escHtml(s.description||'')}</p>
+            <div style="display:flex;gap:16px;font-size:.875rem;color:var(--muted);flex-wrap:wrap">
+              <span>⏱ ${s.deadlineFlexible ? 'Flexible deadline' : s.deliveryDays + ' days'}</span>
+              <span>💰 <strong style="color:var(--text)">${s.price} ${s.currency}</strong></span>
+            </div>
+            ${(s.extras||[]).length ? `
+              <div style="margin-top:12px">
+                <div style="font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:6px">OPTIONAL EXTRAS</div>
+                ${s.extras.map(ex => `
+                  <div style="display:flex;justify-content:space-between;font-size:.85rem;padding:4px 0;border-bottom:1px solid var(--divider)">
+                    <span>${escHtml(ex.title)}${ex.description ? ` <span style="color:var(--muted);font-size:.75rem">— ${escHtml(ex.description)}</span>` : ''}</span>
+                    <span style="color:var(--purple);font-weight:600;white-space:nowrap;margin-left:12px">+${ex.price} ${s.currency}</span>
+                  </div>`).join('')}
+              </div>` : ''}
+          </div>
+          <button class="btn btn-primary btn-sm order-service-btn" data-id="${s.id}" data-title="${encodeURIComponent(s.title)}" style="white-space:nowrap">Order This</button>
+        </div>
+      </div>`).join('');
+
+    sel.innerHTML = allServices.map(s => `<option value="${s.id}">${escHtml(s.title)} — ${s.price} ${s.currency}</option>`).join('');
+    const qoSel = document.getElementById('qo-service');
+    qoSel.innerHTML = '<option value="">Not sure yet</option>' +
+      allServices.map(s => `<option value="${s.id}">${escHtml(s.title)} — ${s.price} ${s.currency}</option>`).join('');
+
+    list.querySelectorAll('.order-service-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sel.value = btn.dataset.id;
+        openOrderModal();
+      });
+    });
+  } catch(e) {}
+}
+
+async function loadReviews() {
+  const el = document.getElementById('reviews-list');
+  try {
+    const reviews = await API.get('/artists/' + artistId + '/reviews');
+    if (!reviews.length) { el.innerHTML = '<p style="color:var(--muted)">No reviews yet.</p>'; return; }
+    const total = reviews.length;
+    const avg = (reviews.reduce((s, r) => s + r.rating, 0) / total).toFixed(1);
+    el.innerHTML = `
+      <div class="card" style="margin-bottom:20px;display:flex;align-items:center;gap:20px">
+        <div style="text-align:center">
+          <div style="font-size:2.5rem;font-weight:800;line-height:1">${avg}</div>
+          <div>${renderStars(parseFloat(avg))}</div>
+          <div style="color:var(--muted);font-size:.8rem;margin-top:4px">${total} review${total !== 1 ? 's' : ''}</div>
+        </div>
+      </div>
+      ${reviews.map(r => `
+      <div class="card" style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px">
+              ${renderStars(r.rating)}
+              <span style="font-weight:700">${r.rating}/5</span>
+            </div>
+            <div style="color:var(--muted);font-size:.8rem;margin-top:2px">by ${escHtml(r.clientEmail)}</div>
+          </div>
+          <span style="color:var(--muted);font-size:.8rem;white-space:nowrap">${new Date(r.createdAt).toLocaleDateString()}</span>
+        </div>
+        ${r.comment ? `<p style="margin-top:8px;font-size:.9rem">${escHtml(r.comment)}</p>` : ''}
+      </div>`).join('')}`;
+  } catch(e) {
+    el.innerHTML = '<p style="color:var(--muted)">Could not load reviews.</p>';
+  }
+}
+
+async function loadWishlist() {
+  const grid = document.getElementById('wishlist-grid');
+  grid.innerHTML = '<p style="color:var(--muted)">Loading…</p>';
+  try {
+    const items = await API.get('/artists/' + artistId + '/wishlist');
+    if (!items.length) {
+      grid.innerHTML = '<p style="color:var(--muted)">This artist hasn\'t added any wishlist items yet.</p>';
+      return;
+    }
+    grid.innerHTML = items.map(item => `
+      <div class="wishlist-card card">
+        ${item.exampleImageUrl ? `<img src="${item.exampleImageUrl}" style="width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:12px" alt=""/>` : ''}
+        <h4 style="margin-bottom:6px">${escHtml(item.title)}</h4>
+        ${item.description ? `<p style="color:var(--muted);font-size:.875rem;margin:0">${escHtml(item.description)}</p>` : ''}
+      </div>`).join('');
+  } catch(e) {
+    grid.innerHTML = `<p style="color:var(--muted)">${e.message}</p>`;
+  }
+}
+
+// ===== Order Modal =====
+function getSelectedService() {
+  const serviceId = document.getElementById('order-service-select').value;
+  return allServices.find(s => String(s.id) === String(serviceId)) || null;
+}
+
+function recalcOrderPrice() {
+  const svc = getSelectedService();
+  if (!svc) return;
+  const basePrice = parseFloat(svc.price) || 0;
+  const currency = svc.currency || 'UAH';
+  let extrasTotal = 0;
+  document.querySelectorAll('.order-extra-cb:checked').forEach(cb => {
+    extrasTotal += parseFloat(cb.dataset.price) || 0;
+  });
+  document.getElementById('order-base-price').textContent = `${basePrice} ${currency}`;
+  document.getElementById('order-extras-price').textContent = `+${extrasTotal.toFixed(2)} ${currency}`;
+  const extrasRow = document.getElementById('order-extras-price-row');
+  extrasRow.style.display = extrasTotal > 0 ? 'flex' : 'none';
+  document.getElementById('order-total-price').textContent = `${(basePrice + extrasTotal).toFixed(2)} ${currency}`;
+  document.getElementById('order-price-box').style.display = 'block';
+}
+
+function updateModalForService() {
+  const svc = getSelectedService();
+  if (!svc) return;
+
+  // Extras
+  const extras = svc.extras || [];
+  const extrasSection = document.getElementById('order-extras-section');
+  const extrasList = document.getElementById('order-extras-list');
+  if (extras.length) {
+    extrasList.innerHTML = extras.map(ex => `
+      <label class="check-label" style="gap:10px">
+        <input type="checkbox" class="order-extra-cb" data-id="${ex.id}" data-price="${ex.price}"/>
+        <span>
+          <strong>${escHtml(ex.title)}</strong>
+          ${ex.description ? `<span style="color:var(--muted);font-size:.8rem"> — ${escHtml(ex.description)}</span>` : ''}
+          <span style="color:var(--purple);font-size:.85rem;margin-left:6px">+${ex.price} ${svc.currency}</span>
+        </span>
+      </label>`).join('');
+    extrasList.querySelectorAll('.order-extra-cb').forEach(cb => cb.addEventListener('change', recalcOrderPrice));
+    extrasSection.style.display = 'block';
+  } else {
+    extrasSection.style.display = 'none';
+    extrasList.innerHTML = '';
+  }
+
+  // TOS
+  const tosSection = document.getElementById('order-tos-section');
+  const tosText = document.getElementById('order-tos-text');
+  if (artistData?.tosText?.trim()) {
+    tosText.textContent = artistData.tosText;
+    document.getElementById('order-tos-agree').checked = false;
+    tosSection.style.display = 'block';
+  } else {
+    tosSection.style.display = 'none';
+  }
+
+  recalcOrderPrice();
+}
+
+function openOrderModal() {
+  if (!Auth.isLoggedIn()) { location.href = '/login.html'; return; }
+  document.getElementById('order-description').value = '';
+  document.getElementById('order-error').style.display = 'none';
+  document.getElementById('modal-overlay').classList.add('active');
+  updateModalForService();
+}
+
+document.getElementById('order-service-select').addEventListener('change', updateModalForService);
+document.getElementById('commission-btn').addEventListener('click', openOrderModal);
+document.getElementById('modal-close-btn').addEventListener('click', () => document.getElementById('modal-overlay').classList.remove('active'));
+document.getElementById('modal-close-btn2').addEventListener('click', () => document.getElementById('modal-overlay').classList.remove('active'));
+
+document.getElementById('order-submit-btn').addEventListener('click', async () => {
+  const serviceId = document.getElementById('order-service-select').value;
+  const description = document.getElementById('order-description').value.trim();
+  const errEl = document.getElementById('order-error');
+  errEl.style.display = 'none';
+
+  if (!description) { errEl.textContent = 'Please enter a description'; errEl.style.display = 'block'; return; }
+
+  const hasTos = artistData?.tosText?.trim();
+  const tosAccepted = document.getElementById('order-tos-agree').checked;
+  if (hasTos && !tosAccepted) {
+    errEl.textContent = 'Please accept the artist\'s terms of service to continue';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  const extraIds = [];
+  document.querySelectorAll('.order-extra-cb:checked').forEach(cb => {
+    extraIds.push(parseInt(cb.dataset.id));
+  });
+
+  try {
+    await API.post('/orders', {
+      serviceId: parseInt(serviceId),
+      description,
+      tosAccepted: hasTos ? tosAccepted : true,
+      selectedExtraIds: extraIds.length ? extraIds : []
+    });
+    showToast('Order placed successfully!', 'success');
+    document.getElementById('modal-overlay').classList.remove('active');
+    setTimeout(() => location.href = '/orders.html', 1200);
+  } catch(e) {
+    errEl.textContent = e.message; errEl.style.display = 'block';
+  }
+});
+
+// Quick Order via Email
+const qoOverlay = document.getElementById('quick-order-overlay');
+document.getElementById('quick-order-btn').addEventListener('click', () => { qoOverlay.style.display = 'flex'; });
+document.getElementById('qo-close-btn').addEventListener('click', () => { qoOverlay.style.display = 'none'; });
+document.getElementById('qo-cancel-btn').addEventListener('click', () => { qoOverlay.style.display = 'none'; });
+
+document.getElementById('qo-submit-btn').addEventListener('click', async () => {
+  const name = document.getElementById('qo-name').value.trim();
+  const email = document.getElementById('qo-email').value.trim();
+  const serviceId = document.getElementById('qo-service').value;
+  const description = document.getElementById('qo-description').value.trim();
+  const budget = document.getElementById('qo-budget').value;
+  const errEl = document.getElementById('qo-error');
+  errEl.style.display = 'none';
+
+  if (!name) { errEl.textContent = 'Please enter your name'; errEl.style.display = 'block'; return; }
+  if (!email || !/^[^@]+@[^@]+\.[^@]+$/.test(email)) { errEl.textContent = 'Please enter a valid email'; errEl.style.display = 'block'; return; }
+  if (!description) { errEl.textContent = 'Please describe what you need'; errEl.style.display = 'block'; return; }
+
+  const payload = {
+    artistId: parseInt(artistId),
+    clientName: name,
+    clientEmail: email,
+    description,
+    ...(serviceId ? { serviceId: parseInt(serviceId) } : {}),
+    ...(budget ? { budget: parseFloat(budget) } : {})
+  };
+
+  try {
+    document.getElementById('qo-submit-btn').disabled = true;
+    await API.post('/quick-order', payload);
+    qoOverlay.style.display = 'none';
+    showToast('Request sent! The artist will contact you via email.', 'success');
+    document.getElementById('qo-name').value = '';
+    document.getElementById('qo-email').value = '';
+    document.getElementById('qo-description').value = '';
+    document.getElementById('qo-budget').value = '';
+  } catch(e) {
+    errEl.textContent = e.message; errEl.style.display = 'block';
+  } finally {
+    document.getElementById('qo-submit-btn').disabled = false;
+  }
+});
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.tab;
+    document.getElementById('tab-' + tab).classList.add('active');
+    if (tab === 'wishlist') loadWishlist();
+  });
+});
+
+// Favourite
+document.getElementById('fav-btn').addEventListener('click', async () => {
+  if (!Auth.isLoggedIn()) { location.href = '/login.html'; return; }
+  const btn = document.getElementById('fav-btn');
+  try {
+    if (btn.classList.contains('active')) {
+      await API.delete('/favorites/' + artistId);
+      btn.classList.remove('active'); btn.textContent = '♡ Favourite';
+    } else {
+      await API.post('/favorites/' + artistId);
+      btn.classList.add('active'); btn.textContent = '♥ Favourited';
+    }
+  } catch(e) { showToast(e.message, 'error'); }
+});
+
+loadArtist();
+</script>
+</body>
+</html>

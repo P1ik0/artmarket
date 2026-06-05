@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Artist Dashboard — ArtMarket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div id="navbar-root"></div>
+
+<div class="dashboard-layout">
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <a class="sidebar-link active" data-page="dashboard" href="#">📊 Dashboard</a>
+    <a class="sidebar-link" data-page="profile" href="#">👤 My Profile</a>
+    <a class="sidebar-link" data-page="portfolio" href="#">🖼 Portfolio</a>
+    <a class="sidebar-link" data-page="services" href="#">🛠 Services</a>
+    <a class="sidebar-link" data-page="orders" href="#">📦 Orders</a>
+    <a class="sidebar-link" data-page="quick-orders" href="#">📬 Quick Orders</a>
+    <a class="sidebar-link" data-page="wishlist" href="#">💝 Wishlist</a>
+    <a class="sidebar-link" data-page="reviews" href="#">⭐ Reviews</a>
+    <a class="sidebar-link" data-page="settings" href="#">⚙ Settings</a>
+  </nav>
+
+  <!-- Main -->
+  <main class="dashboard-main">
+
+    <!-- Dashboard overview -->
+    <div id="page-dashboard">
+      <h2 style="margin-bottom:24px">Dashboard</h2>
+      <div class="stat-cards" id="stat-cards">
+        <div class="stat-card"><div class="stat-value" id="stat-total">—</div><div class="stat-label">Total Orders</div></div>
+        <div class="stat-card"><div class="stat-value gradient-text" id="stat-completed">—</div><div class="stat-label">Completed</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-rating">—</div><div class="stat-label">Avg Rating</div></div>
+        <div class="stat-card"><div class="stat-value gradient-text" id="stat-open">—</div><div class="stat-label">Commission Status</div></div>
+      </div>
+      <div class="card" style="margin-bottom:24px">
+        <h3 style="margin-bottom:16px">Recent Orders</h3>
+        <div id="recent-orders"></div>
+      </div>
+    </div>
+
+    <!-- Profile edit -->
+    <div id="page-profile" style="display:none">
+      <h2 style="margin-bottom:24px">My Profile</h2>
+      <div class="card" style="max-width:560px">
+        <form id="profile-form">
+          <div class="form-group">
+            <label class="form-label">Profile Banner</label>
+            <div class="file-drop" id="banner-drop">
+              <span class="file-drop-icon">🖼</span>
+              <div class="file-drop-text">Upload banner (wide cover image — jpg, png, webp — max 50MB)</div>
+              <input type="file" id="banner-input" accept="image/*" style="display:none"/>
+            </div>
+            <div id="banner-preview" style="margin-top:8px"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Avatar</label>
+            <div class="file-drop" id="avatar-drop">
+              <span class="file-drop-icon">👤</span>
+              <div class="file-drop-text">Upload avatar (small circle photo — jpg, png, webp — max 50MB)</div>
+              <input type="file" id="avatar-input" accept="image/*" style="display:none"/>
+            </div>
+            <div id="avatar-preview" style="margin-top:8px"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Display Name</label>
+            <input type="text" class="form-control" id="display-name"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Bio</label>
+            <textarea class="form-control" id="bio" rows="4"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Instagram URL</label>
+            <input type="url" class="form-control" id="instagram-url"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Telegram URL</label>
+            <input type="url" class="form-control" id="telegram-url"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Terms of Service</label>
+            <textarea class="form-control" id="tos-text" rows="6" placeholder="Write your commission rules and terms here…&#10;&#10;e.g. No NSFW content, I reserve the right to decline without reason, commercial use requires an extra fee, etc."></textarea>
+            <p style="color:var(--muted);font-size:.75rem;margin-top:4px">Clients will be required to accept these before placing an order.</p>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:8px">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <button type="button" class="btn btn-secondary" id="toggle-commission-btn">Toggle Commission Status</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Portfolio -->
+    <div id="page-portfolio" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+        <h2>Portfolio</h2>
+        <button class="btn btn-primary" id="add-portfolio-btn">+ Add Work</button>
+      </div>
+      <div class="portfolio-grid" id="portfolio-grid"></div>
+
+      <div id="portfolio-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9000;align-items:center;justify-content:center;padding:24px">
+        <div class="modal-box">
+          <div class="modal-header"><h3>Add Portfolio Item</h3><button class="modal-close" id="portfolio-modal-close">✕</button></div>
+          <div class="form-group" style="margin-top:8px">
+            <label class="form-label">Image</label>
+            <div class="file-drop" id="portfolio-drop">
+              <span class="file-drop-icon">🖼</span>
+              <div class="file-drop-text">Upload image (max 50MB)</div>
+              <input type="file" id="portfolio-file-input" accept="image/*" style="display:none"/>
+            </div>
+            <div id="portfolio-img-preview"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Title</label>
+            <input type="text" class="form-control" id="portfolio-title"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <input type="text" class="form-control" id="portfolio-category" placeholder="e.g. Illustration"/>
+          </div>
+          <input type="hidden" id="portfolio-img-url"/>
+          <div class="modal-footer">
+            <button class="btn btn-primary" id="portfolio-save-btn">Save</button>
+            <button class="btn btn-secondary" id="portfolio-modal-cancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services -->
+    <div id="page-services" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+        <h2>Services</h2>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-secondary" id="use-template-btn">Use Template 📋</button>
+          <button class="btn btn-primary" id="add-service-btn">+ Add Service</button>
+        </div>
+      </div>
+      <div id="services-list"></div>
+      <div id="service-form-wrap" style="display:none;max-width:480px;margin-top:20px">
+        <div class="card">
+          <h3 id="service-form-title" style="margin-bottom:16px">Add Service</h3>
+          <form id="service-form">
+            <input type="hidden" id="service-id"/>
+            <div class="form-group"><label class="form-label">Title</label><input type="text" class="form-control" id="svc-title" required/></div>
+            <div class="form-group"><label class="form-label">Description</label><textarea class="form-control" id="svc-desc" rows="3"></textarea></div>
+            <div class="form-group"><label class="form-label">Price</label><input type="number" class="form-control" id="svc-price" step="0.01" required/></div>
+            <div class="form-group"><label class="form-label">Currency</label><input type="text" class="form-control" id="svc-currency" value="UAH"/></div>
+            <div class="form-group">
+              <label class="check-label"><input type="checkbox" id="svc-flexible"/> Flexible deadline</label>
+            </div>
+            <div class="form-group" id="svc-days-group"><label class="form-label">Delivery Days</label><input type="number" class="form-control" id="svc-days" min="1" max="365"/></div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button type="submit" class="btn btn-primary" id="service-save-btn">Save Service</button>
+              <button type="button" class="btn btn-secondary" id="service-cancel-btn">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Orders -->
+    <div id="page-orders" style="display:none">
+      <h2 style="margin-bottom:24px">Incoming Orders</h2>
+      <div id="artist-orders-list"></div>
+    </div>
+
+    <!-- Quick Order Requests -->
+    <div id="page-quick-orders" style="display:none">
+      <h2 style="margin-bottom:24px">Quick Order Requests</h2>
+      <p style="color:var(--muted);margin-bottom:20px;font-size:.9rem">Requests submitted via the public "Quick Order" button on your profile — no account needed from clients.</p>
+      <div id="quick-orders-list"></div>
+    </div>
+
+    <!-- Wishlist -->
+    <div id="page-wishlist" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <h2>Wishlist</h2>
+        <button class="btn btn-primary" id="add-wishlist-btn">+ Add Item</button>
+      </div>
+      <p style="color:var(--muted);font-size:.9rem;margin-bottom:24px">Show clients the types of commissions you'd love to receive. Visible on your public profile.</p>
+      <div class="wishlist-grid" id="wishlist-grid"></div>
+
+      <!-- Wishlist modal -->
+      <div id="wishlist-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9000;align-items:center;justify-content:center;padding:24px">
+        <div class="modal-box">
+          <div class="modal-header">
+            <h3 id="wishlist-modal-title">Add Wishlist Item</h3>
+            <button class="modal-close" id="wishlist-modal-close">✕</button>
+          </div>
+          <input type="hidden" id="wishlist-item-id"/>
+          <div class="form-group" style="margin-top:8px">
+            <label class="form-label">Title <span style="color:var(--pink)">*</span></label>
+            <input type="text" class="form-control" id="wishlist-title" placeholder="e.g. Cozy autumn scene with a cat"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" id="wishlist-desc" rows="3" placeholder="Describe the vibe, style, what you'd love to draw…"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Reference Image (optional)</label>
+            <div class="file-drop" id="wishlist-img-drop">
+              <span class="file-drop-icon">🖼</span>
+              <div class="file-drop-text">Upload reference image</div>
+              <input type="file" id="wishlist-img-input" accept="image/*" style="display:none"/>
+            </div>
+            <div id="wishlist-img-preview"></div>
+            <input type="hidden" id="wishlist-img-url"/>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-primary" id="wishlist-save-btn">Save</button>
+            <button class="btn btn-secondary" id="wishlist-modal-cancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews -->
+    <div id="page-reviews" style="display:none">
+      <h2 style="margin-bottom:8px">My Reviews</h2>
+      <p style="color:var(--muted);font-size:.9rem;margin-bottom:24px">Reviews left by clients after completed orders.</p>
+      <div id="reviews-summary" style="margin-bottom:20px"></div>
+      <div id="reviews-page-list"></div>
+    </div>
+
+    <!-- Settings -->
+    <div id="page-settings" style="display:none">
+      <h2 style="margin-bottom:24px">Settings</h2>
+
+      <div class="card" style="max-width:480px;margin-bottom:24px">
+        <h3 style="margin-bottom:16px">Commission Status</h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">
+          Control whether clients can place new commission orders through your profile.
+        </p>
+        <div style="display:flex;align-items:center;gap:16px">
+          <span id="settings-commission-status-badge"></span>
+          <button class="btn btn-primary" id="settings-toggle-commission-btn">Loading…</button>
+        </div>
+      </div>
+
+      <div class="card" style="max-width:480px;margin-bottom:24px">
+        <h3 style="margin-bottom:12px">Commission Slots</h3>
+        <p style="color:var(--muted);font-size:.875rem;margin-bottom:16px">How many commissions you can handle at once. When full, your profile closes automatically.</p>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <input type="number" class="form-control" id="slots-input" min="1" max="20" style="width:80px"/>
+          <button class="btn btn-primary" id="save-slots-btn">Save</button>
+          <span id="slots-used-info" style="color:var(--muted);font-size:.875rem"></span>
+        </div>
+      </div>
+
+      <div class="card" style="max-width:480px;margin-bottom:24px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h3>Payment Methods</h3>
+          <button class="btn btn-primary btn-sm" id="add-payment-btn">+ Add</button>
+        </div>
+        <p style="color:var(--muted);font-size:.875rem;margin-bottom:16px">Clients see these only after their order is accepted.</p>
+        <div id="payment-methods-list"></div>
+        <div id="payment-form-wrap" style="display:none;margin-top:16px;border-top:1px solid var(--divider);padding-top:16px">
+          <input type="hidden" id="payment-method-id"/>
+          <div class="form-group">
+            <label class="form-label">Label</label>
+            <input type="text" class="form-control" id="payment-label" placeholder="e.g. PayPal, Monobank, Lava Top"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Details</label>
+            <input type="text" class="form-control" id="payment-details" placeholder="e.g. artist@email.com or card number"/>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn btn-primary btn-sm" id="save-payment-btn">Save</button>
+            <button class="btn btn-secondary btn-sm" id="cancel-payment-btn">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="max-width:480px">
+        <h3 style="margin-bottom:16px">Account</h3>
+        <p style="color:var(--muted);margin-bottom:16px;font-size:.9rem">Password change coming soon.</p>
+        <button class="btn btn-danger" id="logout-btn">Logout</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script type="module">
+import { renderNavbar, renderStatusBadge, renderStars, showSkeleton, showToast, showModal } from '/js/components.js';
+import Auth from '/js/auth.js';
+import API from '/js/api.js';
+
+Auth.redirectIfNotLoggedIn('ARTIST');
+renderNavbar(document.getElementById('navbar-root'));
+
+let artistProfileId = Auth.getUser()?.artistProfileId;
+let profileData = null;
+let templates = null;
+
+function escHtml(str) {
+  return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// Page navigation
+document.querySelectorAll('.sidebar-link').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const page = link.dataset.page;
+    document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+    link.classList.add('active');
+    document.querySelectorAll('[id^="page-"]').forEach(p => p.style.display = 'none');
+    document.getElementById('page-' + page).style.display = 'block';
+    if (page === 'dashboard') loadDashboard();
+    else if (page === 'profile') loadProfile();
+    else if (page === 'portfolio') loadPortfolio();
+    else if (page === 'services') loadServices();
+    else if (page === 'orders') loadArtistOrders();
+    else if (page === 'quick-orders') loadQuickOrders();
+    else if (page === 'wishlist') loadWishlist();
+    else if (page === 'reviews') loadMyReviews();
+    else if (page === 'settings') loadSettings();
+  });
+});
+
+// ===== Dashboard =====
+async function loadDashboard() {
+  try {
+    const [profile, orders] = await Promise.all([
+      API.get('/artists/' + artistProfileId),
+      API.get('/artist/orders')
+    ]);
+    document.getElementById('stat-total').textContent = profile.totalOrders || 0;
+    document.getElementById('stat-completed').textContent = orders.filter(o => o.status === 'COMPLETED').length;
+    document.getElementById('stat-rating').textContent = (profile.avgRating||0).toFixed(1) + '★';
+    document.getElementById('stat-open').textContent = profile.openForCommissions ? '✓ Open' : '✗ Closed';
+
+    const recent = orders.slice(0, 5);
+    const el = document.getElementById('recent-orders');
+    el.innerHTML = recent.length ? recent.map(o => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--divider)">
+        <span style="font-size:.9rem">${escHtml(o.serviceName||'Order #'+o.id)}</span>
+        ${renderStatusBadge(o.status)}
+        <a href="/order-detail.html?id=${o.id}" class="btn btn-secondary btn-sm">View</a>
+      </div>`).join('') : '<p style="color:var(--muted)">No orders yet.</p>';
+  } catch(e) { showToast(e.message, 'error'); }
+}
+
+// ===== Profile =====
+async function loadProfile() {
+  if (!artistProfileId) return;
+  try {
+    profileData = await API.get('/artists/' + artistProfileId);
+    document.getElementById('display-name').value = profileData.displayName || '';
+    document.getElementById('bio').value = profileData.bio || '';
+    document.getElementById('instagram-url').value = profileData.instagramUrl || '';
+    document.getElementById('telegram-url').value = profileData.telegramUrl || '';
+    document.getElementById('tos-text').value = profileData.tosText || '';
+    document.getElementById('toggle-commission-btn').textContent =
+      profileData.openForCommissions ? '✗ Close Commissions' : '✓ Open Commissions';
+    if (profileData.bannerUrl) {
+      document.getElementById('banner-preview').innerHTML =
+        `<img src="${profileData.bannerUrl}" style="max-width:100%;border-radius:8px;margin-top:8px;max-height:120px;object-fit:cover"/>`;
+    }
+    if (profileData.avatarUrl) {
+      document.getElementById('avatar-preview').innerHTML =
+        `<img src="${profileData.avatarUrl}" style="max-width:100px;border-radius:50%;margin-top:8px"/>`;
+    }
+  } catch(e) { showToast(e.message, 'error'); }
+}
+
+document.getElementById('profile-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  try {
+    await API.put('/artist/profile', {
+      displayName: document.getElementById('display-name').value,
+      bio: document.getElementById('bio').value,
+      bannerUrl: document.getElementById('banner-preview').querySelector('img')?.src || profileData?.bannerUrl || null,
+      avatarUrl: document.getElementById('avatar-preview').querySelector('img')?.src || profileData?.avatarUrl || null,
+      instagramUrl: document.getElementById('instagram-url').value || null,
+      telegramUrl: document.getElementById('telegram-url').value || null,
+      tosText: document.getElementById('tos-text').value || null
+    });
+    showToast('Profile saved!', 'success');
+  } catch(e) { showToast(e.message, 'error'); }
+});
+
+// Banner upload
+const bannerDrop = document.getElementById('banner-drop');
+const bannerInput = document.getElementById('banner-input');
+bannerDrop.addEventListener('click', () => bannerInput.click());
+bannerDrop.addEventListener('dragover', e => { e.preventDefault(); bannerDrop.classList.add('dragover'); });
+bannerDrop.addEventListener('dragleave', () => bannerDrop.classList.remove('dragover'));
+bannerDrop.addEventListener('drop', e => { e.preventDefault(); bannerDrop.classList.remove('dragover'); handleBannerUpload(e.dataTransfer.files[0]); });
+bannerInput.addEventListener('change', () => { if (bannerInput.files[0]) handleBannerUpload(bannerInput.files[0]); });
+
+async function handleBannerUpload(file) {
+  const preview = document.getElementById('banner-preview');
+  preview.innerHTML = '<p style="color:var(--muted);font-size:.875rem">Uploading…</p>';
+  try {
+    const fd = new FormData(); fd.append('file', file);
+    const data = await API.upload('/upload/banner', fd);
+    preview.innerHTML = `<img src="${data.url}" style="max-width:100%;border-radius:8px;margin-top:8px;max-height:120px;object-fit:cover"/>`;
+    showToast('Banner uploaded!', 'success');
+  } catch(e) { preview.innerHTML = `<p style="color:var(--red);font-size:.875rem">${e.message}</p>`; }
+}
+
+// Avatar upload
+const avatarDrop = document.getElementById('avatar-drop');
+const avatarInput = document.getElementById('avatar-input');
+avatarDrop.addEventListener('click', () => avatarInput.click());
+avatarDrop.addEventListener('dragover', e => { e.preventDefault(); avatarDrop.classList.add('dragover'); });
+avatarDrop.addEventListener('dragleave', () => avatarDrop.classList.remove('dragover'));
+avatarDrop.addEventListener('drop', e => { e.preventDefault(); avatarDrop.classList.remove('dragover'); handleAvatarUpload(e.dataTransfer.files[0]); });
+avatarInput.addEventListener('change', () => { if (avatarInput.files[0]) handleAvatarUpload(avatarInput.files[0]); });
+
+async function handleAvatarUpload(file) {
+  const preview = document.getElementById('avatar-preview');
+  preview.innerHTML = '<p style="color:var(--muted);font-size:.875rem">Uploading…</p>';
+  try {
+    const fd = new FormData(); fd.append('file', file);
+    const data = await API.upload('/upload/avatar', fd);
+    preview.innerHTML = `<img src="${data.url}" style="max-width:100px;border-radius:50%;margin-top:8px"/>`;
+    showToast('Avatar uploaded!', 'success');
+  } catch(e) { preview.innerHTML = `<p style="color:var(--red);font-size:.875rem">${e.message}</p>`; }
+}
+
+document.getElementById('toggle-commission-btn').addEventListener('click', async () => {
+  try {
+    const updated = await API.put('/artist/profile/commission-status');
+    profileData = updated;
+    document.getElementById('toggle-commission-btn').textContent =
+      updated.openForCommissions ? '✗ Close Commissions' : '✓ Open Commissions';
+    showToast('Commission status updated!', 'success');
+  } catch(e) { showToast(e.message, 'error'); }
+});
+
+// ===== Portfolio =====
+async function loadPortfolio() {
+  const grid = document.getElementById('portfolio-grid');
+  showSkeleton(grid, 3);
+  try {
+    const items = await API.get('/artists/' + artistProfileId + '/portfolio');
+    grid.innerHTML = items.length ? items.map(item => `
+      <div class="portfolio-item" style="position:relative">
+        ${item.imageUrl ? `<img src="${item.imageUrl}" alt="${escHtml(item.title||'')}"/>` :
+          `<div style="height:120px;background:var(--card-border);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.875rem">${escHtml(item.title||'Item')}</div>`}
+        <button class="btn btn-danger btn-sm" style="position:absolute;top:4px;right:4px;padding:2px 8px" data-id="${item.id}">✕</button>
+      </div>`).join('') : '<p style="color:var(--muted)">No items yet.</p>';
+    grid.querySelectorAll('.btn-danger').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try { await API.delete('/artist/portfolio/' + btn.dataset.id); loadPortfolio(); }
+        catch(e) { showToast(e.message, 'error'); }
+      });
+    });
+  } catch(e) { grid.innerHTML = '<p style="color:var(--muted)">' + e.message + '</p>'; }
+}
+
+document.getElementById('add-portfolio-btn').addEventListener('click', () => {
+  document.getElementById('portfolio-modal').style.display = 'flex';
+});
+document.getElementById('portfolio-modal-close').addEventListener('click', () => document.getElementById('portfolio-modal').style.display = 'none');
+document.getElementById('portfolio-modal-cancel').addEventListener('click', () => document.getElementById('portfolio-modal').style.display = 'none');
+
+const portDrop = document.getElementById('portfolio-drop');
+const portInput = document.getElementById('portfolio-file-input');
+portDrop.addEventListener('click', () => portInput.click());
+portDrop.addEventListener('dragover', e => { e.preventDefault(); portDrop.classList.add('dragover'); });
+portDrop.addEventListener('dragleave', () => portDrop.classList.remove('dragover'));
+portDrop.addEventListener('drop', e => { e.preventDefault(); portDrop.classList.remove('dragover'); handlePortfolioUpload(e.dataTransfer.files[0]); });
+portInput.addEventListener('change', () => { if (portInput.files[0]) handlePortfolioUpload(portInput.files[0]); });
+
+async function handlePortfolioUpload(file) {
+  document.getElementById('portfolio-img-preview').innerHTML = '<p style="color:var(--muted);font-size:.875rem">Uploading…</p>';
+  try {
+    const fd = new FormData(); fd.append('file', file);
+    const data = await API.upload('/upload/portfolio', fd);
+    document.getElementById('portfolio-img-url').value = data.url;
+    document.getElementById('portfolio-img-preview').innerHTML =
+      `<img src="${data.url}" style="max-width:150px;margin-top:8px;border-radius:8px"/>`;
+  } catch(e) {
+    document.getElementById('portfolio-img-preview').innerHTML = `<p style="color:var(--red);font-size:.875rem">${e.message}</p>`;
+  }
+}
+
+document.getElementById('portfolio-save-btn').addEventListener('click', async () => {
+  try {
+    await API.post('/artist/portfolio', {
+      title: document.getElementById('portfolio-title').value,
+      imageUrl: document.getElementById('portfolio-img-url').value || null,
+      category: document.getElementById('portfolio-category').value || null
+    });
+    showToast('Added!', 'success');
+    document.getElementById('portfolio-modal').style.display = 'none';
+    loadPortfolio();
+  } catch(e) { showToast(e.message, 'error'); }
+});
+
+// ===== Services =====
+async function loadServices() {
+  try {
+    const svcs = await API.get('/artists/' + artistProfileId + '/services');
+    const list = document.getElementById('services-list');
+    list.innerHTML = svcs.length ? svcs.map(s => `
+      <div class="card" style="margin-bottom:12px" id="service-card-${s.id}">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <div>
+            <div style="font-weight:700">${escHtml(s.title)}</div>
+            <div style="font-size:.8rem;color:var(--muted)">${s.price} ${s.currency} · ${s.deadlineFlexible ? 'Flexible' : s.deliveryDays + ' days'}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn btn-secondary btn-sm toggle-extras-btn" data-id="${s.id}">Extras (${(s.extras||[]).length})</button>
+            <button class="btn btn-secondary btn-sm edit-svc" data-id="${s.id}" data-title="${encodeURIComponent(s.title)}" data-desc="${encodeURIComponent(s.description||'')}" data-price="${s.price}" data-cur="${s.currency}" data-days="${s.deliveryDays||''}" data-flex="${s.deadlineFlexible}">Edit</button>
+            <button class="btn btn-danger btn-sm del-svc" data-id="${s.id}">Delete</button>
+          </div>
+        </div>
+        <div class="extras-panel" id="extras-panel-${s.id}" style="display:none;margin-top:14px;border-top:1px solid var(--divider);padding-top:14px"></div>
+      </div>`).join('') : '<p style="color:var(--muted)">No services yet.</p>';
+
+    list.querySelectorAll('.toggle-extras-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const panel = document.getElementById('extras-panel-' + btn.dataset.id);
+        if (panel.style.display === 'none') {
+          panel.style.display = 'block';
+          loadServiceExtras(btn.dataset.id);
+        } else {
+          panel.style.display = 'none';
+        }
+      });
+    });
+
+    list.querySelectorAll('.del-svc').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try { await API.delete('/artist/services/' + btn.dataset.id); loadServices(); }
+        catch(e) { showToast(e.message, 'error'); }
+      });
+    });
+    list.querySelectorAll('.edit-svc').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('service-id').value = btn.dataset.id;
+        document.getElementById('svc-title').value = decodeURIComponent(btn.dataset.title);
+        document.getElementById('svc-desc').value = decodeURIComponent(btn.dataset.desc);
+        document.getElementById('svc-price').value = btn.dataset.price;
+        document.getElementById('svc-currency').value = btn.dataset.cur;
+        document.getElementById('svc-days').value = btn.dataset.days;
+        document.getElementById('svc-flexible').checked = btn.dataset.flex === 'true';
+        document.getElementById('svc-days-group').style.display = btn.dataset.flex === 'true' ? 'none' : 'flex';
+        document.getElementById('service-form-title').textContent = 'Edit Service';
+        document.getElementById('service-form-wrap').style.display = 'block';
+        document.getElementById('service-form-wrap').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  } catch(e) { showToast(e.message, 'error'); }
+}
+
+async function loadServiceExtras(serviceId) {
+  const panel = document.getElementById('extras-panel-' + serviceId);
+  panel.innerHTML = '<p style="color:var(--muted);font-size:.875rem">Loading…</p>';
+  try {
+    const svcs = await API.get('/artists/' + artistProfileId + '/services');
+    const svc = svcs.find(s => String(s.id) === String(serviceId));
+    const extras = svc?.extras || [];
+    panel.innerHTML = `
+      <h4 style="font-size:.875rem;font-weight:700;margin-bottom:10px;color:var(--purple)">Service Extras</h4>
+      <div id="extras-list-${serviceId}">
+        ${extras.length ? extras.map(ex => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--divider)">
+            <div>
+              <span style="font-weight:600;font-size:.875rem">${escHtml(ex.title)}</span>
+              <span style="color:var(--purple);font-size:.8rem;margin-left:8px">+${ex.price} UAH</span>
+              ${ex.description ? `<div style="color:var(--muted);font-size:.75rem;margin-top:2px">${escHtml(ex.description)}</div>` : ''}
+            </div>
+            <button class="btn btn-danger btn-sm del-extra-btn" data-id="${ex.id}" style="padding:2px 8px">✕</button>
+          </div>`).join('') : '<p style="color:var(--muted);font-size:.85rem;margin-bottom:10px">No extras yet.</p>'}
+      </div>
+      <div style="margin-top:14px;background:var(--input-bg);border-radius:8px;padding:12px">
+        <div style="font-size:.8rem;font-weight:600;margin-bottom:8px;color:var(--muted)">ADD EXTRA</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end">
+          <input type="text" class="form-control" id="extra-title-${serviceId}" placeholder="Title" style="font-size:.8rem;padding:6px 10px;flex:1;min-width:120px"/>
+          <input type="text" class="form-control" id="extra-desc-${serviceId}" placeholder="Description (optional)" style="font-size:.8rem;padding:6px 10px;flex:2;min-width:150px"/>
+          <input type="number" class="form-control" id="extra-price-${serviceId}" placeholder="Price" style="font-size:.8rem;padding:6px 10px;width:90px" min="0" step="0.01"/>
+          <button class="btn btn-primary btn-sm add-extra-btn" data-service-id="${serviceId}">+ Add</button>
+        </div>
+      </div>`;
+
+    panel.querySelectorAll('.del-extra-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try { await API.delete('/artist/services/extras/' + btn.dataset.id); loadServiceExtras(serviceId); }
+        catch(e) { showToast(e.message, 'error'); }
+      });
+    });
+
+    panel.querySelector('.add-extra-btn')?.addEventListener('click', async () => {
+      const title = document.getElementById('extra-title-' + serviceId).value.trim();
+      const desc = document.getElementById('extra-desc-' + serviceId).value.trim();
+      const price = parseFloat(document.getElementById('extra-price-' + serviceId).value);
+      if (!title || isNaN(price) || price < 0) { showToast('Title and price are required', 'error'); return; }
+      try {
+        await API.post('/artist/services/' + serviceId + '/extras', { title, description: desc || null, price });
+        showToast('Extra added!', 'success');
+        loadServiceExtras(serviceId);
+      } catch(e) { showToast(e.message, 'error'); }
+    });
+  } catch(e) {
+    panel.innerHTML = `<p style="color:var(--muted);font-size:.875rem">${e.message}</p>`;
+  }
+}
+
+document.getElementById('svc-flexible').addEventListener('change', function() {
+  document.getElementById('svc-days-group').style.display = this.checked ? 'none' : 'flex';
+});
+
+document.getElementById('add-service-btn').addEventListener('click', () => {
+  document.getElementById('service-id').value = '';
+  document.getElementById('service-form').reset();
+  document.getElementById('svc-currency').value = 'UAH';
+  document.getElementById('svc-days-group').style.display = 'flex';
+  document.getElementById('service-form-title').textContent = 'Add Service';
+  document.getElementById('service-form-wrap').style.display = 'block';
+});
+
+document.getElementById('service-cancel-btn').addEventListener('click', () => {
+  document.getElementById('service-form-wrap').style.display = 'none';
+});
+
+document.getElementById('service-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = document.getElementById('service-id').value;
+  const isFlexible = document.getElementById('svc-flexible').checked;
+  const payload = {
+    title: document.getElementById('svc-title').value,
+    description: document.getElementById('svc-desc').value || null,
+    price: parseFloat(document.getElementById('svc-price').value),
+    currency: document.getElementById('svc-currency').value || 'UAH',
+    deadlineFlexible: isFlexible,
+    deliveryDays: isFlexible ? null : parseInt(document.getElementById('svc-days').value) || 1
+  };
+  try {
+    if (id) await API.put('/artist/services/' + id, payload);
+    else await API.post('/artist/services', payload);
+    showToast('Saved!', 'success');
+    document.getElementById('service-form-wrap').style.display = 'none';
+    loadServices();
+  } catch(e) { showToast(e.message, 'error'); }
+});
+
+// Template picker
+document.getElementById('use-template-btn').addEventListener('click', async () => {
+  try {
+    templates = await API.get('/service-templates');
+  } catch(e) {
+    showToast('Could not load templates: ' + e.message, 'error');
+    return;
+  }
+  const cats = Object.keys(templates);
+  if (!cats.length) { showToast('No templates available', 'info'); return; }
+  const content = cats.map(cat => `
+    <div style="margin-bottom:20px">
+      <h4 style="color:var(--purple);margin-bottom:8px">${escHtml(cat)}</h4>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        ${(templates[cat]||[]).map(t => `
+          <div class="card template-card" style="cursor:pointer;padding:12px;transition:border-color .15s" data-title="${encodeURIComponent(t.title)}" data-desc="${encodeURIComponent(t.description||'')}" data-min="${t.suggestedPriceMin||''}" data-days="${t.suggestedDays||''}" onmouseover="this.style.borderColor='var(--purple)'" onmouseout="this.style.borderColor=''">
+            <div style="font-weight:700;font-size:.875rem">${escHtml(t.title)}</div>
+            <div style="font-size:.75rem;color:var(--muted);margin-top:2px">${t.suggestedPriceMin||'?'}–${t.suggestedPriceMax||'?'} UAH · ${t.suggestedDays||'?'} days</div>
+            <div style="font-size:.75rem;color:var(--muted);margin-top:4px">${escHtml((t.description||'').substring(0,80))}…</div>
+          </div>`).join('')}
+      </div>
+    </div>`).join('');
+  showModal('Choose a Template', content);
+  document.querySelectorAll('.template-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.getElementById('svc-title').value = decodeURIComponent(card.dataset.title);
+      document.getElementById('svc-desc').value = decodeURIComponent(card.dataset.desc);
+      if (card.dataset.min) document.getElementById('svc-price').value = card.dataset.min;
+      if (card.dataset.days) document.getElementById('svc-days').value = card.dataset.days;
+      document.getElementById('service-form-title').textContent = 'Add Service';
+      document.getElementById('service-form-wrap').style.display = 'block';
+      document.getElementById('modal-overlay')?.classList.remove('active');
+    });
+  });
+});
+
+// ===== Artist Orders =====
+async function loadArtistOrders() {
+  const el = document.getElementById('artist-orders-list');
+  showSkeleton(el, 3);
+  try {
+    const orders = await API.get('/artist/orders');
+    el.innerHTML = orders.length ? orders.map(o => `
+      <div class="order-card">
+        <div class="order-card-header">
+          <span class="order-service">${escHtml(o.serviceName||'Order #'+o.id)}</span>
+          ${renderStatusBadge(o.status)}
+        </div>
+        <div class="order-meta" style="margin-top:6px">
+          <span>💰 ${o.price} ${o.currency||''}</span>
+          <span>📅 ${new Date(o.createdAt).toLocaleDateString()}</span>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <a href="/order-detail.html?id=${o.id}" class="btn btn-secondary btn-sm">View</a>
+          ${o.status==='PENDING'?`<button class="btn btn-primary btn-sm accept-btn" data-id="${o.id}">Accept</button><button class="btn btn-danger btn-sm decline-btn" data-id="${o.id}">Decline</button>`:''}
+        </div>
+      </div>`).join('') : '<p style="color:var(--muted)">No orders yet.</p>';
+    el.querySelectorAll('.accept-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try { await API.put('/artist/orders/' + btn.dataset.id + '/accept'); showToast('Accepted!', 'success'); loadArtistOrders(); }
+        catch(e) { showToast(e.message, 'error'); }
+      });
+    });
+    el.querySelectorAll('.decline-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try { await API.put('/artist/orders/' + btn.dataset.id + '/decline'); showToast('Declined.', 'info'); loadArtistOrders(); }
+        catch(e) { showToast(e.message, 'error'); }
+      });
+    });
+  } catch(e) { el.innerHTML = '<p style="color:var(--muted)">' + e.message + '</p>'; }
+}
+
+// ===== Quick Orders =====
+async function loadQuickOrders() {
+  const el = document.getElementById('quick-orders-list');
+  el.innerHTML = '<p style="color:var(--muted)">Loading…</p>';
+  try {
+    const items = await API.get('/artist/quick-orders');
+    if (!items.length) { el.innerHTML = '<p style="color:var(--muted)">No quick order requests yet.</p>'; return; }
+    el.innerHTML = items.map(r => `
+      <div class="card" style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px">
+          <div style="flex:1;min-width:200px">
+            <div style="font-weight:700;margin-bottom:4px">${escHtml(r.clientName)} <span style="font-weight:400;color:var(--muted);font-size:.875rem">&lt;${escHtml(r.clientEmail)}&gt;</span></div>
+            ${r.serviceTitle ? `<div style="font-size:.8rem;color:var(--purple);margin-bottom:6px">Service: ${escHtml(r.serviceTitle)}</div>` : ''}
+            <p style="font-size:.9rem;margin:0 0 8px;color:var(--text)">${escHtml(r.description)}</p>
+            ${r.budget ? `<div style="font-size:.8rem;color:var(--muted)">Budget: ${r.budget} UAH</div>` : ''}
+            <div style="font-size:.75rem;color:var(--muted);margin-top:4px">${new Date(r.createdAt).toLocaleString()}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+            <span class="badge badge-${r.status === 'NEW' ? 'PENDING' : r.status === 'CONTACTED' ? 'ACCEPTED' : 'COMPLETED'}">${r.status}</span>
+            <div style="display:flex;gap:6px">
+              ${r.status !== 'CONTACTED' && r.status !== 'CLOSED' ? `<button class="btn btn-primary btn-sm qo-contact-btn" data-id="${r.id}">Mark Contacted</button>` : ''}
+              ${r.status !== 'CLOSED' ? `<button class="btn btn-secondary btn-sm qo-close-btn" data-id="${r.id}">Close</button>` : ''}
+            </div>
+          </div>
+        </div>
+      </div>`).join('');
+    el.querySelectorAll('.qo-contact-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try { await API.put('/artist/quick-orders/' + btn.dataset.id + '/status?status=CONTACTED'); showToast('Marked as contacted', 'success'); loadQuickOrders(); }
+        catch(e) { showToast(e.message, 'error'); }
+      });
+    });
+    el.querySelectorAll('.qo-close-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try { await API.put('/artist/quick-orders/' + btn.dataset.id + '/status?status=CLOSED'); showToast('Request closed', 'info'); loadQuickOrders(); }
+        catch(e) { showToast(e.message, 'error'); }
+      });
+    });
+  } catch(e) { el.innerHTML = '<p style="color:var(--muted)">' + e.message + '</p>'; }
+}
+
+// ===== Wishlist =====
+async function loadWishlist() {
+  const grid = document.getElementById('wishlist-grid');
+  grid.innerHTML = '<p style="color:var(--muted)">Loading…</p>';
+  try {
+    const items = await API.get('/artist/wishlist');
+    if (!items.length) {
+      grid.innerHTML = '<p style="color:var(--muted)">No wishlist items yet. Add something you\'d love to create!</p>';
+      return;
+    }
+    grid.innerHTML = items.map(item => `
+      <div class="wishlist-card card">
+        ${item.exampleImageUrl ? `<img src="${item.exampleImageUrl}" style="width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:12px" alt=""/>` : ''}
+        <h4 style="margin-bottom:6px">${escHtml(item.title)}</h4>
+        ${item.description ? `<p style="color:var(--muted);font-size:.875rem;margin:0">${escHtml(item.description)}</p>` : ''}
+        <div style="display:flex;gap:6px;margin-top:12px">
+          <button class="btn btn-secondary btn-sm edit-wishlist-btn"
+            data-id="${item.id}"
+            data-title="${encodeURIComponent(item.title)}"
+            data-desc="${encodeURIComponent(item.description||'')}"
+            data-img="${encodeURIComponent(item.exampleImageUrl||'')}">Edit</button>
+          <button class="btn btn-danger btn-sm del-wishlist-btn" data-id="${item.id}">Delete</button>
+        </div>
+      </div>`).join('');
+
+    grid.querySelectorAll('.edit-wishlist-btn').forEach(btn => {
+      btn.addEventListener('click', () => openWishlistModal({
+        id: btn.dataset.id,
+        title: decodeURIComponent(btn.dataset.title),
+        description: decodeURIComponent(btn.dataset.desc),
+        exampleImageUrl: decodeURIComponent(btn.dataset.img)
+      }));
+    });
+    grid.querySelectorAll('.del-wishlist-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try { await API.delete('/artist/wishlist/' + btn.dataset.id); showToast('Deleted', 'info'); loadWishlist(); }
+        catch(e) { showToast(e.message, 'error'); }
+      });
+    });
+  } catch(e) { grid.innerHTML = `<p style="color:var(--muted)">${e.message}</p>`; }
+}
+
+function openWishlistModal(item = null) {
+  document.getElementById('wishlist-item-id').value = item?.id || '';
+  document.getElementById('wishlist-title').value = item?.title || '';
+  document.getElementById('wishlist-desc').value = item?.description || '';
+  document.getElementById('wishlist-img-url').value = item?.exampleImageUrl || '';
+  document.getElementById('wishlist-img-preview').innerHTML = item?.exampleImageUrl
+    ? `<img src="${item.exampleImageUrl}" style="max-width:150px;margin-top:8px;border-radius:8px"/>` : '';
+  document.getElementById('wishlist-modal-title').textContent = item ? 'Edit Wishlist Item' : 'Add Wishlist Item';
+  document.getElementById('wishlist-modal').style.display = 'flex';
+}
+
+document.getElementById('add-wishlist-btn').addEventListener('click', () => openWishlistModal());
+document.getElementById('wishlist-modal-close').addEventListener('click', () => document.getElementById('wishlist-modal').style.display = 'none');
+document.getElementById('wishlist-modal-cancel').addEventListener('click', () => document.getElementById('wishlist-modal').style.display = 'none');
+
+const wishlistImgDrop = document.getElementById('wishlist-img-drop');
+const wishlistImgInput = document.getElementById('wishlist-img-input');
+wishlistImgDrop.addEventListener('click', () => wishlistImgInput.click());
+wishlistImgDrop.addEventListener('dragover', e => { e.preventDefault(); wishlistImgDrop.classList.add('dragover'); });
+wishlistImgDrop.addEventListener('dragleave', () => wishlistImgDrop.classList.remove('dragover'));
+wishlistImgDrop.addEventListener('drop', e => { e.preventDefault(); wishlistImgDrop.classList.remove('dragover'); handleWishlistImgUpload(e.dataTransfer.files[0]); });
+wishlistImgInput.addEventListener('change', () => { if (wishlistImgInput.files[0]) handleWishlistImgUpload(wishlistImgInput.files[0]); });
+
+async function handleWishlistImgUpload(file) {
+  document.getElementById('wishlist-img-preview').innerHTML = '<p style="color:var(--muted);font-size:.875rem">Uploading…</p>';
+  try {
+    const fd = new FormData(); fd.append('file', file);
+    const data = await API.upload('/upload/portfolio', fd);
+    document.getElementById('wishlist-img-url').value = data.url;
+    document.getElementById('wishlist-img-preview').innerHTML = `<img src="${data.url}" style="max-width:150px;margin-top:8px;border-radius:8px"/>`;
+  } catch(e) {
+    document.getElementById('wishlist-img-preview').innerHTML = `<p style="color:var(--red);font-size:.875rem">${e.message}</p>`;
+  }
+}
+
+document.getElementById('wishlist-save-btn').addEventListener('click', async () => {
+  const id = document.getElementById('wishlist-item-id').value;
+  const title = document.getElementById('wishlist-title').value.trim();
+  if (!title) { showToast('Title is required', 'error'); return; }
+  const payload = {
+    title,
+    description: document.getElementById('wishlist-desc').value.trim() || null,
+    exampleImageUrl: document.getElementById('wishlist-img-url').value || null
+  };
+  try {
+    if (id) await API.put('/artist/wishlist/' + id, payload);
+    else await API.post('/artist/wishlist', payload);
+    showToast('Saved!', 'success');
+    document.getElementById('wishlist-modal').style.display = 'none';
+    loadWishlist();
+  } catch(e) { showToast(e.message, 'error'); }
+});
+
+// ===== My Reviews =====
+async function loadMyReviews() {
+  const summaryEl = document.getElementById('reviews-summary');
+  const listEl = document.getElementById('reviews-page-list');
+  listEl.innerHTML = '<p style="color:var(--muted)">Loading…</p>';
+  try {
+    const reviews = await API.get('/artists/' + artistProfileId + '/reviews');
+    if (!reviews.length) {
+      summaryEl.innerHTML = '';
+      listEl.innerHTML = '<p style="color:var(--muted)">No reviews yet. Completed orders will appear here once clients leave feedback.</p>';
+      return;
+    }
+    const avg = (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1);
+    const dist = [5,4,3,2,1].map(n => ({ n, count: reviews.filter(r => r.rating === n).length }));
+    summaryEl.innerHTML = `
+      <div class="card" style="display:flex;align-items:center;gap:32px;flex-wrap:wrap;margin-bottom:4px">
+        <div style="text-align:center;min-width:80px">
+          <div style="font-size:3rem;font-weight:800;line-height:1;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent">${avg}</div>
+          <div style="font-size:.85rem;color:var(--muted);margin-top:4px">${reviews.length} review${reviews.length !== 1 ? 's' : ''}</div>
+        </div>
+        <div style="flex:1;min-width:200px">
+          ${dist.map(d => `
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:.85rem">
+              <span style="width:12px;text-align:right;color:var(--muted)">${d.n}★</span>
+              <div style="flex:1;height:8px;background:var(--input-bg);border-radius:4px;overflow:hidden">
+                <div style="height:100%;width:${reviews.length ? Math.round(d.count/reviews.length*100) : 0}%;background:var(--gradient);border-radius:4px"></div>
+              </div>
+              <span style="width:20px;color:var(--muted)">${d.count}</span>
+            </div>`).join('')}
+        </div>
+      </div>`;
+    listEl.innerHTML = reviews.map(r => `
+      <div class="card" style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px">
+              ${renderStars(r.rating)}
+              <span style="font-weight:700;font-size:1rem">${r.rating}/5</span>
+            </div>
+            <div style="color:var(--muted);font-size:.8rem;margin-top:3px">from ${escHtml(r.clientEmail)}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="color:var(--muted);font-size:.8rem">${new Date(r.createdAt).toLocaleDateString()}</span>
+            ${r.orderId ? `<a href="/order-detail.html?id=${r.orderId}" class="btn btn-secondary btn-sm">View Order</a>` : ''}
+          </div>
+        </div>
+        ${r.comment ? `<p style="margin-top:10px;font-size:.9rem;border-top:1px solid var(--divider);padding-top:10px">${escHtml(r.comment)}</p>` : ''}
+      </div>`).join('');
+  } catch(e) {
+    listEl.innerHTML = `<p style="color:var(--muted)">${e.message}</p>`;
+  }
+}
+
+// ===== Settings =====
+async function loadSettings() {
+  const btn = document.getElementById('settings-toggle-commission-btn');
+  btn.disabled = true;
+  btn.textContent = 'Loading…';
+  try {
+    if (!profileData) profileData = await API.get('/artists/' + artistProfileId);
+    updateSettingsCommissionUI(profileData.openForCommissions);
+    document.getElementById('slots-input').value = profileData.commissionSlotsTotal || 5;
+    document.getElementById('slots-used-info').textContent =
+      `${profileData.commissionSlotsUsed || 0} of ${profileData.commissionSlotsTotal || 5} used`;
+  } catch(e) {
+    btn.textContent = 'Error';
+    showToast(e.message, 'error');
+  }
+  loadPaymentMethods();
+}
+
+function updateSettingsCommissionUI(isOpen) {
+  const btn = document.getElementById('settings-toggle-commission-btn');
+  const badge = document.getElementById('settings-commission-status-badge');
+  btn.disabled = false;
+  if (isOpen) {
+    badge.innerHTML = '<span class="open-badge" style="padding:4px 12px;font-size:.85rem">✓ Open for Commissions</span>';
+    btn.textContent = '✗ Close Commissions';
+    btn.className = 'btn btn-danger';
+  } else {
+    badge.innerHTML = '<span class="closed-badge" style="padding:4px 12px;font-size:.85rem">✗ Closed</span>';
+    btn.textContent = '✓ Open Commissions';
+    btn.className = 'btn btn-primary';
+  }
+}
+
+document.getElementById('settings-toggle-commission-btn').addEventListener('click', async () => {
+  const btn = document.getElementById('settings-toggle-commission-btn');
+  btn.disabled = true;
+  try {
+    const updated = await API.put('/artist/profile/commission-status');
+    profileData = updated;
+    updateSettingsCommissionUI(updated.openForCommissions);
+    document.getElementById('toggle-commission-btn').textContent =
+      updated.openForCommissions ? '✗ Close Commissions' : '✓ Open Commissions';
+    document.getElementById('stat-open').textContent = updated.openForCommissions ? '✓ Open' : '✗ Closed';
+    showToast('Commission status updated!', 'success');
+  } catch(e) {
+    btn.disabled = false;
+    showToast(e.message, 'error');
+  }
+});
+
+document.getElementById('save-slots-btn').addEventListener('click', async () => {
+  const slotsTotal = parseInt(document.getElementById('slots-input').value);
+  if (!slotsTotal || slotsTotal < 1 || slotsTotal > 20) { showToast('Slots must be between 1 and 20', 'error'); return; }
+  try {
+    const updated = await API.put('/artist/profile', {
+      displayName: profileData?.displayName,
+      bio: profileData?.bio,
+      bannerUrl: profileData?.bannerUrl,
+      avatarUrl: profileData?.avatarUrl,
+      instagramUrl: profileData?.instagramUrl,
+      telegramUrl: profileData?.telegramUrl,
+      tosText: profileData?.tosText,
+      commissionSlotsTotal: slotsTotal
+    });
+    profileData = updated;
+    document.getElementById('slots-used-info').textContent =
+      `${updated.commissionSlotsUsed || 0} of ${updated.commissionSlotsTotal || slotsTotal} used`;
+    showToast('Slots updated!', 'success');
+  } catch(e) { showToast(e.message, 'error'); }
+});
+
+// Payment Methods
+async function loadPaymentMethods() {
+  const list = document.getElementById('payment-methods-list');
+  try {
+    const methods = await API.get('/artist/payment-methods');
+    if (!methods.length) {
+      list.innerHTML = '<p style="color:var(--muted);font-size:.875rem">No payment methods yet.</p>';
+      return;
+    }
+    list.innerHTML = methods.map(m => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--divider)">
+        <div>
+          <span style="font-weight:600;font-size:.875rem">${escHtml(m.label)}</span>
+          <span style="color:var(--muted);font-size:.85rem;margin-left:8px">${escHtml(m.details)}</span>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-secondary btn-sm edit-pm-btn" data-id="${m.id}" data-label="${encodeURIComponent(m.label)}" data-details="${encodeURIComponent(m.details||'')}">Edit</button>
+          <button class="btn btn-danger btn-sm del-pm-btn" data-id="${m.id}" style="padding:2px 8px">✕</button>
+        </div>
+      </div>`).join('');
+    list.querySelectorAll('.edit-pm-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('payment-method-id').value = btn.dataset.id;
+        document.getElementById('payment-label').value = decodeURIComponent(btn.dataset.label);
+        document.getElementById('payment-details').value = decodeURIComponent(btn.dataset.details);
+        document.getElementById('payment-form-wrap').style.display = 'block';
+      });
+    });
+    list.querySelectorAll('.del-pm-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try { await API.delete('/artist/payment-methods/' + btn.dataset.id); showToast('Deleted', 'info'); loadPaymentMethods(); }
+        catch(e) { showToast(e.message, 'error'); }
+      });
+    });
+  } catch(e) {
+    list.innerHTML = `<p style="color:var(--muted);font-size:.875rem">${e.message}</p>`;
+  }
+}
+
+document.getElementById('add-payment-btn').addEventListener('click', () => {
+  document.getElementById('payment-method-id').value = '';
+  document.getElementById('payment-label').value = '';
+  document.getElementById('payment-details').value = '';
+  document.getElementById('payment-form-wrap').style.display = 'block';
+});
+
+document.getElementById('cancel-payment-btn').addEventListener('click', () => {
+  document.getElementById('payment-form-wrap').style.display = 'none';
+});
+
+document.getElementById('save-payment-btn').addEventListener('click', async () => {
+  const id = document.getElementById('payment-method-id').value;
+  const label = document.getElementById('payment-label').value.trim();
+  const details = document.getElementById('payment-details').value.trim();
+  if (!label || !details) { showToast('Label and details are required', 'error'); return; }
+  const payload = { label, details, sortOrder: 0 };
+  try {
+    if (id) await API.put('/artist/payment-methods/' + id, payload);
+    else await API.post('/artist/payment-methods', payload);
+    showToast('Saved!', 'success');
+    document.getElementById('payment-form-wrap').style.display = 'none';
+    loadPaymentMethods();
+  } catch(e) { showToast(e.message, 'error'); }
+});
+
+document.getElementById('logout-btn').addEventListener('click', () => Auth.logout());
+
+// Init
+loadDashboard();
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login — ArtMarket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-blob auth-blob-1"></div>
+  <div class="auth-blob auth-blob-2"></div>
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div style="font-size:2.5rem">🎨</div>
+      <h2>Welcome back</h2>
+      <p style="color:var(--muted);font-size:.875rem;margin-top:4px">Sign in to ArtMarket</p>
+    </div>
+    <form id="login-form">
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" placeholder="you@example.com" required/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" placeholder="••••••••" required/>
+      </div>
+      <p id="error-msg" style="color:var(--red);font-size:.875rem;margin-bottom:12px;display:none"></p>
+      <button type="submit" class="btn btn-primary btn-block" id="submit-btn">Sign In</button>
+    </form>
+    <p style="text-align:center;margin-top:20px;font-size:.875rem;color:var(--muted)">
+      Don't have an account? <a href="/register.html">Create one</a>
+    </p>
+    <p style="text-align:center;margin-top:8px;font-size:.8rem;color:var(--muted)">
+      Join 1,200+ artists already on ArtMarket
+    </p>
+    <div style="margin-top:20px;padding:14px 16px;background:var(--surface-2,rgba(255,255,255,.04));border:1px solid var(--border);border-radius:12px">
+      <p style="font-size:.75rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;text-align:center">Demo accounts</p>
+      <div style="display:flex;gap:8px">
+        <button type="button" id="demo-artist-btn" class="btn btn-secondary btn-sm" style="flex:1;font-size:.8rem">
+          Artist — Luna
+        </button>
+        <button type="button" id="demo-client-btn" class="btn btn-secondary btn-sm" style="flex:1;font-size:.8rem">
+          Client — Demo
+        </button>
+      </div>
+      <p style="font-size:.7rem;color:var(--muted);text-align:center;margin-top:8px">Password for both: <code style="background:var(--surface-2);padding:1px 5px;border-radius:4px">password123</code></p>
+    </div>
+  </div>
+</div>
+<script type="module">
+import API from '/js/api.js';
+import Auth from '/js/auth.js';
+if (Auth.isLoggedIn()) window.location.href = Auth.isArtist() ? '/dashboard.html' : '/orders.html';
+
+document.getElementById('demo-artist-btn').addEventListener('click', () => {
+  document.getElementById('email').value = 'luna@artmarket.test';
+  document.getElementById('password').value = 'password123';
+  document.getElementById('login-form').requestSubmit();
+});
+document.getElementById('demo-client-btn').addEventListener('click', () => {
+  document.getElementById('email').value = 'demo.client@artmarket.test';
+  document.getElementById('password').value = 'password123';
+  document.getElementById('login-form').requestSubmit();
+});
+
+document.getElementById('login-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  const errEl = document.getElementById('error-msg');
+  btn.disabled = true; btn.textContent = 'Signing in…'; errEl.style.display = 'none';
+  try {
+    const data = await API.post('/auth/login', {
+      email: document.getElementById('email').value,
+      password: document.getElementById('password').value
+    });
+    Auth.saveAuth(data);
+    window.location.href = data.role === 'ARTIST' ? '/dashboard.html' : '/orders.html';
+  } catch (err) {
+    errEl.textContent = err.message; errEl.style.display = 'block';
+    btn.disabled = false; btn.textContent = 'Sign In';
+  }
+});
+</script>
+</body>
+</html>
