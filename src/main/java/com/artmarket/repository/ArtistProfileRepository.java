@@ -15,24 +15,23 @@ public interface ArtistProfileRepository extends JpaRepository<ArtistProfile, Lo
 
     Optional<ArtistProfile> findByUserId(Long userId);
 
-    @Query("""
-        SELECT DISTINCT ap FROM ArtistProfile ap
-        LEFT JOIN ap.portfolioItems pi
-        WHERE (CAST(:search AS String) IS NULL
-               OR LOWER(ap.displayName) LIKE LOWER(CONCAT('%', CAST(:search AS String), '%'))
-               OR LOWER(ap.bio) LIKE LOWER(CONCAT('%', CAST(:search AS String), '%')))
-          AND (CAST(:category AS String) IS NULL OR pi.category = CAST(:category AS String))
-          AND (:minRating IS NULL OR ap.avgRating >= :minRating)
-          AND (:maxPrice IS NULL OR EXISTS (
-                SELECT 1 FROM ArtistService srv WHERE srv.artistProfile = ap
-                AND srv.isActive = true AND srv.price <= :maxPrice
-              ))
-          AND (:minPrice IS NULL OR EXISTS (
-                SELECT 1 FROM ArtistService srv WHERE srv.artistProfile = ap
-                AND srv.isActive = true AND srv.price >= :minPrice
-              ))
-          AND (:openOnly IS NULL OR :openOnly = false OR ap.isOpenForCommissions = true)
-        """)
+    @Query(value = """
+        SELECT DISTINCT ap.*
+        FROM artist_profiles ap
+        LEFT JOIN portfolio_items pi ON ap.id = pi.artist_id
+        WHERE (cast(:search as text) IS NULL
+               OR LOWER(ap.display_name) LIKE LOWER('%' || cast(:search as text) || '%')
+               OR LOWER(ap.bio)         LIKE LOWER('%' || cast(:search as text) || '%'))
+          AND (cast(:category as text) IS NULL OR pi.category = cast(:category as text))
+          AND (:minRating IS NULL OR ap.avg_rating >= :minRating)
+          AND (:maxPrice  IS NULL OR EXISTS (
+                SELECT 1 FROM services s
+                WHERE s.artist_id = ap.id AND s.is_active = true AND s.price <= :maxPrice))
+          AND (:minPrice  IS NULL OR EXISTS (
+                SELECT 1 FROM services s
+                WHERE s.artist_id = ap.id AND s.is_active = true AND s.price >= :minPrice))
+          AND (:openOnly IS NULL OR :openOnly = false OR ap.is_open_for_commissions = true)
+        """, nativeQuery = true)
     List<ArtistProfile> findWithFilters(
             @Param("search") String search,
             @Param("category") String category,
