@@ -2,6 +2,7 @@
 
 > A freelance marketplace connecting clients with digital artists — commission artwork, track work-in-progress stages, and collaborate in real time.
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-railway-blueviolet?logo=railway&logoColor=white)](https://artmarket-production.up.railway.app)
 [![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk&logoColor=white)](https://openjdk.org/projects/jdk/21/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4.1-brightgreen?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-blue?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
@@ -51,6 +52,17 @@
 | **Strategy** | `com.artmarket.strategy` | One strategy class per `OrderStatus` defines which transitions are allowed; `OrderStatusContext` resolves the right one at runtime — Open/Closed Principle |
 | **Observer** | `com.artmarket.observer` | `OrderEventPublisher` fans out status-change events to all `OrderStatusObserver` beans (e.g. `StatusChangeLogger`); new listeners require zero changes to existing code |
 | **DTO / Mapper** | `dto/`, `mapper/` | All API boundaries use request/response DTOs — JPA entities are never serialised directly |
+
+---
+
+## 🌐 Live Demo
+
+| URL | Description |
+|---|---|
+| https://artmarket-production.up.railway.app | App |
+| https://artmarket-production.up.railway.app/swagger-ui.html | Swagger UI |
+
+Demo accounts — see [Demo Accounts](#-demo-accounts) section below.
 
 ---
 
