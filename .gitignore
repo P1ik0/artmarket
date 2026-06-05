@@ -1,0 +1,61 @@
+# Maven
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Compiled
+*.class
+
+# Logs
+*.log
+logs/
+startup.log
+startup.err.log
+
+# IDE
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+.springBeans
+.sts4-cache
+.apt_generated
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Prompt / AI files
+claude_code_prompt*.md
+HELP.md
+
+# Spring Initializr stubs (replaced by com.artmarket)
+src/main/java/org/
+src/test/java/org/
+
+# Logs
+startup.log
+startup.err.log
+
+# Environment / secrets
+.env
+application-prod.yaml
+application-local.yaml
+
+# Uploads — keep folder, ignore contents
+uploads/*
+!uploads/.gitkeep
+
+# Docker volumes
+postgres_data/
