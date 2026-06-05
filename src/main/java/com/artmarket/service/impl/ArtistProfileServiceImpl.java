@@ -37,7 +37,9 @@ public class ArtistProfileServiceImpl implements ArtistProfileService {
                                                          BigDecimal maxPrice, BigDecimal minPrice,
                                                          Boolean openOnly, String sortBy, int page, int size) {
         List<ArtistProfile> profiles = artistProfileRepository.findWithFilters(
-                search, category, minRating, maxPrice, minPrice, openOnly);
+                search   != null ? search   : "",
+                category != null ? category : "",
+                minRating, maxPrice, minPrice, openOnly);
         List<ArtistSummaryResponse> all = sort(artistProfileMapper.toSummaryList(profiles), sortBy);
 
         long total = all.size();
