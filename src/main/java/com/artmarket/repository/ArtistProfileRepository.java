@@ -18,10 +18,10 @@ public interface ArtistProfileRepository extends JpaRepository<ArtistProfile, Lo
     @Query("""
         SELECT DISTINCT ap FROM ArtistProfile ap
         LEFT JOIN ap.portfolioItems pi
-        WHERE (:search IS NULL
-               OR LOWER(ap.displayName) LIKE LOWER(CONCAT('%', :search, '%'))
-               OR LOWER(ap.bio) LIKE LOWER(CONCAT('%', :search, '%')))
-          AND (:category IS NULL OR pi.category = :category)
+        WHERE (CAST(:search AS String) IS NULL
+               OR LOWER(ap.displayName) LIKE LOWER(CONCAT('%', CAST(:search AS String), '%'))
+               OR LOWER(ap.bio) LIKE LOWER(CONCAT('%', CAST(:search AS String), '%')))
+          AND (CAST(:category AS String) IS NULL OR pi.category = CAST(:category AS String))
           AND (:minRating IS NULL OR ap.avgRating >= :minRating)
           AND (:maxPrice IS NULL OR EXISTS (
                 SELECT 1 FROM ArtistService srv WHERE srv.artistProfile = ap
