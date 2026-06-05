@@ -12,11 +12,7 @@
 
 ## 📸 Screenshots
 
-| Artist Marketplace | Order Dashboard | WIP Tracker |
-|:---:|:---:|:---:|
-| ![Marketplace](docs/screenshots/marketplace.png) | ![Dashboard](docs/screenshots/dashboard.png) | ![WIP](docs/screenshots/wip.png) |
-
-> Run the app locally to explore the UI — see [How to Run](#-how-to-run) below.
+> Screenshots coming soon. Run the app locally to see the UI — see [How to Run](#-how-to-run) below.
 
 ---
 
